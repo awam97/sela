@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../auth/auth_controller.dart';
 import '../shared/events_screen.dart';
+import 'admin_academics_screen.dart';
 import 'admin_exams_screen.dart';
 import 'admin_expenses_screen.dart';
 import 'admin_invoices_screen.dart';
@@ -18,6 +19,21 @@ class AdminMoreScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.school_outlined),
+            title: const Text('الإعدادات الأكاديمية'),
+            subtitle: const Text('الفصول والشُعب والمواد والفصول الدراسية'),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) =>
+                      AdminAcademicsScreen(apiClient: controller.apiClient),
+                ),
+              );
+            },
+          ),
+        ),
         Card(
           child: ListTile(
             leading: const Icon(Icons.assignment_turned_in_outlined),
