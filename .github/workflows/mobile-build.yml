@@ -42,7 +42,7 @@ jobs:
           if-no-files-found: error
 
   ios:
-    name: iPhone unsigned app
+    name: iPhone IPA for sideloading
     runs-on: macos-latest
     steps:
       - name: Checkout
@@ -59,18 +59,18 @@ jobs:
         run: flutter pub get
 
       - name: Build iOS app without code signing
-        run: flutter build ios --debug --no-codesign --dart-define=SELA_API_BASE_URL=https://sela-plus.ly/api/v1/
+        run: flutter build ios --release --no-codesign --dart-define=SELA_API_BASE_URL=https://sela-plus.ly/api/v1/
 
-      - name: Package unsigned iPhone app
+      - name: Package unsigned IPA
         run: |
           mkdir -p build/ios-artifacts/Payload
           cp -R build/ios/iphoneos/Runner.app build/ios-artifacts/Payload/Runner.app
           cd build/ios-artifacts
-          zip -qry sela-plus-ios-debug-unsigned.zip Payload
+          zip -qry sela-plus.ipa Payload
 
-      - name: Upload iPhone app ZIP
+      - name: Upload iPhone IPA
         uses: actions/upload-artifact@v4
         with:
-          name: sela-plus-ios-debug-unsigned
-          path: build/ios-artifacts/sela-plus-ios-debug-unsigned.zip
+          name: sela-plus-ios
+          path: build/ios-artifacts/sela-plus.ipa
           if-no-files-found: error
