@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../auth/auth_controller.dart';
 import '../shared/events_screen.dart';
 import 'admin_exams_screen.dart';
+import 'admin_expenses_screen.dart';
+import 'admin_invoices_screen.dart';
 import 'admin_report_marks_screen.dart';
 import 'admin_student_marks_screen.dart';
 
@@ -56,6 +58,36 @@ class AdminMoreScreen extends StatelessWidget {
                 MaterialPageRoute<void>(
                   builder: (_) =>
                       AdminStudentMarksScreen(apiClient: controller.apiClient),
+                ),
+              );
+            },
+          ),
+        ),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.receipt_long_outlined),
+            title: const Text('الأقساط والمدفوعات'),
+            subtitle: const Text('أقساط الطلاب والرسوم الدراسية'),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) =>
+                      AdminInvoicesScreen(apiClient: controller.apiClient),
+                ),
+              );
+            },
+          ),
+        ),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.business_center_outlined),
+            title: const Text('المصروفات'),
+            subtitle: const Text('مصاريف المدرسة اليومية وفئاتها'),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) =>
+                      AdminExpensesScreen(apiClient: controller.apiClient),
                 ),
               );
             },
