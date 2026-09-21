@@ -1,0 +1,76 @@
+name: Mobile build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - master
+      - main
+
+jobs:
+  android:
+    name: Android debug APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.0"
+          channel: stable
+          cache: true
+
+      - name: Dependencies
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+      - name: Build debug APK
+        run: flutter build apk --debug --dart-define=SELA_API_BASE_URL=https://sela-plus.ly/api/v1/
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: sela-plus-android-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+
+  ios:
+    name: iPhone unsigned app
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.44.0"
+          channel: stable
+          cache: true
+
+      - name: Dependencies
+        run: flutter pub get
+
+      - name: Build iOS app without code signing
+        run: flutter build ios --debug --no-codesign --dart-define=SELA_API_BASE_URL=https://sela-plus.ly/api/v1/
+
+      - name: Package unsigned iPhone app
+        run: |
+          mkdir -p build/ios-artifacts/Payload
+          cp -R build/ios/iphoneos/Runner.app build/ios-artifacts/Payload/Runner.app
+          cd build/ios-artifacts
+          zip -qry sela-plus-ios-debug-unsigned.zip Payload
+
+      - name: Upload iPhone app ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: sela-plus-ios-debug-unsigned
+          path: build/ios-artifacts/sela-plus-ios-debug-unsigned.zip
+          if-no-files-found: error
