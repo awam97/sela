@@ -16,6 +16,7 @@ class AppStrings {
   static const more = 'المزيد';
   static const attendance = 'الحضور';
   static const messages = 'الرسائل';
+  static const students = 'الطلاب';
   static const welcome = 'مرحباً';
   static const studentReady = 'حساب الطالب جاهز للاتصال الآمن.';
   static const teacherReady = 'حساب المعلم جاهز للاتصال الآمن.';

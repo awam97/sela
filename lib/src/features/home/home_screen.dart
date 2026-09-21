@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../auth/auth_controller.dart';
 import '../../core/app_strings.dart';
 import '../admin/admin_more_screen.dart';
+import '../admin/admin_students_screen.dart';
 import '../shared/events_screen.dart';
 import '../shared/messages_screen.dart';
 import '../student/student_home_screen.dart';
@@ -32,8 +33,16 @@ class _HomeScreenState extends State<HomeScreen> {
     final controller = widget.controller;
     final user = controller.user!;
     final isStaff = user.type == 'admin' || user.type == 'super';
+    final isAdmin = user.type == 'admin';
     final tabs = isStaff
-        ? const [AppStrings.home, AppStrings.messages, AppStrings.more]
+        ? isAdmin
+              ? const [
+                  AppStrings.home,
+                  AppStrings.students,
+                  AppStrings.messages,
+                  AppStrings.more,
+                ]
+              : const [AppStrings.home, AppStrings.messages, AppStrings.more]
         : user.type == 'teacher'
         ? const [
             AppStrings.home,
@@ -50,11 +59,18 @@ class _HomeScreenState extends State<HomeScreen> {
             AppStrings.more,
           ];
     final pages = isStaff
-        ? <Widget>[
-            EventsScreen(apiClient: controller.apiClient),
-            MessagesScreen(apiClient: controller.apiClient),
-            AdminMoreScreen(controller: controller),
-          ]
+        ? isAdmin
+              ? <Widget>[
+                  EventsScreen(apiClient: controller.apiClient),
+                  AdminStudentsScreen(apiClient: controller.apiClient),
+                  MessagesScreen(apiClient: controller.apiClient),
+                  AdminMoreScreen(controller: controller),
+                ]
+              : <Widget>[
+                  EventsScreen(apiClient: controller.apiClient),
+                  MessagesScreen(apiClient: controller.apiClient),
+                  AdminMoreScreen(controller: controller),
+                ]
         : user.type == 'teacher'
         ? <Widget>[
             TeacherHomeScreen(apiClient: controller.apiClient),
