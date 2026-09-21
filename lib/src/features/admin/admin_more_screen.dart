@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../auth/auth_controller.dart';
 import '../shared/events_screen.dart';
+import 'admin_exams_screen.dart';
+import 'admin_report_marks_screen.dart';
+import 'admin_student_marks_screen.dart';
 
 class AdminMoreScreen extends StatelessWidget {
   const AdminMoreScreen({required this.controller, super.key});
@@ -13,6 +16,51 @@ class AdminMoreScreen extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.assignment_turned_in_outlined),
+            title: const Text('الامتحانات الشهرية'),
+            subtitle: const Text('إدارة الامتحانات وترصيد درجاتها'),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) =>
+                      AdminExamsScreen(apiClient: controller.apiClient),
+                ),
+              );
+            },
+          ),
+        ),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.grading_outlined),
+            title: const Text('استمارة الدرجات'),
+            subtitle: const Text('درجات الشهادة للفصول والمواد'),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) =>
+                      AdminReportMarksScreen(apiClient: controller.apiClient),
+                ),
+              );
+            },
+          ),
+        ),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.person_search_outlined),
+            title: const Text('درجات الطالب'),
+            subtitle: const Text('استعراض درجات طالب محدد'),
+            onTap: () {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) =>
+                      AdminStudentMarksScreen(apiClient: controller.apiClient),
+                ),
+              );
+            },
+          ),
+        ),
         Card(
           child: ListTile(
             leading: const Icon(Icons.event_outlined),

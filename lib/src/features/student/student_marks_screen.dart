@@ -5,14 +5,15 @@ import '../shared/async_section.dart';
 import '../shared/detail_card.dart';
 
 class StudentMarksScreen extends StatelessWidget {
-  const StudentMarksScreen({required this.apiClient, super.key});
+  const StudentMarksScreen({required this.apiClient, this.loader, super.key});
 
   final ApiClient apiClient;
+  final Future<Map<String, dynamic>> Function()? loader;
 
   @override
   Widget build(BuildContext context) {
     return AsyncSection(
-      loader: () => apiClient.getMap('student/marks'),
+      loader: loader ?? () => apiClient.getMap('student/marks'),
       builder: (context, data) {
         final exams = (data['exams'] as List? ?? const []);
         return ListView(
