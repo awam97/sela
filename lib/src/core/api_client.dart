@@ -1,0 +1,259 @@
+// ignore_for_file: prefer_initializing_formals, use_super_parameters
+
+import 'dart:async';
+
+import 'package:dio/dio.dart';
+
+import 'token_store.dart';
+
+class ApiClient {
+  ApiClient({required String baseUrl, required TokenStore tokenStore, Dio? dio})
+    : _tokenStore = tokenStore,
+      dio =
+          dio ??
+          Dio(
+            BaseOptions(
+              baseUrl: _httpsOnly(baseUrl),
+              connectTimeout: const Duration(seconds: 20),
+              receiveTimeout: const Duration(seconds: 20),
+              sendTimeout: const Duration(seconds: 20),
+              headers: const {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json',
+              },
+            ),
+          ) {
+    if (dio != null) {
+      dio.options.baseUrl = _httpsOnly(baseUrl);
+    }
+    this.dio.interceptors.add(_AuthInterceptor(this));
+  }
+
+  final Dio dio;
+  final TokenStore _tokenStore;
+  Future<AuthTokens?>? _refreshing;
+
+  static String _httpsOnly(String baseUrl) {
+    final uri = Uri.parse(baseUrl);
+    if (uri.scheme != 'https') {
+      throw ArgumentError('API base URL must use HTTPS.');
+    }
+    return baseUrl.endsWith('/') ? baseUrl : '$baseUrl/';
+  }
+
+  Future<AuthSession> login({
+    required String username,
+    required String password,
+    required String deviceName,
+    required String platform,
+    required String appVersion,
+  }) async {
+    final response = await dio.post<Map<String, dynamic>>(
+      'auth/login',
+      data: {
+        'username': username,
+        'password': password,
+        'device': {
+          'name': deviceName,
+          'platform': platform,
+          'app_version': appVersion,
+        },
+      },
+      options: Options(extra: {'skipAuth': true}),
+    );
+    final data = _expectMap(response.data);
+    final tokens = AuthTokens.fromJson(_expectMap(data['tokens']));
+    await _tokenStore.save(tokens);
+    return AuthSession(
+      tokens: tokens,
+      user: ApiUser.fromJson(_expectMap(data['user'])),
+    );
+  }
+
+  Future<void> logout() async {
+    try {
+      await dio.post<Map<String, dynamic>>('auth/logout');
+    } on ApiException {
+      // Local sign-out must still wipe encrypted tokens.
+    }
+  }
+
+  Future<AuthTokens?> refreshToken() {
+    _refreshing ??= _refreshTokenOnce().whenComplete(() {
+      _refreshing = null;
+    });
+    return _refreshing!;
+  }
+
+  Future<AuthTokens?> _refreshTokenOnce() async {
+    final tokens = await _tokenStore.read();
+    if (tokens == null) {
+      return null;
+    }
+    try {
+      final response = await dio.post<Map<String, dynamic>>(
+        'auth/refresh',
+        data: {'refresh_token': tokens.refreshToken},
+        options: Options(extra: {'skipAuth': true, 'skipErrorMapping': true}),
+      );
+      final data = _expectMap(response.data);
+      final refreshed = AuthTokens.fromJson(_expectMap(data['tokens']));
+      await _tokenStore.save(refreshed);
+      return refreshed;
+    } on DioException catch (e) {
+      final code = _errorCode(e.response?.data);
+      if (code == 'invalid_refresh' ||
+          code == 'session_revoked' ||
+          code == 'account_disabled') {
+        await _tokenStore.clear();
+      }
+      return null;
+    }
+  }
+
+  static Map<String, dynamic> _expectMap(Object? value) {
+    if (value is Map<String, dynamic>) {
+      return value;
+    }
+    if (value is Map) {
+      return Map<String, dynamic>.from(value);
+    }
+    throw ApiException('bad_response', 'استجابة غير صالحة.');
+  }
+
+  static String? _errorCode(Object? data) {
+    if (data is Map && data['error'] is Map) {
+      return (data['error'] as Map)['code']?.toString();
+    }
+    return null;
+  }
+}
+
+class _AuthInterceptor extends QueuedInterceptor {
+  _AuthInterceptor(this._client);
+
+  final ApiClient _client;
+
+  @override
+  Future<void> onRequest(
+    RequestOptions options,
+    RequestInterceptorHandler handler,
+  ) async {
+    if (options.extra['skipAuth'] == true) {
+      handler.next(options);
+      return;
+    }
+    final tokens = await _client._tokenStore.read();
+    if (tokens != null) {
+      options.headers['Authorization'] = 'Bearer ${tokens.accessToken}';
+    }
+    handler.next(options);
+  }
+
+  @override
+  Future<void> onError(
+    DioException err,
+    ErrorInterceptorHandler handler,
+  ) async {
+    if (err.requestOptions.extra['skipErrorMapping'] == true) {
+      handler.next(err);
+      return;
+    }
+    if (err.response?.statusCode == 401 &&
+        err.requestOptions.extra['retried'] != true &&
+        err.requestOptions.extra['skipAuth'] != true) {
+      final tokens = await _client.refreshToken();
+      if (tokens != null) {
+        final retryOptions = err.requestOptions;
+        retryOptions.extra['retried'] = true;
+        retryOptions.headers['Authorization'] = 'Bearer ${tokens.accessToken}';
+        try {
+          final response = await _client.dio.fetch<dynamic>(retryOptions);
+          handler.resolve(response);
+          return;
+        } on DioException catch (retryError) {
+          handler.next(retryError);
+          return;
+        }
+      }
+    }
+    handler.reject(_mapError(err));
+  }
+
+  DioException _mapError(DioException err) {
+    final data = err.response?.data;
+    if (data is Map && data['error'] is Map) {
+      final error = data['error'] as Map;
+      return ApiException(
+        error['code']?.toString() ?? 'server_error',
+        error['message']?.toString() ?? 'حدث خطأ غير متوقع.',
+        requestOptions: err.requestOptions,
+        response: err.response,
+      );
+    }
+    return ApiException(
+      'network_error',
+      'تعذر الاتصال بالخادم.',
+      requestOptions: err.requestOptions,
+      response: err.response,
+    );
+  }
+}
+
+class AuthSession {
+  const AuthSession({required this.tokens, required this.user});
+
+  final AuthTokens tokens;
+  final ApiUser user;
+}
+
+class ApiUser {
+  const ApiUser({
+    required this.id,
+    required this.type,
+    required this.name,
+    required this.schoolName,
+    this.year,
+    this.className,
+    this.sectionName,
+  });
+
+  final int id;
+  final String type;
+  final String name;
+  final String schoolName;
+  final String? year;
+  final String? className;
+  final String? sectionName;
+
+  factory ApiUser.fromJson(Map<String, dynamic> json) {
+    final school = json['school'] is Map ? json['school'] as Map : const {};
+    final klass = json['class'] is Map ? json['class'] as Map : const {};
+    final section = json['section'] is Map ? json['section'] as Map : const {};
+    return ApiUser(
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      type: json['type']?.toString() ?? '',
+      name: json['name']?.toString() ?? '',
+      schoolName: school['name']?.toString() ?? '',
+      year: json['year']?.toString(),
+      className: klass['name']?.toString(),
+      sectionName: section['name']?.toString(),
+    );
+  }
+}
+
+class ApiException extends DioException {
+  ApiException(
+    this.code,
+    this.apiMessage, {
+    RequestOptions? requestOptions,
+    Response<dynamic>? response,
+  }) : super(
+         requestOptions: requestOptions ?? RequestOptions(),
+         response: response,
+         message: apiMessage,
+       );
+
+  final String code;
+  final String apiMessage;
+}
