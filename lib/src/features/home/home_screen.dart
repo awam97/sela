@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../auth/auth_controller.dart';
 import '../../core/app_strings.dart';
+import '../admin/admin_attendance_screen.dart';
 import '../admin/admin_more_screen.dart';
 import '../admin/admin_students_screen.dart';
 import '../shared/events_screen.dart';
@@ -39,6 +40,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ? const [
                   AppStrings.home,
                   AppStrings.students,
+                  AppStrings.attendance,
                   AppStrings.messages,
                   AppStrings.more,
                 ]
@@ -63,6 +65,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ? <Widget>[
                   EventsScreen(apiClient: controller.apiClient),
                   AdminStudentsScreen(apiClient: controller.apiClient),
+                  AdminAttendanceScreen(apiClient: controller.apiClient),
                   MessagesScreen(apiClient: controller.apiClient),
                   AdminMoreScreen(controller: controller),
                 ]
