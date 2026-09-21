@@ -23,6 +23,7 @@ class _AdminStudentsScreenState extends State<AdminStudentsScreen> {
   int? _classId;
   int? _sectionId;
   String? _active;
+  var _filtersExpanded = false;
 
   @override
   void initState() {
@@ -176,34 +177,42 @@ class _AdminStudentsScreenState extends State<AdminStudentsScreen> {
   Widget _buildFilters(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 4),
-      child: Column(
-        children: [
-          TextField(
-            controller: _search,
-            textInputAction: TextInputAction.search,
-            decoration: InputDecoration(
-              hintText: 'بحث بالاسم أو رقم القيد...',
-              prefixIcon: const Icon(Icons.search),
-              isDense: true,
-              suffixIcon: IconButton(
-                icon: const Icon(Icons.refresh),
-                onPressed: _reload,
-                tooltip: 'بحث',
+      child: Card(
+        child: ExpansionTile(
+          initiallyExpanded: _filtersExpanded,
+          onExpansionChanged: (value) =>
+              setState(() => _filtersExpanded = value),
+          leading: const Icon(Icons.tune_outlined),
+          title: const Text('الفلاتر والبحث'),
+          childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+          children: [
+            TextField(
+              controller: _search,
+              textInputAction: TextInputAction.search,
+              decoration: InputDecoration(
+                hintText: 'بحث بالاسم أو رقم القيد...',
+                prefixIcon: const Icon(Icons.search),
+                isDense: true,
+                suffixIcon: IconButton(
+                  icon: const Icon(Icons.search),
+                  onPressed: _reload,
+                  tooltip: 'بحث',
+                ),
               ),
+              onSubmitted: (_) => _reload(),
             ),
-            onSubmitted: (_) => _reload(),
-          ),
-          const SizedBox(height: 8),
-          Row(
-            children: [
-              Expanded(child: _classDropdown()),
-              const SizedBox(width: 8),
-              Expanded(child: _sectionDropdown()),
-            ],
-          ),
-          const SizedBox(height: 8),
-          Row(children: [Expanded(child: _activeDropdown())]),
-        ],
+            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(child: _classDropdown()),
+                const SizedBox(width: 8),
+                Expanded(child: _sectionDropdown()),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Row(children: [Expanded(child: _activeDropdown())]),
+          ],
+        ),
       ),
     );
   }
@@ -212,9 +221,12 @@ class _AdminStudentsScreenState extends State<AdminStudentsScreen> {
     return DropdownButtonFormField<int?>(
       initialValue: _classId,
       isExpanded: true,
-      decoration: const InputDecoration(labelText: 'الصف', isDense: true),
+      decoration: const InputDecoration(
+        labelText: 'المرحلة الدراسية',
+        isDense: true,
+      ),
       items: [
-        const DropdownMenuItem<int?>(value: null, child: Text('كل الصفوف')),
+        const DropdownMenuItem<int?>(value: null, child: Text('كل المراحل')),
         for (final c in _classes)
           DropdownMenuItem<int?>(
             value: (c['id'] as num).toInt(),
@@ -231,7 +243,7 @@ class _AdminStudentsScreenState extends State<AdminStudentsScreen> {
       isExpanded: true,
       decoration: const InputDecoration(labelText: 'الفصل', isDense: true),
       items: [
-        const DropdownMenuItem<int?>(value: null, child: Text('كل الشعب')),
+        const DropdownMenuItem<int?>(value: null, child: Text('كل الفصول')),
         for (final s in _sections)
           DropdownMenuItem<int?>(
             value: (s['id'] as num).toInt(),

@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../auth/auth_controller.dart';
 import '../../core/app_strings.dart';
-import '../admin/admin_attendance_screen.dart';
 import '../admin/admin_dashboard_screen.dart';
 import '../admin/admin_more_screen.dart';
-import '../admin/admin_students_screen.dart';
+import '../admin/admin_services_screen.dart';
+import '../profile/profile_screen.dart';
 import '../shared/events_screen.dart';
 import '../shared/messages_screen.dart';
 import '../student/student_home_screen.dart';
@@ -40,10 +40,10 @@ class _HomeScreenState extends State<HomeScreen> {
         ? isAdmin
               ? const [
                   AppStrings.home,
-                  AppStrings.students,
-                  AppStrings.attendance,
-                  AppStrings.messages,
-                  AppStrings.more,
+                  'شؤون الطلبة',
+                  'شؤون الامتحانات',
+                  'الشؤون المالية',
+                  'ملفي الشخصي',
                 ]
               : const [AppStrings.home, AppStrings.messages, AppStrings.more]
         : user.type == 'teacher'
@@ -65,10 +65,19 @@ class _HomeScreenState extends State<HomeScreen> {
         ? isAdmin
               ? <Widget>[
                   AdminDashboardScreen(controller: controller),
-                  AdminStudentsScreen(apiClient: controller.apiClient),
-                  AdminAttendanceScreen(apiClient: controller.apiClient),
-                  MessagesScreen(apiClient: controller.apiClient),
-                  AdminMoreScreen(controller: controller),
+                  AdminServicesScreen(
+                    apiClient: controller.apiClient,
+                    category: AdminServiceCategory.students,
+                  ),
+                  AdminServicesScreen(
+                    apiClient: controller.apiClient,
+                    category: AdminServiceCategory.exams,
+                  ),
+                  AdminServicesScreen(
+                    apiClient: controller.apiClient,
+                    category: AdminServiceCategory.finance,
+                  ),
+                  ProfileScreen(controller: controller),
                 ]
               : <Widget>[
                   EventsScreen(apiClient: controller.apiClient),
@@ -106,10 +115,40 @@ class _HomeScreenState extends State<HomeScreen> {
         selectedIndex: _index,
         onDestinationSelected: (value) => setState(() => _index = value),
         destinations: [
-          for (final tab in tabs)
-            NavigationDestination(icon: const Icon(Icons.circle), label: tab),
+          for (var i = 0; i < tabs.length; i++)
+            _destination(tabs[i], i, user.name),
         ],
       ),
+    );
+  }
+
+  NavigationDestination _destination(String label, int index, String userName) {
+    final icon = switch (label) {
+      AppStrings.home => Icons.home_outlined,
+      AppStrings.timetable => Icons.calendar_month_outlined,
+      AppStrings.homework => Icons.assignment_outlined,
+      AppStrings.grades => Icons.workspace_premium_outlined,
+      AppStrings.attendance => Icons.fact_check_outlined,
+      AppStrings.messages => Icons.mail_outline,
+      AppStrings.students => Icons.groups_outlined,
+      'شؤون الطلبة' => Icons.groups_outlined,
+      'شؤون الامتحانات' => Icons.assignment_turned_in_outlined,
+      'الشؤون المالية' => Icons.account_balance_wallet_outlined,
+      AppStrings.more => Icons.more_horiz,
+      _ => Icons.circle_outlined,
+    };
+    if (label == 'ملفي الشخصي') {
+      final initial = userName.trim().isEmpty ? 'س' : userName.trim()[0];
+      return NavigationDestination(
+        icon: CircleAvatar(radius: 13, child: Text(initial)),
+        selectedIcon: CircleAvatar(radius: 14, child: Text(initial)),
+        label: label,
+      );
+    }
+    return NavigationDestination(
+      icon: Icon(icon),
+      selectedIcon: Icon(icon),
+      label: label,
     );
   }
 }

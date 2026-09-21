@@ -19,6 +19,7 @@ class _AdminAcademicsScreenState extends State<AdminAcademicsScreen> {
   List<Map<String, dynamic>> _subjects = const [];
   List<Map<String, dynamic>> _semesters = const [];
   int? _classId;
+  var _filtersExpanded = false;
 
   @override
   void initState() {
@@ -103,13 +104,10 @@ class _AdminAcademicsScreenState extends State<AdminAcademicsScreen> {
     final changed = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => _ClassFormSheet(
-        apiClient: widget.apiClient,
-        item: item,
-      ),
+      builder: (_) => _ClassFormSheet(apiClient: widget.apiClient, item: item),
     );
     if (changed == true) {
-      _showSnack(item == null ? 'تمت إضافة الفصل.' : 'تم تعديل الفصل.');
+      _showSnack(item == null ? 'تمت إضافة المرحلة.' : 'تم تعديل المرحلة.');
       await _load();
     }
   }
@@ -126,7 +124,7 @@ class _AdminAcademicsScreenState extends State<AdminAcademicsScreen> {
       ),
     );
     if (changed == true) {
-      _showSnack(item == null ? 'تمت إضافة الشعبة.' : 'تم تعديل الشعبة.');
+      _showSnack(item == null ? 'تمت إضافة الفصل.' : 'تم تعديل الفصل.');
       await _load();
     }
   }
@@ -152,13 +150,13 @@ class _AdminAcademicsScreenState extends State<AdminAcademicsScreen> {
     final changed = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
-      builder: (_) => _SemesterFormSheet(
-        apiClient: widget.apiClient,
-        item: item,
-      ),
+      builder: (_) =>
+          _SemesterFormSheet(apiClient: widget.apiClient, item: item),
     );
     if (changed == true) {
-      _showSnack(item == null ? 'تمت إضافة الفصل الدراسي.' : 'تم تعديل الفصل الدراسي.');
+      _showSnack(
+        item == null ? 'تمت إضافة الفصل الدراسي.' : 'تم تعديل الفصل الدراسي.',
+      );
       await _load();
     }
   }
@@ -233,13 +231,13 @@ class _AdminAcademicsScreenState extends State<AdminAcademicsScreen> {
                 padding: const EdgeInsets.all(20),
                 children: [
                   _HeaderCard(
-                    title: 'الفصول الدراسية',
-                    subtitle: 'إدارة اسم الفصل ونظام الدرجات والرسوم.',
-                    actionLabel: 'إضافة فصل',
+                    title: 'المراحل الدراسية',
+                    subtitle: 'إدارة اسم المرحلة ونظام الدرجات والرسوم.',
+                    actionLabel: 'إضافة مرحلة',
                     onAction: () => _openClassForm(),
                   ),
                   if (_classes.isEmpty)
-                    const DetailCard(title: 'لا توجد فصول بعد.')
+                    const DetailCard(title: 'لا توجد مراحل دراسية بعد.')
                   else
                     for (final item in _classes)
                       _AcademicTile(
@@ -250,57 +248,78 @@ class _AdminAcademicsScreenState extends State<AdminAcademicsScreen> {
                         onDelete: () => _confirmDelete(
                           title: item['name']?.toString() ?? '',
                           path: 'admin/classes/${item['id']}',
-                          success: 'تم حذف الفصل.',
+                          success: 'تم حذف المرحلة.',
                         ),
                       ),
                   const SizedBox(height: 12),
                   if (_classes.isNotEmpty) ...[
-                    DropdownButtonFormField<int>(
-                      initialValue: _classId,
-                      decoration: const InputDecoration(
-                        labelText: 'الفصل الحالي',
-                        border: OutlineInputBorder(),
-                      ),
-                      items: [
-                        for (final item in _classes)
-                          DropdownMenuItem<int>(
-                            value: _id(item),
-                            child: Text(item['name']?.toString() ?? ''),
+                    Card(
+                      child: ExpansionTile(
+                        initiallyExpanded: _filtersExpanded,
+                        onExpansionChanged: (value) =>
+                            setState(() => _filtersExpanded = value),
+                        leading: const Icon(Icons.tune_outlined),
+                        title: const Text('الفلاتر'),
+                        childrenPadding: const EdgeInsets.fromLTRB(
+                          16,
+                          0,
+                          16,
+                          16,
+                        ),
+                        children: [
+                          DropdownButtonFormField<int>(
+                            initialValue: _classId,
+                            decoration: const InputDecoration(
+                              labelText: 'المرحلة الحالية',
+                              border: OutlineInputBorder(),
+                            ),
+                            items: [
+                              for (final item in _classes)
+                                DropdownMenuItem<int>(
+                                  value: _id(item),
+                                  child: Text(item['name']?.toString() ?? ''),
+                                ),
+                            ],
+                            onChanged: _selectClass,
                           ),
-                      ],
-                      onChanged: _selectClass,
+                        ],
+                      ),
                     ),
                     const SizedBox(height: 16),
                   ],
                   _HeaderCard(
-                    title: 'الشُعب',
-                    subtitle: 'الشُعب الخاصة بالفصل المحدد.',
-                    actionLabel: 'إضافة شعبة',
-                    onAction: _classes.isEmpty ? null : () => _openSectionForm(),
+                    title: 'الفصول',
+                    subtitle: 'الفصول الخاصة بالمرحلة المحددة.',
+                    actionLabel: 'إضافة فصل',
+                    onAction: _classes.isEmpty
+                        ? null
+                        : () => _openSectionForm(),
                   ),
                   if (_sections.isEmpty)
-                    const DetailCard(title: 'لا توجد شُعب لهذا الفصل.')
+                    const DetailCard(title: 'لا توجد فصول لهذه المرحلة.')
                   else
                     for (final item in _sections)
                       _AcademicTile(
                         title: item['name']?.toString() ?? '',
-                        subtitle: 'تابعة للفصل المحدد',
+                        subtitle: 'تابعة للمرحلة المحددة',
                         onEdit: () => _openSectionForm(item),
                         onDelete: () => _confirmDelete(
                           title: item['name']?.toString() ?? '',
                           path: 'admin/sections/${item['id']}',
-                          success: 'تم حذف الشعبة.',
+                          success: 'تم حذف الفصل.',
                         ),
                       ),
                   const SizedBox(height: 12),
                   _HeaderCard(
                     title: 'المواد',
-                    subtitle: 'النسب والدرجات القصوى لمواد الفصل المحدد.',
+                    subtitle: 'النسب والدرجات القصوى لمواد المرحلة المحددة.',
                     actionLabel: 'إضافة مادة',
-                    onAction: _classes.isEmpty ? null : () => _openSubjectForm(),
+                    onAction: _classes.isEmpty
+                        ? null
+                        : () => _openSubjectForm(),
                   ),
                   if (_subjects.isEmpty)
-                    const DetailCard(title: 'لا توجد مواد لهذا الفصل.')
+                    const DetailCard(title: 'لا توجد مواد لهذه المرحلة.')
                   else
                     for (final item in _subjects)
                       _AcademicTile(
@@ -316,13 +335,13 @@ class _AdminAcademicsScreenState extends State<AdminAcademicsScreen> {
                       ),
                   const SizedBox(height: 12),
                   _HeaderCard(
-                    title: 'الفصول الدراسية للشهادة',
+                    title: 'الفترات الدراسية للشهادة',
                     subtitle: 'الفترات المستخدمة في استمارة الدرجات.',
-                    actionLabel: 'إضافة فصل دراسي',
+                    actionLabel: 'إضافة فترة دراسية',
                     onAction: () => _openSemesterForm(),
                   ),
                   if (_semesters.isEmpty)
-                    const DetailCard(title: 'لا توجد فصول دراسية بعد.')
+                    const DetailCard(title: 'لا توجد فترات دراسية بعد.')
                   else
                     for (final item in _semesters)
                       _AcademicTile(
@@ -332,7 +351,7 @@ class _AdminAcademicsScreenState extends State<AdminAcademicsScreen> {
                         onDelete: () => _confirmDelete(
                           title: item['name']?.toString() ?? '',
                           path: 'admin/semesters/${item['id']}',
-                          success: 'تم حذف الفصل الدراسي.',
+                          success: 'تم حذف الفترة الدراسية.',
                         ),
                       ),
                 ],
@@ -472,7 +491,10 @@ class _ClassFormSheetState extends State<_ClassFormSheet> {
       if (item == null) {
         await widget.apiClient.postMap('admin/classes', data: data);
       } else {
-        await widget.apiClient.putMap('admin/classes/${item['id']}', data: data);
+        await widget.apiClient.putMap(
+          'admin/classes/${item['id']}',
+          data: data,
+        );
       }
       if (mounted) {
         Navigator.of(context).pop(true);
@@ -489,13 +511,13 @@ class _ClassFormSheetState extends State<_ClassFormSheet> {
   @override
   Widget build(BuildContext context) {
     return _SheetFrame(
-      title: widget.item == null ? 'إضافة فصل' : 'تعديل فصل',
+      title: widget.item == null ? 'إضافة مرحلة' : 'تعديل مرحلة',
       child: Form(
         key: _formKey,
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _TextField(controller: _name, label: 'اسم الفصل'),
+            _TextField(controller: _name, label: 'اسم المرحلة'),
             const SizedBox(height: 12),
             DropdownButtonFormField<int>(
               initialValue: _type,
@@ -594,7 +616,7 @@ class _SectionFormSheetState extends State<_SectionFormSheet> {
   @override
   Widget build(BuildContext context) {
     return _SheetFrame(
-      title: widget.item == null ? 'إضافة شعبة' : 'تعديل شعبة',
+      title: widget.item == null ? 'إضافة فصل' : 'تعديل فصل',
       child: Form(
         key: _formKey,
         child: Column(
@@ -606,7 +628,7 @@ class _SectionFormSheetState extends State<_SectionFormSheet> {
               onChanged: (value) => setState(() => _classId = value),
             ),
             const SizedBox(height: 12),
-            _TextField(controller: _name, label: 'اسم الشعبة'),
+            _TextField(controller: _name, label: 'اسم الفصل'),
             const SizedBox(height: 16),
             FilledButton(
               onPressed: _saving ? null : _save,
@@ -694,7 +716,10 @@ class _SubjectFormSheetState extends State<_SubjectFormSheet> {
       if (item == null) {
         await widget.apiClient.postMap('admin/subjects', data: data);
       } else {
-        await widget.apiClient.putMap('admin/subjects/${item['id']}', data: data);
+        await widget.apiClient.putMap(
+          'admin/subjects/${item['id']}',
+          data: data,
+        );
       }
       if (mounted) {
         Navigator.of(context).pop(true);
@@ -739,11 +764,7 @@ class _SubjectFormSheetState extends State<_SubjectFormSheet> {
                 number: true,
               ),
               const SizedBox(height: 12),
-              _TextField(
-                controller: _la1,
-                label: 'درجة الأعمال',
-                number: true,
-              ),
+              _TextField(controller: _la1, label: 'درجة الأعمال', number: true),
               const SizedBox(height: 12),
               _TextField(
                 controller: _la2,
@@ -823,7 +844,7 @@ class _SemesterFormSheetState extends State<_SemesterFormSheet> {
   @override
   Widget build(BuildContext context) {
     return _SheetFrame(
-      title: widget.item == null ? 'إضافة فصل دراسي' : 'تعديل فصل دراسي',
+      title: widget.item == null ? 'إضافة فترة دراسية' : 'تعديل فترة دراسية',
       child: Form(
         key: _formKey,
         child: Column(
@@ -905,7 +926,10 @@ class _TextField extends StatelessWidget {
       keyboardType: number
           ? const TextInputType.numberWithOptions(decimal: true)
           : TextInputType.text,
-      decoration: InputDecoration(labelText: label, border: const OutlineInputBorder()),
+      decoration: InputDecoration(
+        labelText: label,
+        border: const OutlineInputBorder(),
+      ),
       validator: (value) {
         final text = value?.trim() ?? '';
         if (text.isEmpty) {
@@ -936,7 +960,7 @@ class _ClassPicker extends StatelessWidget {
     return DropdownButtonFormField<int>(
       initialValue: value,
       decoration: const InputDecoration(
-        labelText: 'الفصل',
+        labelText: 'المرحلة الدراسية',
         border: OutlineInputBorder(),
       ),
       items: [
