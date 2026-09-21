@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 import '../../auth/auth_controller.dart';
+import '../shared/events_screen.dart';
+import '../shared/messages_screen.dart';
 import 'student_attendance_screen.dart';
 import 'student_invoices_screen.dart';
 
@@ -25,6 +27,16 @@ class StudentMoreScreen extends StatelessWidget {
           icon: Icons.receipt_long_outlined,
           builder: (_) =>
               StudentInvoicesScreen(apiClient: controller.apiClient),
+        ),
+        _MoreTile(
+          title: 'الرسائل',
+          icon: Icons.chat_bubble_outline,
+          builder: (_) => MessagesScreen(apiClient: controller.apiClient),
+        ),
+        _MoreTile(
+          title: 'الأحداث',
+          icon: Icons.event_outlined,
+          builder: (_) => EventsScreen(apiClient: controller.apiClient),
         ),
         _MoreTile(
           title: 'تسجيل الخروج',

@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 
 import '../../auth/auth_controller.dart';
-import '../../core/api_client.dart';
 import '../../core/app_strings.dart';
 import '../student/student_home_screen.dart';
 import '../student/student_homework_screen.dart';
 import '../student/student_marks_screen.dart';
 import '../student/student_more_screen.dart';
 import '../student/student_timetable_screen.dart';
+import '../shared/messages_screen.dart';
+import '../teacher/teacher_attendance_screen.dart';
+import '../teacher/teacher_home_screen.dart';
+import '../teacher/teacher_homework_screen.dart';
+import '../teacher/teacher_more_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({required this.controller, super.key});
@@ -42,11 +46,11 @@ class _HomeScreenState extends State<HomeScreen> {
           ];
     final pages = user.type == 'teacher'
         ? <Widget>[
-            _TeacherPlaceholder(controller: controller),
-            _TeacherPlaceholder(controller: controller),
-            _TeacherPlaceholder(controller: controller),
-            _TeacherPlaceholder(controller: controller),
-            StudentMoreScreen(controller: controller),
+            TeacherHomeScreen(apiClient: controller.apiClient),
+            TeacherAttendanceScreen(apiClient: controller.apiClient),
+            TeacherHomeworkScreen(apiClient: controller.apiClient),
+            MessagesScreen(apiClient: controller.apiClient),
+            TeacherMoreScreen(controller: controller),
           ]
         : <Widget>[
             StudentHomeScreen(apiClient: controller.apiClient),
@@ -74,55 +78,6 @@ class _HomeScreenState extends State<HomeScreen> {
           for (final tab in tabs)
             NavigationDestination(icon: const Icon(Icons.circle), label: tab),
         ],
-      ),
-    );
-  }
-}
-
-class _TeacherPlaceholder extends StatelessWidget {
-  const _TeacherPlaceholder({required this.controller});
-
-  final AuthController controller;
-
-  @override
-  Widget build(BuildContext context) {
-    return ListView(
-      padding: const EdgeInsets.all(20),
-      children: [
-        _SummaryCard(user: controller.user!),
-        const SizedBox(height: 18),
-        Text(
-          AppStrings.teacherReady,
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-      ],
-    );
-  }
-}
-
-class _SummaryCard extends StatelessWidget {
-  const _SummaryCard({required this.user});
-
-  final ApiUser user;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              user.schoolName,
-              style: Theme.of(context).textTheme.titleLarge,
-            ),
-            const SizedBox(height: 12),
-            Text(user.year ?? ''),
-            if (user.className != null) Text(user.className!),
-            if (user.sectionName != null) Text(user.sectionName!),
-          ],
-        ),
       ),
     );
   }
