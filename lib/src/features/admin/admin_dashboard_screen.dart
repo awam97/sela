@@ -34,26 +34,29 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
   }
 
   Future<_DashboardStats> _loadStats() async {
-    final classesData = await _apiClient.getMap('admin/classes');
+    final classesData = await _safeMap('admin/classes');
     final classes = (classesData['classes'] as List? ?? const [])
         .cast<Map>()
         .map((item) => Map<String, dynamic>.from(item))
         .toList();
-    final studentsFuture = _apiClient.getMap('admin/students');
-    final semestersFuture = _apiClient.getMap('admin/semesters');
-    final expensesFuture = _apiClient.getMap('admin/expenses');
+    final studentsFuture = _safeMap('admin/students');
+    final semestersFuture = _safeMap('admin/semesters');
+    final expensesFuture = _safeMap('admin/expenses');
     final perClass = await Future.wait(
       classes.map((klass) async {
         final classId = (klass['id'] as num?)?.toInt() ?? 0;
-        final sectionsFuture = _apiClient.getMap(
+        if (classId <= 0) {
+          return const _ClassStats(sections: 0, subjects: 0, paid: 0, due: 0);
+        }
+        final sectionsFuture = _safeMap(
           'admin/sections',
           queryParameters: {'class_id': '$classId'},
         );
-        final subjectsFuture = _apiClient.getMap(
+        final subjectsFuture = _safeMap(
           'admin/subjects',
           queryParameters: {'class_id': '$classId'},
         );
-        final invoicesFuture = _apiClient.getMap(
+        final invoicesFuture = _safeMap(
           'admin/invoices',
           queryParameters: {'class_id': '$classId'},
         );
@@ -100,6 +103,17 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
     );
   }
 
+  Future<Map<String, dynamic>> _safeMap(
+    String path, {
+    Map<String, dynamic>? queryParameters,
+  }) async {
+    try {
+      return await _apiClient.getMap(path, queryParameters: queryParameters);
+    } on Exception {
+      return const {};
+    }
+  }
+
   void _reload() {
     setState(() {
       _future = _loadStats();
@@ -139,10 +153,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   child: Center(child: CircularProgressIndicator()),
                 );
               }
-              if (snapshot.hasError) {
-                return _ErrorCard(onRetry: _reload);
-              }
-              return _StatsSection(stats: snapshot.data!);
+              return _StatsSection(
+                stats: snapshot.data ?? _DashboardStats.empty(),
+              );
             },
           ),
           const SizedBox(height: 8),
@@ -425,31 +438,6 @@ class _ServicesGrid extends StatelessWidget {
   }
 }
 
-class _ErrorCard extends StatelessWidget {
-  const _ErrorCard({required this.onRetry});
-
-  final VoidCallback onRetry;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('تعذر تحميل الإحصائيات', style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 8),
-            const Text('يمكنك استخدام الخدمات، أو إعادة المحاولة.'),
-            const SizedBox(height: 12),
-            OutlinedButton(onPressed: onRetry, child: const Text('إعادة المحاولة')),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class _DashboardStats {
   const _DashboardStats({
     required this.year,
@@ -465,6 +453,23 @@ class _DashboardStats {
     required this.due,
     required this.expenses,
   });
+
+  factory _DashboardStats.empty() {
+    return const _DashboardStats(
+      year: '',
+      currency: 'د.ل',
+      classes: 0,
+      sections: 0,
+      subjects: 0,
+      semesters: 0,
+      students: 0,
+      activeStudents: 0,
+      withdrawnStudents: 0,
+      paid: 0,
+      due: 0,
+      expenses: 0,
+    );
+  }
 
   final String year;
   final String currency;
