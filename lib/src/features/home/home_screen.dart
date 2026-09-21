@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../auth/auth_controller.dart';
 import '../../core/app_strings.dart';
 import '../admin/admin_attendance_screen.dart';
+import '../admin/admin_dashboard_screen.dart';
 import '../admin/admin_more_screen.dart';
 import '../admin/admin_students_screen.dart';
 import '../shared/events_screen.dart';
@@ -63,7 +64,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final pages = isStaff
         ? isAdmin
               ? <Widget>[
-                  EventsScreen(apiClient: controller.apiClient),
+                  AdminDashboardScreen(controller: controller),
                   AdminStudentsScreen(apiClient: controller.apiClient),
                   AdminAttendanceScreen(apiClient: controller.apiClient),
                   MessagesScreen(apiClient: controller.apiClient),
