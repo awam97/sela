@@ -34,6 +34,8 @@ class AuthController extends ChangeNotifier {
   DateTime? _backgroundedAt;
 
   bool get isAuthenticated => state == AuthState.authenticated && user != null;
+  bool get hasSession => state == AuthState.authenticated;
+  ApiClient get apiClient => _apiClient;
 
   Future<void> restore() async {
     final tokens = await _tokenStore.read();
@@ -47,6 +49,9 @@ class AuthController extends ChangeNotifier {
     state = AuthState.authenticated;
     notifyListeners();
     await unlockIfNeeded();
+    if (!locked) {
+      await loadMe();
+    }
   }
 
   Future<void> login({
@@ -99,7 +104,7 @@ class AuthController extends ChangeNotifier {
   }
 
   Future<void> unlockIfNeeded() async {
-    if (!isAuthenticated) {
+    if (!hasSession) {
       return;
     }
     final backgroundedAt = _backgroundedAt;
@@ -117,6 +122,29 @@ class AuthController extends ChangeNotifier {
       locked = false;
       _backgroundedAt = null;
       notifyListeners();
+      if (user == null) {
+        await loadMe();
+      }
     }
+  }
+
+  Future<void> loadMe() async {
+    try {
+      user = await _apiClient.me();
+      state = AuthState.authenticated;
+    } on ApiException catch (e) {
+      if (e.code == 'unauthorized' ||
+          e.code == 'invalid_refresh' ||
+          e.code == 'session_revoked' ||
+          e.code == 'account_disabled') {
+        await _tokenStore.clear();
+        state = AuthState.unauthenticated;
+        user = null;
+        locked = false;
+      } else {
+        error = e.apiMessage;
+      }
+    }
+    notifyListeners();
   }
 }

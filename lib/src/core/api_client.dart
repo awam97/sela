@@ -78,6 +78,43 @@ class ApiClient {
     }
   }
 
+  Future<ApiUser> me() async {
+    final response = await getMap('me');
+    return ApiUser.fromJson(_expectMap(response['user']));
+  }
+
+  Future<Map<String, dynamic>> getMap(
+    String path, {
+    Map<String, dynamic>? queryParameters,
+  }) async {
+    final response = await dio.get<Map<String, dynamic>>(
+      path,
+      queryParameters: queryParameters,
+    );
+    return _expectMap(response.data);
+  }
+
+  Future<Map<String, dynamic>> postMap(
+    String path, {
+    Map<String, dynamic>? data,
+  }) async {
+    final response = await dio.post<Map<String, dynamic>>(path, data: data);
+    return _expectMap(response.data);
+  }
+
+  Future<Map<String, dynamic>> putMap(
+    String path, {
+    Map<String, dynamic>? data,
+  }) async {
+    final response = await dio.put<Map<String, dynamic>>(path, data: data);
+    return _expectMap(response.data);
+  }
+
+  Future<Map<String, dynamic>> deleteMap(String path) async {
+    final response = await dio.delete<Map<String, dynamic>>(path);
+    return _expectMap(response.data);
+  }
+
   Future<AuthTokens?> refreshToken() {
     _refreshing ??= _refreshTokenOnce().whenComplete(() {
       _refreshing = null;
