@@ -1,5 +1,5 @@
 class AppStrings {
-  static const appName = 'سيلا بلس';
+  static const appName = 'منصة صلة';
   static const loginTitle = 'تسجيل الدخول';
   static const username = 'اسم المستخدم';
   static const password = 'كلمة المرور';
