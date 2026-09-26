@@ -24,7 +24,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('سيلا بلس'), findsOneWidget);
+    expect(find.text('منصة صلة'), findsOneWidget);
     expect(find.text('تسجيل الدخول'), findsOneWidget);
     final directionality = tester.widget<Directionality>(
       find.byType(Directionality).first,
