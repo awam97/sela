@@ -255,6 +255,7 @@ class ApiUser {
     this.sectionName,
     this.phone,
     this.gender,
+    this.photoUrl,
   });
 
   final int id;
@@ -266,6 +267,7 @@ class ApiUser {
   final String? sectionName;
   final String? phone;
   final String? gender;
+  final String? photoUrl;
 
   factory ApiUser.fromJson(Map<String, dynamic> json) {
     final school = json['school'] is Map ? json['school'] as Map : const {};
@@ -281,6 +283,7 @@ class ApiUser {
       sectionName: section['name']?.toString(),
       phone: json['phone']?.toString(),
       gender: json['gender']?.toString(),
+      photoUrl: json['photo_url']?.toString(),
     );
   }
 }

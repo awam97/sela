@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../core/api_client.dart';
 import '../../core/app_strings.dart';
 import '../shared/detail_card.dart';
+import '../shared/user_avatar.dart';
 import 'admin_student_detail_screen.dart';
 import 'admin_student_edit_screen.dart';
 
@@ -296,8 +297,9 @@ class _StudentTile extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 12),
       child: ListTile(
-        leading: CircleAvatar(
-          child: Icon(active ? Icons.person : Icons.person_off),
+        leading: UserAvatar(
+          name: student['name']?.toString() ?? '',
+          photoUrl: student['photo_url']?.toString(),
         ),
         title: Text(student['name']?.toString() ?? ''),
         subtitle: Text(placement.trim()),

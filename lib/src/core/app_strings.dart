@@ -14,6 +14,8 @@ class AppStrings {
   static const homework = 'الواجبات';
   static const grades = 'الدرجات';
   static const more = 'المزيد';
+  static const services = 'الخدمات';
+  static const profile = 'ملفي الشخصي';
   static const attendance = 'الحضور';
   static const messages = 'الرسائل';
   static const students = 'الطلاب';

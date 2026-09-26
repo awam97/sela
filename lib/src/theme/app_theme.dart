@@ -9,6 +9,7 @@ class AppTheme {
       seedColor: primary,
       primary: primary,
       secondary: secondary,
+      onPrimary: Colors.white,
       surface: const Color(0xFFFBFCFC),
     );
     return ThemeData(
@@ -16,6 +17,16 @@ class AppTheme {
       colorScheme: scheme,
       scaffoldBackgroundColor: const Color(0xFFF5F8F8),
       textTheme: textTheme,
+      appBarTheme: AppBarTheme(
+        backgroundColor: primary,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        centerTitle: true,
+        titleTextStyle: textTheme.titleLarge?.copyWith(
+          color: Colors.white,
+          fontWeight: FontWeight.w800,
+        ),
+      ),
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: Colors.white,
@@ -36,6 +47,17 @@ class AppTheme {
         color: Colors.white,
         elevation: 0,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22)),
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        indicatorColor: secondary.withValues(alpha: 0.16),
+        backgroundColor: Colors.white,
+      ),
+      dividerTheme: DividerThemeData(color: primary.withValues(alpha: 0.12)),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: Colors.white,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+        ),
       ),
     );
   }

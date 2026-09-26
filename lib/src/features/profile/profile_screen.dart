@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../auth/auth_controller.dart';
 import '../../core/api_client.dart';
 import '../shared/detail_card.dart';
+import '../shared/user_avatar.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({required this.controller, super.key});
@@ -114,7 +115,6 @@ class _ProfileHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final initial = user.name.trim().isEmpty ? 'س' : user.name.trim()[0];
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(22),
@@ -131,17 +131,7 @@ class _ProfileHeader extends StatelessWidget {
           Stack(
             alignment: Alignment.bottomLeft,
             children: [
-              CircleAvatar(
-                radius: 38,
-                backgroundColor: Colors.white,
-                child: Text(
-                  initial,
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    color: const Color(0xFF174A55),
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
+              UserAvatar(name: user.name, photoUrl: user.photoUrl, radius: 38),
               IconButton.filledTonal(
                 onPressed: onEditPicture,
                 icon: const Icon(Icons.camera_alt_outlined, size: 16),

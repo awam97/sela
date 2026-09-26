@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/api_client.dart';
 import '../shared/detail_card.dart';
+import '../shared/user_avatar.dart';
 import 'admin_student_edit_screen.dart';
 import 'admin_student_placement_screen.dart';
 
@@ -153,6 +154,16 @@ class _AdminStudentDetailScreenState extends State<AdminStudentDetailScreen> {
     return ListView(
       padding: const EdgeInsets.all(20),
       children: [
+        Center(
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 16),
+            child: UserAvatar(
+              name: student['name']?.toString() ?? '',
+              photoUrl: student['photo_url']?.toString(),
+              radius: 44,
+            ),
+          ),
+        ),
         DetailCard(
           title: student['name']?.toString() ?? '',
           subtitle:

@@ -3,20 +3,20 @@ import 'package:flutter/material.dart';
 import '../../auth/auth_controller.dart';
 import '../../core/app_strings.dart';
 import '../admin/admin_dashboard_screen.dart';
-import '../admin/admin_more_screen.dart';
 import '../admin/admin_services_screen.dart';
 import '../profile/profile_screen.dart';
 import '../shared/events_screen.dart';
 import '../shared/messages_screen.dart';
+import '../shared/user_avatar.dart';
 import '../student/student_home_screen.dart';
 import '../student/student_homework_screen.dart';
 import '../student/student_marks_screen.dart';
-import '../student/student_more_screen.dart';
+import '../student/student_services_screen.dart';
 import '../student/student_timetable_screen.dart';
 import '../teacher/teacher_attendance_screen.dart';
 import '../teacher/teacher_home_screen.dart';
 import '../teacher/teacher_homework_screen.dart';
-import '../teacher/teacher_more_screen.dart';
+import '../teacher/teacher_services_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({required this.controller, super.key});
@@ -34,70 +34,59 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final controller = widget.controller;
     final user = controller.user!;
-    final isStaff = user.type == 'admin' || user.type == 'super';
     final isAdmin = user.type == 'admin';
-    final tabs = isStaff
-        ? isAdmin
-              ? const [
-                  AppStrings.home,
-                  'شؤون الطلبة',
-                  'شؤون الامتحانات',
-                  'الشؤون المالية',
-                  'ملفي الشخصي',
-                ]
-              : const [AppStrings.home, AppStrings.messages, AppStrings.more]
+    final isSuper = user.type == 'super';
+    final tabs = isAdmin
+        ? const [
+            AppStrings.home,
+            AppStrings.services,
+            AppStrings.messages,
+            AppStrings.profile,
+          ]
+        : isSuper
+        ? const [AppStrings.home, AppStrings.messages, AppStrings.more]
         : user.type == 'teacher'
         ? const [
             AppStrings.home,
             AppStrings.attendance,
             AppStrings.homework,
             AppStrings.messages,
-            AppStrings.more,
+            AppStrings.services,
           ]
         : const [
             AppStrings.home,
             AppStrings.timetable,
             AppStrings.homework,
             AppStrings.grades,
-            AppStrings.more,
+            AppStrings.services,
           ];
-    final pages = isStaff
-        ? isAdmin
-              ? <Widget>[
-                  AdminDashboardScreen(controller: controller),
-                  AdminServicesScreen(
-                    apiClient: controller.apiClient,
-                    category: AdminServiceCategory.students,
-                  ),
-                  AdminServicesScreen(
-                    apiClient: controller.apiClient,
-                    category: AdminServiceCategory.exams,
-                  ),
-                  AdminServicesScreen(
-                    apiClient: controller.apiClient,
-                    category: AdminServiceCategory.finance,
-                  ),
-                  ProfileScreen(controller: controller),
-                ]
-              : <Widget>[
-                  EventsScreen(apiClient: controller.apiClient),
-                  MessagesScreen(apiClient: controller.apiClient),
-                  AdminMoreScreen(controller: controller),
-                ]
+    final pages = isAdmin
+        ? <Widget>[
+            AdminDashboardScreen(controller: controller),
+            AdminServicesScreen(controller: controller),
+            MessagesScreen(apiClient: controller.apiClient),
+            ProfileScreen(controller: controller),
+          ]
+        : isSuper
+        ? <Widget>[
+            EventsScreen(apiClient: controller.apiClient),
+            MessagesScreen(apiClient: controller.apiClient),
+            AdminServicesScreen(controller: controller),
+          ]
         : user.type == 'teacher'
         ? <Widget>[
             TeacherHomeScreen(apiClient: controller.apiClient),
             TeacherAttendanceScreen(apiClient: controller.apiClient),
             TeacherHomeworkScreen(apiClient: controller.apiClient),
             MessagesScreen(apiClient: controller.apiClient),
-            TeacherMoreScreen(controller: controller),
+            TeacherServicesScreen(controller: controller),
           ]
         : <Widget>[
             StudentHomeScreen(apiClient: controller.apiClient),
             StudentTimetableScreen(apiClient: controller.apiClient),
             StudentHomeworkScreen(apiClient: controller.apiClient),
             StudentMarksScreen(apiClient: controller.apiClient),
-            StudentMoreScreen(controller: controller),
+            StudentServicesScreen(controller: controller),
           ];
 
     return Scaffold(
@@ -106,6 +95,7 @@ class _HomeScreenState extends State<HomeScreen> {
         actions: [
           TextButton(
             onPressed: controller.busy ? null : controller.logout,
+            style: TextButton.styleFrom(foregroundColor: Colors.white),
             child: const Text(AppStrings.logout),
           ),
         ],
@@ -115,14 +105,13 @@ class _HomeScreenState extends State<HomeScreen> {
         selectedIndex: _index,
         onDestinationSelected: (value) => setState(() => _index = value),
         destinations: [
-          for (var i = 0; i < tabs.length; i++)
-            _destination(tabs[i], i, user.name),
+          for (var i = 0; i < tabs.length; i++) _destination(tabs[i], i, user),
         ],
       ),
     );
   }
 
-  NavigationDestination _destination(String label, int index, String userName) {
+  NavigationDestination _destination(String label, int index, dynamic user) {
     final icon = switch (label) {
       AppStrings.home => Icons.home_outlined,
       AppStrings.timetable => Icons.calendar_month_outlined,
@@ -130,18 +119,18 @@ class _HomeScreenState extends State<HomeScreen> {
       AppStrings.grades => Icons.workspace_premium_outlined,
       AppStrings.attendance => Icons.fact_check_outlined,
       AppStrings.messages => Icons.mail_outline,
-      AppStrings.students => Icons.groups_outlined,
-      'شؤون الطلبة' => Icons.groups_outlined,
-      'شؤون الامتحانات' => Icons.assignment_turned_in_outlined,
-      'الشؤون المالية' => Icons.account_balance_wallet_outlined,
+      AppStrings.services => Icons.grid_view_outlined,
       AppStrings.more => Icons.more_horiz,
       _ => Icons.circle_outlined,
     };
-    if (label == 'ملفي الشخصي') {
-      final initial = userName.trim().isEmpty ? 'س' : userName.trim()[0];
+    if (label == AppStrings.profile) {
       return NavigationDestination(
-        icon: CircleAvatar(radius: 13, child: Text(initial)),
-        selectedIcon: CircleAvatar(radius: 14, child: Text(initial)),
+        icon: UserAvatar(name: user.name, photoUrl: user.photoUrl, radius: 13),
+        selectedIcon: UserAvatar(
+          name: user.name,
+          photoUrl: user.photoUrl,
+          radius: 14,
+        ),
         label: label,
       );
     }
