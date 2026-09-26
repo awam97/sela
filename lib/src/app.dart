@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'auth/auth_controller.dart';
+import 'core/api_client.dart';
 import 'core/app_strings.dart';
 import 'features/home/home_screen.dart';
 import 'features/login/login_screen.dart';
@@ -23,6 +24,7 @@ class _SelaAppState extends State<SelaApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    ApiClient.shared = widget.authController.apiClient;
     widget.authController.restore();
   }
 

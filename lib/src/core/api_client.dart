@@ -1,6 +1,7 @@
 // ignore_for_file: prefer_initializing_formals, use_super_parameters
 
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 
@@ -32,6 +33,68 @@ class ApiClient {
   final Dio dio;
   final TokenStore _tokenStore;
   Future<AuthTokens?>? _refreshing;
+
+  /// The app uses one API client per session; screens without a controller
+  /// (avatars) read it from here.
+  static ApiClient? shared;
+
+  final Map<String, Uint8List> _photoBytes = {};
+  final Map<String, Future<Uint8List>> _photoFutures = {};
+
+  /// Loads a private photo (a path relative to the base URL) with the app's
+  /// bearer token, cached in memory so list rows do not refetch each build.
+  Future<Uint8List> fetchPhoto(String relative) {
+    return _photoFutures.putIfAbsent(relative, () async {
+      try {
+        final response = await dio.get<List<int>>(
+          relative,
+          options: Options(responseType: ResponseType.bytes),
+        );
+        final bytes = Uint8List.fromList(response.data ?? const []);
+        _photoBytes[relative] = bytes;
+        return bytes;
+      } catch (_) {
+        _photoFutures.remove(relative);
+        rethrow;
+      }
+    });
+  }
+
+  /// Drops the cached bytes (after a photo upload, force the avatar to reload).
+  void forgetPhoto(String relative) {
+    _photoBytes.remove(relative);
+    _photoFutures.remove(relative);
+  }
+
+  Future<String> updateName(String name) async {
+    final data = await postMap('me/name', data: {'name': name});
+    return data['name']?.toString() ?? name;
+  }
+
+  Future<String> updatePhoto(Uint8List bytes) async {
+    final form = FormData.fromMap({
+      'photo': MultipartFile.fromBytes(bytes, filename: 'photo.jpg'),
+    });
+    final response = await dio.post<Map<String, dynamic>>('me/photo', data: form);
+    final data = _expectMap(response.data);
+    return data['photo_url']?.toString() ?? '';
+  }
+
+  Future<List<DeviceSession>> devices() async {
+    final data = await getMap('me/devices');
+    final list = data['devices'];
+    if (list is! List) {
+      return const [];
+    }
+    return list
+        .whereType<Map>()
+        .map((row) => DeviceSession.fromJson(Map<String, dynamic>.from(row)))
+        .toList();
+  }
+
+  Future<void> revokeDevice(int sessionId) async {
+    await postMap('me/devices/$sessionId/revoke');
+  }
 
   static String _httpsOnly(String baseUrl) {
     final uri = Uri.parse(baseUrl);
@@ -302,4 +365,43 @@ class ApiException extends DioException {
 
   final String code;
   final String apiMessage;
+}
+
+class DeviceSession {
+  const DeviceSession({
+    required this.id,
+    required this.deviceName,
+    required this.platform,
+    required this.appVersion,
+    required this.ip,
+    required this.createdAt,
+    required this.lastUsedAt,
+    required this.current,
+  });
+
+  final int id;
+  final String deviceName;
+  final String platform;
+  final String appVersion;
+  final String ip;
+  final DateTime createdAt;
+  final DateTime lastUsedAt;
+  final bool current;
+
+  factory DeviceSession.fromJson(Map<String, dynamic> json) {
+    return DeviceSession(
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      deviceName: json['device_name']?.toString() ?? '',
+      platform: json['platform']?.toString() ?? '',
+      appVersion: json['app_version']?.toString() ?? '',
+      ip: json['ip']?.toString() ?? '',
+      createdAt: DateTime.fromMillisecondsSinceEpoch(
+        ((json['created_at'] as num?)?.toInt() ?? 0) * 1000,
+      ),
+      lastUsedAt: DateTime.fromMillisecondsSinceEpoch(
+        ((json['last_used_at'] as num?)?.toInt() ?? 0) * 1000,
+      ),
+      current: json['current'] == true,
+    );
+  }
 }

@@ -1,4 +1,7 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../auth/auth_controller.dart';
 import '../../core/api_client.dart';
@@ -38,10 +41,29 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
-  void _showUnavailable() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('تعديل الاسم والصورة يحتاج تفعيل endpoint في API.'),
+  Future<void> _editProfile() async {
+    final changed = await showModalBottomSheet<bool>(
+      context: context,
+      isScrollControlled: true,
+      builder: (_) => _EditProfileSheet(
+        apiClient: widget.controller.apiClient,
+        user: widget.controller.user!,
+      ),
+    );
+    if (changed == true && mounted) {
+      await widget.controller.loadMe();
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('تم تحديث بياناتك بنجاح.')),
+        );
+      }
+    }
+  }
+
+  Future<void> _manageDevices() async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => DevicesScreen(apiClient: widget.controller.apiClient),
       ),
     );
   }
@@ -54,7 +76,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       child: ListView(
         padding: const EdgeInsets.all(20),
         children: [
-          _ProfileHeader(user: user, onEditPicture: _showUnavailable),
+          _ProfileHeader(user: user, onEditPicture: _editProfile),
           if (_loading)
             const Padding(
               padding: EdgeInsets.only(bottom: 12),
@@ -90,8 +112,16 @@ class _ProfileScreenState extends State<ProfileScreen> {
             child: ListTile(
               leading: const Icon(Icons.edit_outlined),
               title: const Text('تعديل البيانات والصورة'),
-              subtitle: const Text('سيتم تفعيلها بعد إضافة endpoint خاص بها.'),
-              onTap: _showUnavailable,
+              subtitle: const Text('تحديث الاسم أو رفع صورة جديدة.'),
+              onTap: _editProfile,
+            ),
+          ),
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.devices_outlined),
+              title: const Text('أجهزتي وجلساتي'),
+              subtitle: const Text('الأجهزة المسجّلة بهذا الحساب وإلغاء أي جلسة.'),
+              onTap: _manageDevices,
             ),
           ),
           Card(
@@ -319,6 +349,341 @@ class _InfoRow extends StatelessWidget {
           ),
           Expanded(child: Text(value)),
         ],
+      ),
+    );
+  }
+}
+
+class _EditProfileSheet extends StatefulWidget {
+  const _EditProfileSheet({
+    required this.apiClient,
+    required this.user,
+  });
+
+  final ApiClient apiClient;
+  final ApiUser user;
+
+  @override
+  State<_EditProfileSheet> createState() => _EditProfileSheetState();
+}
+
+class _EditProfileSheetState extends State<_EditProfileSheet> {
+  final _formKey = GlobalKey<FormState>();
+  late final TextEditingController _name = TextEditingController(
+    text: widget.user.name,
+  );
+  Uint8List? _pickedBytes;
+  var _saving = false;
+
+  @override
+  void dispose() {
+    _name.dispose();
+    super.dispose();
+  }
+
+  Future<void> _pickPhoto() async {
+    final file = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 1280,
+      imageQuality: 85,
+    );
+    if (file == null) {
+      return;
+    }
+    final bytes = await file.readAsBytes();
+    if (mounted) {
+      setState(() => _pickedBytes = bytes);
+    }
+  }
+
+  Future<void> _save() async {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+    setState(() => _saving = true);
+    try {
+      final name = _name.text.trim();
+      if (name != widget.user.name) {
+        await widget.apiClient.updateName(name);
+      }
+      final bytes = _pickedBytes;
+      if (bytes != null) {
+        final photoUrl = await widget.apiClient.updatePhoto(bytes);
+        if (photoUrl.isNotEmpty) {
+          widget.apiClient.forgetPhoto(photoUrl);
+        }
+      }
+      if (mounted) {
+        Navigator.of(context).pop(true);
+      }
+    } on Exception catch (error) {
+      if (!mounted) {
+        return;
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            error is ApiException && error.apiMessage.isNotEmpty
+                ? error.apiMessage
+                : 'حدث خطأ غير متوقع.',
+          ),
+        ),
+      );
+      setState(() => _saving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Padding(
+        padding: EdgeInsets.only(
+          left: 20,
+          right: 20,
+          top: 20,
+          bottom: MediaQuery.viewInsetsOf(context).bottom + 20,
+        ),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'تعديل البيانات والصورة',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 16),
+              Center(
+                child: InkWell(
+                  customBorder: const CircleBorder(),
+                  onTap: _saving ? null : _pickPhoto,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      if (_pickedBytes != null)
+                        CircleAvatar(
+                          radius: 42,
+                          backgroundColor: Theme.of(
+                            context,
+                          ).colorScheme.primaryContainer,
+                          foregroundImage: MemoryImage(_pickedBytes!),
+                          onForegroundImageError: (_, _) {},
+                          child: const Text(''),
+                        )
+                      else
+                        UserAvatar(
+                          name: widget.user.name,
+                          photoUrl: widget.user.photoUrl,
+                          radius: 42,
+                        ),
+                      const Positioned(
+                        bottom: 0,
+                        right: 0,
+                        child: CircleAvatar(
+                          radius: 13,
+                          backgroundColor: Colors.black54,
+                          child: Icon(Icons.photo_camera, size: 15),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 18),
+              TextFormField(
+                controller: _name,
+                decoration: const InputDecoration(labelText: 'الاسم'),
+                validator: (value) {
+                  if ((value ?? '').trim().isEmpty) {
+                    return 'الاسم مطلوب.';
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: _saving ? null : _save,
+                child: Text(_saving ? 'جار الحفظ...' : 'حفظ'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class DevicesScreen extends StatefulWidget {
+  const DevicesScreen({required this.apiClient, super.key});
+
+  final ApiClient apiClient;
+
+  @override
+  State<DevicesScreen> createState() => _DevicesScreenState();
+}
+
+class _DevicesScreenState extends State<DevicesScreen> {
+  var _loading = true;
+  var _error = '';
+  var _devices = <DeviceSession>[];
+
+  Future<void> _load() async {
+    setState(() {
+      _loading = true;
+      _error = '';
+    });
+    try {
+      final devices = await widget.apiClient.devices();
+      if (mounted) {
+        setState(() {
+          _devices = devices;
+          _loading = false;
+        });
+      }
+    } on Exception catch (error) {
+      if (!mounted) {
+        return;
+      }
+      setState(() {
+        _loading = false;
+        _error = error is ApiException && error.apiMessage.isNotEmpty
+            ? error.apiMessage
+            : 'تعذر تحميل البيانات.';
+      });
+    }
+  }
+
+  Future<void> _revoke(DeviceSession session) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('إلغاء الجلسة؟'),
+        content: Text('سيتم تسجيل خروج جهاز «${session.deviceName}».'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('إلغاء'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('تسجيل الخروج'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) {
+      return;
+    }
+    try {
+      await widget.apiClient.revokeDevice(session.id);
+      await _load();
+    } on Exception catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              error is ApiException && error.apiMessage.isNotEmpty
+                  ? error.apiMessage
+                  : 'حدث خطأ غير متوقع.',
+            ),
+          ),
+        );
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('أجهزتي وجلساتي')),
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : _error.isNotEmpty
+          ? Center(
+              child: Padding(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(_error, textAlign: TextAlign.center),
+                    const SizedBox(height: 12),
+                    FilledButton.icon(
+                      onPressed: _load,
+                      icon: const Icon(Icons.refresh),
+                      label: const Text('إعادة المحاولة'),
+                    ),
+                  ],
+                ),
+              ),
+            )
+          : RefreshIndicator(
+              onRefresh: _load,
+              child: ListView(
+                padding: const EdgeInsets.all(16),
+                children: [
+                  Text(
+                    'الأجهزة المسجّلة بهذا الحساب',
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  if (_devices.isEmpty)
+                    const Padding(
+                      padding: EdgeInsets.all(24),
+                      child: Center(child: Text('لا توجد أجهزة مسجّلة.')),
+                    )
+                  else
+                    for (final session in _devices) _DeviceTile(
+                      session: session,
+                      onRevoke: session.current ? null : () => _revoke(session),
+                    ),
+                ],
+              ),
+            ),
+    );
+  }
+}
+
+class _DeviceTile extends StatelessWidget {
+  const _DeviceTile({required this.session, this.onRevoke});
+
+  final DeviceSession session;
+  final VoidCallback? onRevoke;
+
+  @override
+  Widget build(BuildContext context) {
+    final now = DateTime.now();
+    final lastUsed = session.lastUsedAt;
+    final when = now.difference(lastUsed).inDays <= 1
+        ? 'استُخدم مؤخراً'
+        : 'آخر استخدام قبل ${now.difference(lastUsed).inDays} يوم';
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: ListTile(
+        leading: Icon(
+          session.platform.toLowerCase() == 'ios'
+              ? Icons.phone_iphone
+              : Icons.phone_android,
+        ),
+        title: Text(
+          session.deviceName.isEmpty ? 'جهاز غير معروف' : session.deviceName,
+        ),
+        subtitle: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('التطبيق ${session.appVersion} - $when'),
+            if (session.ip.isNotEmpty) Text('آخر عنوان IP: ${session.ip}'),
+          ],
+        ),
+        trailing: session.current
+            ? const Chip(label: Text('هذا الجهاز'), visualDensity: VisualDensity.compact)
+            : onRevoke == null
+            ? null
+            : IconButton(
+                tooltip: 'إلغاء الجلسة',
+                icon: const Icon(Icons.logout),
+                onPressed: onRevoke,
+              ),
       ),
     );
   }
