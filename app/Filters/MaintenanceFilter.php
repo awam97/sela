@@ -51,22 +51,11 @@ class MaintenanceFilter implements FilterInterface
                 }
 
                 // For all other API requests, check if a valid Super Admin token is provided
-                $authHeader = $request->getServer('HTTP_AUTHORIZATION') ?? $request->header('Authorization');
+                $authHeader = $request->getHeaderLine('Authorization');
                 $isSuperAdmin = false;
-                if ($authHeader) {
-                    $authHeaderString = is_object($authHeader) ? $authHeader->getValue() : $authHeader;
-                    if (preg_match('/Bearer\s+(.*)$/i', $authHeaderString, $matches)) {
-                        $token = $matches[1];
-                        $parts = explode(':', $token);
-                        if (count($parts) === 3) {
-                            list($userId, $role, $signature) = $parts;
-                            $tokenSecret = 'sela_secure_api_key_2026';
-                            $expectedSignature = hash_hmac('sha256', $userId . ':' . $role, $tokenSecret);
-                            if ($signature === $expectedSignature && $role === 'super_admin') {
-                                $isSuperAdmin = true;
-                            }
-                        }
-                    }
+                if (preg_match('/Bearer\s+(\S+)/i', $authHeader, $matches)) {
+                    $session = (new \App\Libraries\ApiToken())->verify($matches[1]);
+                    $isSuperAdmin = $session && $session['role'] === 'super_admin';
                 }
 
                 if ($isSuperAdmin) {

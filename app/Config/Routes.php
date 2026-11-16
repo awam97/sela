@@ -227,5 +227,44 @@ $routes->group('api', ['namespace' => 'App\Controllers\Api'], function ($routes)
     // Super Admin Settings Management
     $routes->get('superadmin/settings', 'MobileApi::getSettings');
     $routes->post('superadmin/settings/update', 'MobileApi::updateSettings');
+
+    // Session (all roles) — see docs/MOBILE_API.md
+    $routes->get('me', 'Session::me');
+    $routes->post('logout', 'Session::logout');
+    $routes->post('token/refresh', 'Session::refresh');
+    $routes->post('profile/password', 'Session::changePassword');
+    $routes->get('years', 'Session::years');
+
+    // School staff (admin / teacher / super admin)
+    $routes->get('classes', 'School::classes');
+    $routes->get('students/(:num)', 'School::student/$1');
+    $routes->get('attendance', 'School::roster');
+    $routes->post('attendance/scan', 'School::scan');
+    $routes->get('finance/summary', 'School::financeSummary');
+    $routes->get('finance/invoice/(:num)/print-link', 'School::invoicePrintLink/$1');
+    $routes->get('homework', 'School::homework');
+    $routes->post('homework/create', 'School::createHomework');
+    $routes->post('homework/delete/(:num)', 'School::deleteHomework/$1');
+
+    // Teacher
+    $routes->get('teacher/schedule', 'Teacher::schedule');
+    $routes->get('teacher/classes', 'Teacher::classes');
+
+    // Student
+    $routes->get('student/home', 'StudentPortal::home');
+    $routes->get('student/id-card', 'StudentPortal::idCard');
+    $routes->get('student/results', 'StudentPortal::results');
+    $routes->get('student/results/print-link', 'StudentPortal::resultsPrintLink');
+    $routes->get('student/results/print', 'StudentPortal::resultsPrint');
+    $routes->get('student/attendance', 'StudentPortal::attendance');
+    $routes->get('student/homework', 'StudentPortal::homework');
+    $routes->get('student/schedule', 'StudentPortal::schedule');
+    $routes->get('student/invoices', 'StudentPortal::invoices');
+
+    // Super admin extras
+    $routes->get('superadmin/overview', 'SuperOps::overview');
+    $routes->get('superadmin/school-requests', 'SuperOps::schoolRequests');
+    $routes->post('superadmin/school-requests/approve/(:num)', 'SuperOps::approveSchool/$1');
+    $routes->post('superadmin/school-requests/reject/(:num)', 'SuperOps::rejectSchool/$1');
 });
 

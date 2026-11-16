@@ -2,58 +2,40 @@
 
 namespace App\Controllers\Api;
 
-use CodeIgniter\Controller;
 use CodeIgniter\HTTP\RequestInterface;
 use CodeIgniter\HTTP\ResponseInterface;
 use Psr\Log\LoggerInterface;
 
-class MobileApi extends Controller
+class MobileApi extends BaseApiController
 {
-    private $db;
-    private $tokenSecret = 'sela_secure_api_key_2026';
-
     public function initController(RequestInterface $request, ResponseInterface $response, LoggerInterface $logger)
     {
         parent::initController($request, $response, $logger);
-        $this->db = \Config\Database::connect();
 
-        // 1. Enable standard CORS headers
-        $this->response->setHeader('Access-Control-Allow-Origin', '*');
-        $this->response->setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
-        $this->response->setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, DELETE');
-        
         // Handle preflight OPTIONS requests immediately
-        if ($this->request->getMethod() === 'options') {
+        if (strtolower($this->request->getMethod()) === 'options') {
             die();
         }
     }
 
     /**
-     * Helper: Cryptographic token validation
+     * Validates the bearer token (see App\Libraries\ApiToken) and, when $roles is
+     * given, that the caller has one of those roles. Returns the session array
+     * ['user_id', 'role', ...] or false.
      */
-    private function authenticateToken()
+    private function authenticateToken(?array $roles = null)
     {
-        $authHeader = $this->request->getServer('HTTP_AUTHORIZATION') ?? $this->request->header('Authorization');
-        if (!$authHeader) {
+        $session = $this->tokens->verify($this->bearerToken());
+        if (!$session || ($roles !== null && !in_array($session['role'], $roles, true))) {
             return false;
         }
+        $this->auth = $session;
+        return $session;
+    }
 
-        $authHeaderString = is_object($authHeader) ? $authHeader->getValue() : $authHeader;
-        if (preg_match('/Bearer\s+(.*)$/i', $authHeaderString, $matches)) {
-            $token = $matches[1];
-            $parts = explode(':', $token);
-            if (count($parts) === 3) {
-                list($userId, $role, $signature) = $parts;
-                $expectedSignature = hash_hmac('sha256', $userId . ':' . $role, $this->tokenSecret);
-                if ($signature === $expectedSignature) {
-                    return [
-                        'user_id' => $userId,
-                        'role' => $role
-                    ];
-                }
-            }
-        }
-        return false;
+    private function issueToken(int $userId, string $role): string
+    {
+        return $this->tokens->issue($userId, $role)['token'];
     }
 
     /**
@@ -186,13 +168,12 @@ class MobileApi extends Controller
                     $maskedEmail = empty($email) ? '' : substr($email, 0, 3) . '****' . substr($email, strpos($email, '@') - 2);
 
                     // Generate secure transient token (valid for 5 minutes)
-                    $tempPayload = json_encode([
+                    $tempToken = \App\Libraries\ApiToken::signPayload([
                         'user_id' => (int)$super['super_id'],
                         'role' => 'super_admin',
-                        'expiry' => time() + 300
+                        'k' => 'login',
+                        'exp' => time() + 300
                     ]);
-                    $tempSignature = hash_hmac('sha256', $tempPayload, $this->tokenSecret);
-                    $tempToken = base64_encode($tempPayload) . '.' . $tempSignature;
 
                     return $this->response->setJSON([
                         'status' => 'otp_required',
@@ -203,7 +184,7 @@ class MobileApi extends Controller
                     ]);
                 }
 
-                $token = $super['super_id'] . ':super_admin:' . hash_hmac('sha256', $super['super_id'] . ':super_admin', $this->tokenSecret);
+                $token = $this->issueToken((int)$super['super_id'], 'super_admin');
 
                 return $this->response->setJSON([
                     'status' => 'success',
@@ -248,13 +229,12 @@ class MobileApi extends Controller
                     $maskedEmail = empty($email) ? '' : substr($email, 0, 3) . '****' . substr($email, strpos($email, '@') - 2);
 
                     // Generate secure transient token (valid for 5 minutes)
-                    $tempPayload = json_encode([
+                    $tempToken = \App\Libraries\ApiToken::signPayload([
                         'user_id' => (int)$admin['admin_id'],
                         'role' => 'admin',
-                        'expiry' => time() + 300
+                        'k' => 'login',
+                        'exp' => time() + 300
                     ]);
-                    $tempSignature = hash_hmac('sha256', $tempPayload, $this->tokenSecret);
-                    $tempToken = base64_encode($tempPayload) . '.' . $tempSignature;
 
                     return $this->response->setJSON([
                         'status' => 'otp_required',
@@ -265,7 +245,7 @@ class MobileApi extends Controller
                     ]);
                 }
 
-                $token = $admin['admin_id'] . ':admin:' . hash_hmac('sha256', $admin['admin_id'] . ':admin', $this->tokenSecret);
+                $token = $this->issueToken((int)$admin['admin_id'], 'admin');
                 
                 // Get school details
                 $school = $this->db->table('schools')->where('ID', $admin['school'])->get()->getRowArray();
@@ -332,13 +312,12 @@ class MobileApi extends Controller
                     $maskedEmail = empty($email) ? '' : substr($email, 0, 3) . '****' . substr($email, strpos($email, '@') - 2);
 
                     // Generate secure transient token (valid for 5 minutes)
-                    $tempPayload = json_encode([
+                    $tempToken = \App\Libraries\ApiToken::signPayload([
                         'user_id' => (int)$teacher['teacher_id'],
                         'role' => 'teacher',
-                        'expiry' => time() + 300
+                        'k' => 'login',
+                        'exp' => time() + 300
                     ]);
-                    $tempSignature = hash_hmac('sha256', $tempPayload, $this->tokenSecret);
-                    $tempToken = base64_encode($tempPayload) . '.' . $tempSignature;
 
                     return $this->response->setJSON([
                         'status' => 'otp_required',
@@ -349,7 +328,7 @@ class MobileApi extends Controller
                     ]);
                 }
 
-                $token = $teacher['teacher_id'] . ':teacher:' . hash_hmac('sha256', $teacher['teacher_id'] . ':teacher', $this->tokenSecret);
+                $token = $this->issueToken((int)$teacher['teacher_id'], 'teacher');
                 
                 // Get school details
                 $school = $this->db->table('schools')->where('ID', $teacher['school'])->get()->getRowArray();
@@ -389,7 +368,7 @@ class MobileApi extends Controller
                 }
 
                 // Students bypass OTP for seamless access to Sela Mobile App
-                $token = $student['student_id'] . ':student:' . hash_hmac('sha256', $student['student_id'] . ':student', $this->tokenSecret);
+                $token = $this->issueToken((int)$student['student_id'], 'student');
                 
                 // Get school details
                 $school = $this->db->table('schools')->where('ID', $student['school'])->get()->getRowArray();
@@ -433,17 +412,16 @@ class MobileApi extends Controller
             return $this->response->setJSON(['status' => 'error', 'message' => 'رمز المعاملة الموقت مفقود'])->setStatusCode(400);
         }
 
-        // Validate temporary token
-        list($payloadBase64, $signature) = explode('.', $tempToken);
-        $payload = base64_decode($payloadBase64);
-        $expectedSignature = hash_hmac('sha256', $payload, $this->tokenSecret);
-        if ($signature !== $expectedSignature) {
-            return $this->response->setJSON(['status' => 'error', 'message' => 'رمز غير صالح أو تم التلاعب به'])->setStatusCode(400);
+        // Validate temporary login token (signed, expires after 5 minutes)
+        $tempData = \App\Libraries\ApiToken::readPayload((string) $tempToken);
+        if (!$tempData || ($tempData['k'] ?? '') !== 'login') {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'انتهت صلاحية جلسة تسجيل الدخول المؤقتة أو الرمز غير صالح'])->setStatusCode(400);
         }
 
-        $tempData = json_decode($payload, true);
-        if (time() > $tempData['expiry']) {
-            return $this->response->setJSON(['status' => 'error', 'message' => 'انتهت صلاحية جلسة تسجيل الدخول المؤقتة'])->setStatusCode(400);
+        // Basic resend throttle: at most one code every 45 seconds per login attempt
+        $throttleKey = 'api_otp_send_' . md5($tempToken);
+        if (cache()->get($throttleKey)) {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'يرجى الانتظار قليلاً قبل طلب رمز جديد'])->setStatusCode(429);
         }
 
         $userId = $tempData['user_id'];
@@ -465,7 +443,7 @@ class MobileApi extends Controller
         }
 
         // Generate 6-digit random OTP
-        $otp = rand(100000, 999999);
+        $otp = (string) random_int(100000, 999999);
 
         // Send OTP via chosen channel
         if ($method === 'whatsapp') {
@@ -485,14 +463,17 @@ class MobileApi extends Controller
         }
 
         // Generate secure Dynamic OTP Verification Token (valid for 10 minutes)
-        $verifyPayload = json_encode([
+        // The code itself is never put in the token, only a keyed hash of it.
+        $nonce = bin2hex(random_bytes(12));
+        $verifyToken = \App\Libraries\ApiToken::signPayload([
+            'k' => 'otp',
             'user_id' => $userId,
             'role' => $role,
-            'otp' => $otp,
-            'expiry' => time() + 600
+            'n' => $nonce,
+            'h' => \App\Libraries\ApiToken::hashOtp($otp, $nonce),
+            'exp' => time() + 600
         ]);
-        $verifySignature = hash_hmac('sha256', $verifyPayload, $this->tokenSecret);
-        $verifyToken = base64_encode($verifyPayload) . '.' . $verifySignature;
+        cache()->save($throttleKey, 1, 45);
 
         return $this->response->setJSON([
             'status' => 'success',
@@ -519,23 +500,23 @@ class MobileApi extends Controller
             return $this->response->setJSON(['status' => 'error', 'message' => 'الرمز والتوكن مطلوبان'])->setStatusCode(400);
         }
 
-        // Validate OTP verification token
-        list($payloadBase64, $signature) = explode('.', $otpToken);
-        $payload = base64_decode($payloadBase64);
-        $expectedSignature = hash_hmac('sha256', $payload, $this->tokenSecret);
-        if ($signature !== $expectedSignature) {
-            return $this->response->setJSON(['status' => 'error', 'message' => 'رمز التحقق غير صالح أو تم تعديله'])->setStatusCode(400);
+        // Validate OTP verification token (signed, expires after 10 minutes)
+        $verifyData = \App\Libraries\ApiToken::readPayload((string) $otpToken);
+        if (!$verifyData || ($verifyData['k'] ?? '') !== 'otp') {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'انتهت صلاحية رمز التحقق (10 دقائق) أو الرمز غير صالح'])->setStatusCode(400);
         }
 
-        $verifyData = json_decode($payload, true);
-        if (time() > $verifyData['expiry']) {
-            return $this->response->setJSON(['status' => 'error', 'message' => 'انتهت صلاحية رمز التحقق (10 دقائق)'])->setStatusCode(400);
+        // At most 5 wrong guesses per code; the code is single-use.
+        $attemptKey = 'api_otp_try_' . $verifyData['n'];
+        $attempts = (int) cache()->get($attemptKey);
+        if ($attempts >= 5 || cache()->get('api_otp_used_' . $verifyData['n'])) {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'تم تجاوز عدد المحاولات. يرجى طلب رمز جديد'])->setStatusCode(429);
         }
-
-        // Check if code matches
-        if ((string)$code !== (string)$verifyData['otp']) {
+        if (!hash_equals((string) $verifyData['h'], \App\Libraries\ApiToken::hashOtp(trim((string) $code), (string) $verifyData['n']))) {
+            cache()->save($attemptKey, $attempts + 1, 600);
             return $this->response->setJSON(['status' => 'error', 'message' => 'رمز التحقق غير صحيح'])->setStatusCode(401);
         }
+        cache()->save('api_otp_used_' . $verifyData['n'], 1, 600);
 
         $userId = $verifyData['user_id'];
         $role = $verifyData['role'];
@@ -547,7 +528,7 @@ class MobileApi extends Controller
                 return $this->response->setJSON(['status' => 'error', 'message' => 'المستخدم غير موجود'])->setStatusCode(404);
             }
 
-            $token = $super['super_id'] . ':super_admin:' . hash_hmac('sha256', $super['super_id'] . ':super_admin', $this->tokenSecret);
+            $token = $this->issueToken((int)$super['super_id'], 'super_admin');
             return $this->response->setJSON([
                 'status' => 'success',
                 'token' => $token,
@@ -565,7 +546,7 @@ class MobileApi extends Controller
                 return $this->response->setJSON(['status' => 'error', 'message' => 'المستخدم غير موجود'])->setStatusCode(404);
             }
 
-            $token = $teacher['teacher_id'] . ':teacher:' . hash_hmac('sha256', $teacher['teacher_id'] . ':teacher', $this->tokenSecret);
+            $token = $this->issueToken((int)$teacher['teacher_id'], 'teacher');
             
             // Get school details
             $school = $this->db->table('schools')->where('ID', $teacher['school'])->get()->getRowArray();
@@ -588,7 +569,7 @@ class MobileApi extends Controller
                 return $this->response->setJSON(['status' => 'error', 'message' => 'المستخدم غير موجود'])->setStatusCode(404);
             }
 
-            $token = $student['student_id'] . ':student:' . hash_hmac('sha256', $student['student_id'] . ':student', $this->tokenSecret);
+            $token = $this->issueToken((int)$student['student_id'], 'student');
             
             // Get school details
             $school = $this->db->table('schools')->where('ID', $student['school'])->get()->getRowArray();
@@ -611,7 +592,7 @@ class MobileApi extends Controller
                 return $this->response->setJSON(['status' => 'error', 'message' => 'المستخدم غير موجود'])->setStatusCode(404);
             }
 
-            $token = $admin['admin_id'] . ':admin:' . hash_hmac('sha256', $admin['admin_id'] . ':admin', $this->tokenSecret);
+            $token = $this->issueToken((int)$admin['admin_id'], 'admin');
             
             // Get school details
             $school = $this->db->table('schools')->where('ID', $admin['school'])->get()->getRowArray();
@@ -771,8 +752,17 @@ class MobileApi extends Controller
             $data['pending_registrations'] = $this->db->table('registration_requests')->where('status', 'pending')->countAllResults();
             
             // Custom descriptive details
+            $data['total_cities'] = $this->db->table('cities')->countAllResults();
+            $data['total_admins'] = $this->db->table('admin')->countAllResults();
+
             $data['title'] = 'لوحة التحكم للمدير العام';
             $data['welcome_message'] = 'مرحباً بك في لوحة تحكم منصة السيلا';
+        } elseif ($role === 'student') {
+            // Students get their own home via GET /api/student/home; keep this minimal and scoped.
+            $school = $this->school();
+            $data['title'] = $school['name'] ?? 'صلة';
+            $data['welcome_message'] = 'أهلاً، ' . ($this->user()['name'] ?? '');
+            $data['current_year'] = $this->currentYear();
         } elseif ($role === 'teacher') {
             // Teacher specific details
             $teacher = $this->db->table('teacher')->where('teacher_id', $userId)->get()->getRowArray();
@@ -795,8 +785,24 @@ class MobileApi extends Controller
             $data['total_teachers'] = $this->db->table('teacher')->where('school', $schoolId)->countAllResults();
             $data['total_classes'] = $this->db->table('class')->where('school', $schoolId)->countAllResults();
             $data['pending_registrations'] = $this->db->table('registration_requests')->where('school_id', $schoolId)->where('status', 'pending')->countAllResults();
-            
+
+            // Figures for the admin home card
+            $year = $this->currentYear();
+            $data['current_year'] = $year;
+            $data['enrolled_students'] = $this->db->table('enroll')->where('school', $schoolId)->where('year', $year)->countAllResults();
+            $data['new_students_this_month'] = $this->db->table('student')->where('school', $schoolId)->where('activate_date >=', date('Y-m-01'))->countAllResults();
+            $today = $this->db->table('attendance')
+                ->select('COUNT(*) as n, SUM(CASE WHEN status IN (1,3) THEN 1 ELSE 0 END) as present')
+                ->where('school', $schoolId)->where('timestamp', strtotime(date('Y-m-d')))
+                ->get()->getRowArray();
+            $data['attendance_today'] = [
+                'recorded' => (int) ($today['n'] ?? 0),
+                'present'  => (int) ($today['present'] ?? 0),
+                'rate'     => !empty($today['n']) ? round($today['present'] * 100 / $today['n'], 1) : null,
+            ];
+
             $school = $this->db->table('schools')->where('ID', $schoolId)->get()->getRowArray();
+            $data['school_name'] = $school['name'] ?? null;
             $data['title'] = $school ? $school['name'] : 'لوحة تحكم المدرسة';
             $data['welcome_message'] = 'أهلاً بك مجدداً في إدارة المدرسة';
         }
@@ -814,7 +820,7 @@ class MobileApi extends Controller
      */
     public function students()
     {
-        $session = $this->authenticateToken();
+        $session = $this->authenticateToken(['admin', 'teacher', 'super_admin']);
         if (!$session) {
             return $this->response->setJSON(['status' => 'error', 'message' => 'غير مصرح لك بالوصول'])->setStatusCode(401);
         }
@@ -833,8 +839,7 @@ class MobileApi extends Controller
             $schoolId = $admin['school'] ?? 0;
         }
 
-        $school = $this->db->table('schools')->where('ID', $schoolId)->get()->getRowArray();
-        $currentYear = $school ? $school['year'] : '2025-2026';
+        $currentYear = $this->currentYear();
 
         // Fetch students via enroll table mapping
         $builder = $this->db->table('student s')
@@ -848,7 +853,27 @@ class MobileApi extends Controller
             $builder->where('s.school', $schoolId);
         }
 
+        // Optional filters used by the students screen
+        if ($classFilter = (int) $this->request->getGet('class_id')) {
+            $builder->where('e.class_id', $classFilter);
+        }
+        if ($sectionFilter = (int) $this->request->getGet('section_id')) {
+            $builder->where('e.section_id', $sectionFilter);
+        }
+        $q = trim((string) $this->request->getGet('q'));
+        if ($q !== '') {
+            $builder->groupStart()->like('s.name', $q);
+            if (ctype_digit($q)) {
+                $builder->orWhere('s.student_id', (int) $q);
+            }
+            $builder->orLike('s.phone', $q)->groupEnd();
+        }
+
         $students = $builder->orderBy('s.name', 'ASC')->get()->getResultArray();
+        foreach ($students as &$row) {
+            $row['image_url'] = $this->studentImageUrl((int) $row['student_id']);
+        }
+        unset($row);
 
         // Fetch classes to help mobile categorical listing
         $classBuilder = $this->db->table('class');
@@ -878,60 +903,58 @@ class MobileApi extends Controller
      */
     public function saveAttendance()
     {
-        $session = $this->authenticateToken();
+        $session = $this->authenticateToken(['admin', 'teacher', 'super_admin']);
         if (!$session) {
             return $this->response->setJSON(['status' => 'error', 'message' => 'غير مصرح لك بالوصول'])->setStatusCode(401);
         }
 
-        $rawInput = file_get_contents('php://input');
-        $json = json_decode($rawInput, true);
-        if (!is_array($json)) {
-            $json = [];
-        }
-        $classId = $json['class_id'] ?? $this->request->getPost('class_id') ?? $_REQUEST['class_id'] ?? '';
-        $sectionId = $json['section_id'] ?? $this->request->getPost('section_id') ?? $_REQUEST['section_id'] ?? 1;
-        $date = $json['date'] ?? $this->request->getPost('date') ?? $_REQUEST['date'] ?? date('Y-m-d');
-        $records = $json['records'] ?? $this->request->getPost('records') ?? $_REQUEST['records'] ?? [];
+        $classId = (int) $this->input('class_id', 0);
+        $sectionId = (int) $this->input('section_id', 0);
+        $date = self::validDate($this->input('date'));
+        $records = $this->input('records', []);
+        $notes = $this->input('notes', []);
 
-        if (!$classId || empty($records)) {
+        // Parse records if sent as stringified JSON
+        if (is_string($records)) {
+            $records = json_decode($records, true);
+        }
+        if (is_string($notes)) {
+            $notes = json_decode($notes, true);
+        }
+
+        if (!$classId || !$date || empty($records) || !is_array($records)) {
             return $this->response->setJSON([
                 'status' => 'error',
                 'message' => 'بيانات الحضور غير مكتملة'
             ])->setStatusCode(400);
         }
 
-        // Parse records if sent as stringified JSON
-        if (is_string($records)) {
-            $records = json_decode($records, true);
+        $schoolId = $this->schoolId();
+        if (!$this->db->table('class')->where('class_id', $classId)->where('school', $schoolId)->countAllResults()) {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'الصف غير موجود'])->setStatusCode(404);
         }
+        $year = $this->currentYear();
+
+        // Only students enrolled in this class (and section, when given) this year
+        $enrolled = $this->db->table('enroll')->select('student_id, section_id')
+            ->where('class_id', $classId)->where('school', $schoolId)->where('year', $year);
+        if ($sectionId) {
+            $enrolled->where('section_id', $sectionId);
+        }
+        $enrolledMap = array_column($enrolled->get()->getResultArray(), 'section_id', 'student_id');
 
         $this->db->transStart();
-
+        $saved = 0;
         foreach ($records as $studentId => $status) {
-            // Check if attendance record already exists for this date and student
-            $existing = $this->db->table('attendance')
-                ->where('student_id', $studentId)
-                ->where('date', $date)
-                ->get()
-                ->getRowArray();
-
-            $attendanceData = [
-                'student_id' => $studentId,
-                'class_id'   => $classId,
-                'section_id' => $sectionId,
-                'status'     => $status, // 1 = present, 2 = absent, 3 = late
-                'date'       => $date
-            ];
-
-            if ($existing) {
-                $this->db->table('attendance')
-                    ->where('attendance_id', $existing['attendance_id'])
-                    ->update($attendanceData);
-            } else {
-                $this->db->table('attendance')->insert($attendanceData);
+            $studentId = (int) $studentId;
+            $status = (int) $status; // 1 = present, 2 = absent, 3 = late, 4 = excused
+            if (!isset($enrolledMap[$studentId]) || !in_array($status, [1, 2, 3, 4], true)) {
+                continue;
             }
+            $note = is_array($notes) ? (string) ($notes[$studentId] ?? '') : '';
+            $this->writeAttendance($studentId, $date, $status, $note, $schoolId, $year, $classId, (int) $enrolledMap[$studentId]);
+            $saved++;
         }
-
         $this->db->transComplete();
 
         if ($this->db->transStatus() === FALSE) {
@@ -943,6 +966,7 @@ class MobileApi extends Controller
 
         return $this->response->setJSON([
             'status' => 'success',
+            'saved' => $saved,
             'message' => 'تم حفظ سجل الحضور والغياب بنجاح'
         ]);
     }
@@ -953,7 +977,7 @@ class MobileApi extends Controller
      */
     public function registrations()
     {
-        $session = $this->authenticateToken();
+        $session = $this->authenticateToken(['admin', 'super_admin']);
         if (!$session) {
             return $this->response->setJSON(['status' => 'error', 'message' => 'غير مصرح لك بالوصول'])->setStatusCode(401);
         }
@@ -961,24 +985,34 @@ class MobileApi extends Controller
         $role = $session['role'];
         $userId = $session['user_id'];
 
-        $builder = $this->db->table('registration_requests r')
-            ->select('r.*, c.name as class_name, s.name as school_name')
-            ->join('class c', 'c.class_id = r.class_id', 'left')
-            ->join('schools s', 's.ID = r.school_id', 'left')
-            ->where('r.status', 'pending');
-
-        if ($role === 'admin') {
-            $admin = $this->db->table('admin')->where('admin_id', $userId)->get()->getRowArray();
-            $builder->where('r.school_id', $admin['school'] ?? 0);
-        } elseif ($role === 'teacher') {
-            $teacher = $this->db->table('teacher')->where('teacher_id', $userId)->get()->getRowArray();
-            $builder->where('r.school_id', $teacher['school'] ?? 0);
+        $statusFilter = (string) ($this->request->getGet('status') ?? 'pending');
+        if (!in_array($statusFilter, ['pending', 'approved', 'rejected'], true)) {
+            $statusFilter = 'pending';
         }
 
-        $requests = $builder->orderBy('r.created_at', 'DESC')->get()->getResultArray();
+        $builder = $this->db->table('registration_requests r')
+            ->select('r.id, r.name, r.phone, r.sex, r.class_id, r.school_id, r.status, r.created_at, c.name as class_name, s.name as school_name')
+            ->join('class c', 'c.class_id = r.class_id', 'left')
+            ->join('schools s', 's.ID = r.school_id', 'left')
+            ->where('r.status', $statusFilter);
+
+        $countBuilder = $this->db->table('registration_requests')->select('status, COUNT(*) as n')->groupBy('status');
+        $schoolScope = $role === 'admin' ? $this->schoolId() : (int) ($this->request->getGet('school_id') ?? 0);
+        if ($schoolScope) {
+            $builder->where('r.school_id', $schoolScope);
+            $countBuilder->where('school_id', $schoolScope);
+        }
+
+        $requests = $builder->orderBy('r.created_at', 'DESC')->limit(300)->get()->getResultArray();
+        $counts = ['pending' => 0, 'approved' => 0, 'rejected' => 0];
+        foreach ($countBuilder->get()->getResultArray() as $c) {
+            $counts[$c['status']] = (int) $c['n'];
+        }
 
         return $this->response->setJSON([
             'status' => 'success',
+            'filter' => $statusFilter,
+            'counts' => $counts,
             'requests' => $requests
         ]);
     }
@@ -989,7 +1023,7 @@ class MobileApi extends Controller
      */
     public function approveRegistration($id)
     {
-        $session = $this->authenticateToken();
+        $session = $this->authenticateToken(['admin', 'super_admin']);
         if (!$session) {
             return $this->response->setJSON(['status' => 'error', 'message' => 'غير مصرح لك بالوصول'])->setStatusCode(401);
         }
@@ -997,6 +1031,9 @@ class MobileApi extends Controller
         $request = $this->db->table('registration_requests')->where('id', $id)->get()->getRowArray();
         if (!$request) {
             return $this->response->setJSON(['status' => 'error', 'message' => 'طلب الالتحاق غير موجود'])->setStatusCode(404);
+        }
+        if (($request['status'] ?? 'pending') !== 'pending') {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'تمت معالجة هذا الطلب مسبقاً'])->setStatusCode(409);
         }
 
         // Security check for standard school administrators
@@ -1065,7 +1102,7 @@ class MobileApi extends Controller
      */
     public function rejectRegistration($id)
     {
-        $session = $this->authenticateToken();
+        $session = $this->authenticateToken(['admin', 'super_admin']);
         if (!$session) {
             return $this->response->setJSON(['status' => 'error', 'message' => 'غير مصرح لك بالوصول'])->setStatusCode(401);
         }
@@ -1073,6 +1110,9 @@ class MobileApi extends Controller
         $request = $this->db->table('registration_requests')->where('id', $id)->get()->getRowArray();
         if (!$request) {
             return $this->response->setJSON(['status' => 'error', 'message' => 'طلب الالتحاق غير موجود'])->setStatusCode(404);
+        }
+        if (($request['status'] ?? 'pending') !== 'pending') {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'تمت معالجة هذا الطلب مسبقاً'])->setStatusCode(409);
         }
 
         // Security check for standard administrators
@@ -1121,7 +1161,7 @@ class MobileApi extends Controller
      */
     public function createStudent()
     {
-        $session = $this->authenticateToken();
+        $session = $this->authenticateToken(['admin', 'super_admin']);
         if (!$session) {
             return $this->response->setJSON(['status' => 'error', 'message' => 'غير مصرح لك بالوصول'])->setStatusCode(401);
         }
@@ -1150,7 +1190,10 @@ class MobileApi extends Controller
         $classId = $json['class_id'] ?? $this->request->getPost('class_id') ?? $_REQUEST['class_id'] ?? '';
 
         if (empty($name) || empty($classId)) {
-            return $this->response->setJSON(['status' => 'error', 'message' => 'الاسم والصف الدراسي مطلوبان']);
+            return $this->response->setJSON(['status' => 'error', 'message' => 'الاسم والصف الدراسي مطلوبان'])->setStatusCode(400);
+        }
+        if (!$schoolId || !$this->db->table('class')->where('class_id', $classId)->where('school', $schoolId)->countAllResults()) {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'الصف غير موجود في هذه المدرسة'])->setStatusCode(404);
         }
 
         $studentData = [
@@ -1158,7 +1201,7 @@ class MobileApi extends Controller
             'phone' => $phone,
             'sex' => $sex,
             'username' => $phone ?: $name,
-            'password' => $phone ?: '123456',
+            'password' => password_hash($phone ?: '123456', PASSWORD_DEFAULT),
             'school' => $schoolId,
             'activate' => 1,
             'parent_id' => 0
@@ -1182,7 +1225,7 @@ class MobileApi extends Controller
             return $this->response->setJSON(['status' => 'error', 'message' => 'فشل إضافة الطالب في قاعدة البيانات']);
         }
 
-        return $this->response->setJSON(['status' => 'success', 'message' => 'تم إضافة الطالب بنجاح']);
+        return $this->response->setJSON(['status' => 'success', 'student_id' => (int) $studentId, 'message' => 'تم إضافة الطالب بنجاح']);
     }
 
     /**
@@ -1191,7 +1234,7 @@ class MobileApi extends Controller
      */
     public function editStudent($id)
     {
-        $session = $this->authenticateToken();
+        $session = $this->authenticateToken(['admin', 'super_admin']);
         if (!$session) {
             return $this->response->setJSON(['status' => 'error', 'message' => 'غير مصرح لك بالوصول'])->setStatusCode(401);
         }
@@ -1207,18 +1250,26 @@ class MobileApi extends Controller
         $classId = $json['class_id'] ?? $this->request->getPost('class_id') ?? $_REQUEST['class_id'] ?? '';
 
         if (empty($name) || empty($classId)) {
-            return $this->response->setJSON(['status' => 'error', 'message' => 'الاسم والصف الدراسي مطلوبان']);
+            return $this->response->setJSON(['status' => 'error', 'message' => 'الاسم والصف الدراسي مطلوبان'])->setStatusCode(400);
+        }
+        $existing = $this->studentInScope((int) $id);
+        if (!$existing) {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'الطالب غير موجود'])->setStatusCode(404);
+        }
+        if (!$this->db->table('class')->where('class_id', $classId)->where('school', $existing['school'])->countAllResults()) {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'الصف غير موجود في هذه المدرسة'])->setStatusCode(404);
         }
 
         $studentData = [
             'name' => $name,
             'phone' => $phone,
-            'sex' => $sex
+            'sex' => $sex ?: ($existing['sex'] ?? '')
         ];
 
         $this->db->transStart();
         $this->db->table('student')->where('student_id', $id)->update($studentData);
-        $this->db->table('enroll')->where('student_id', $id)->update(['class_id' => $classId]);
+        $editYear = (string) ($this->db->table('schools')->where('ID', $existing['school'])->get()->getRow()->year ?? '');
+        $this->db->table('enroll')->where('student_id', $id)->where('year', $editYear)->update(['class_id' => $classId]);
         $this->db->transComplete();
 
         if ($this->db->transStatus() === false) {
@@ -1234,9 +1285,13 @@ class MobileApi extends Controller
      */
     public function deleteStudent($id)
     {
-        $session = $this->authenticateToken();
+        $session = $this->authenticateToken(['admin', 'super_admin']);
         if (!$session) {
             return $this->response->setJSON(['status' => 'error', 'message' => 'غير مصرح لك بالوصول'])->setStatusCode(401);
+        }
+
+        if (!$this->studentInScope((int) $id)) {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'الطالب غير موجود'])->setStatusCode(404);
         }
 
         $this->db->transStart();
@@ -1257,7 +1312,7 @@ class MobileApi extends Controller
      */
     public function subjects()
     {
-        $session = $this->authenticateToken();
+        $session = $this->authenticateToken(['admin', 'teacher', 'super_admin']);
         if (!$session) {
             return $this->response->setJSON(['status' => 'error', 'message' => 'غير مصرح لك بالوصول'])->setStatusCode(401);
         }
@@ -1311,7 +1366,7 @@ class MobileApi extends Controller
      */
     public function identifyStudent($studentId)
     {
-        $session = $this->authenticateToken();
+        $session = $this->authenticateToken(['admin', 'teacher', 'super_admin']);
         if (!$session) {
             return $this->response->setJSON(['status' => 'error', 'message' => 'غير مصرح لك بالوصول'])->setStatusCode(401);
         }
@@ -1325,7 +1380,7 @@ class MobileApi extends Controller
             ->get()
             ->getRowArray();
 
-        if (!$student) {
+        if (!$student || !$this->studentInScope((int) $studentId)) {
             return $this->response->setJSON([
                 'status' => 'error',
                 'message' => 'لم يتم العثور على طالب بهذا الرمز أو الهوية'
@@ -1372,6 +1427,7 @@ class MobileApi extends Controller
                     'nationalid' => $student['nationalid'] ?? 'غير مسجل',
                     'birthday' => $student['birthday'] ?? 'غير مسجل',
                     'image' => $student['image'] ?? '',
+                    'image_url' => $this->studentImageUrl((int) $student['student_id']),
                     'activate' => (int)$student['activate'],
                     'parent_name' => $parent ? $parent['name'] : 'غير مسجل'
                 ],
@@ -1411,6 +1467,25 @@ class MobileApi extends Controller
                     'school_name' => 'الإدارة العامة لمنصة صلة'
                 ]
             ]);
+        } else if ($role === 'student') {
+            $user = $this->user();
+            $school = $this->school();
+            $enrol = $this->enrolment($this->userId(), $this->currentYear());
+            return $this->response->setJSON([
+                'status' => 'success',
+                'user' => [
+                    'id' => (int)$user['student_id'],
+                    'name' => $user['name'] ?? '',
+                    'username' => $user['username'] ?? '',
+                    'email' => '',
+                    'phone' => $user['phone'] ?? '',
+                    'role' => 'student',
+                    'school_name' => $school ? $school['name'] : '',
+                    'class_name' => $enrol['class_name'] ?? null,
+                    'section_name' => $enrol['section_name'] ?? null,
+                    'image_url' => $this->studentImageUrl($this->userId())
+                ]
+            ]);
         } else if ($role === 'teacher') {
             $user = $this->db->table('teacher')->where('teacher_id', $userId)->get()->getRowArray();
             if (!$user) {
@@ -1430,8 +1505,8 @@ class MobileApi extends Controller
                     'school_name' => $school ? $school['name'] : ''
                 ]
             ]);
-        } else {
-            // Default: admin
+        } else if ($role === 'admin') {
+            // Admin
             $user = $this->db->table('admin')->where('admin_id', $userId)->get()->getRowArray();
             if (!$user) {
                 return $this->response->setJSON(['status' => 'error', 'message' => 'المستخدم غير موجود'])->setStatusCode(404);
@@ -1451,6 +1526,8 @@ class MobileApi extends Controller
                 ]
             ]);
         }
+
+        return $this->response->setJSON(['status' => 'error', 'message' => 'غير مصرح لك بالوصول'])->setStatusCode(403);
     }
 
     /**
@@ -1479,8 +1556,22 @@ class MobileApi extends Controller
         $phone = $json['phone'] ?? $this->request->getPost('phone') ?? '';
         $password = $json['password'] ?? $this->request->getPost('password') ?? '';
 
-        if (empty($name)) {
+        if (empty($name) && $role !== 'student') {
             return $this->response->setJSON(['status' => 'error', 'message' => 'الاسم مطلوب'])->setStatusCode(400);
+        }
+
+        if ($role === 'student') {
+            $updateData = [];
+            if ($phone !== '') {
+                $updateData['phone'] = $phone;
+            }
+            if (!empty($password)) {
+                $updateData['password'] = password_hash($password, PASSWORD_DEFAULT);
+            }
+            if ($updateData) {
+                $this->db->table('student')->where('student_id', $userId)->update($updateData);
+            }
+            return $this->profileUpdated(!empty($password));
         }
 
         if ($role === 'super_admin') {
@@ -1510,7 +1601,7 @@ class MobileApi extends Controller
 
             $this->db->table('super')->where('super_id', $userId)->update($updateData);
 
-            return $this->response->setJSON(['status' => 'success', 'message' => 'تم تحديث الملف الشخصي بنجاح']);
+            return $this->profileUpdated(!empty($password));
         } else if ($role === 'teacher') {
             if (!empty($email)) {
                 $exists = $this->db->table('teacher')
@@ -1537,8 +1628,8 @@ class MobileApi extends Controller
 
             $this->db->table('teacher')->where('teacher_id', $userId)->update($updateData);
 
-            return $this->response->setJSON(['status' => 'success', 'message' => 'تم تحديث الملف الشخصي بنجاح']);
-        } else {
+            return $this->profileUpdated(!empty($password));
+        } else if ($role === 'admin') {
             // Admin
             if (empty($username)) {
                 return $this->response->setJSON(['status' => 'error', 'message' => 'اسم المستخدم مطلوب'])->setStatusCode(400);
@@ -1566,34 +1657,42 @@ class MobileApi extends Controller
 
             $this->db->table('admin')->where('admin_id', $userId)->update($updateData);
 
-            return $this->response->setJSON(['status' => 'success', 'message' => 'تم تحديث الملف الشخصي بنجاح']);
+            return $this->profileUpdated(!empty($password));
         }
+
+        return $this->response->setJSON(['status' => 'error', 'message' => 'غير مصرح لك بالوصول'])->setStatusCode(403);
     }
 
+
+    /**
+     * Changing the password invalidates existing v2 tokens, so hand the app a new one.
+     */
+    private function profileUpdated(bool $passwordChanged)
+    {
+        $body = ['status' => 'success', 'message' => 'تم تحديث الملف الشخصي بنجاح'];
+        if ($passwordChanged) {
+            $issued = $this->tokens->issue($this->userId(), $this->role());
+            $body['token'] = $issued['token'];
+            $body['expires_at'] = $issued['expires_at'];
+        }
+        return $this->response->setJSON($body);
+    }
     /**
      * Get Invoices/Financial Management List
      * GET /api/finance/invoices
      */
     public function invoices()
     {
-        $session = $this->authenticateToken();
+        $session = $this->authenticateToken(['admin', 'super_admin']);
         if (!$session) {
             return $this->response->setJSON(['status' => 'error', 'message' => 'غير مصرح لك بالوصول'])->setStatusCode(401);
         }
 
-        $userId = $session['user_id'];
-        $role = $session['role'];
-
-        if ($role === 'teacher') {
-            $teacher = $this->db->table('teacher')->where('teacher_id', $userId)->get()->getRowArray();
-            $schoolId = $teacher['school'] ?? 0;
-        } else {
-            $admin = $this->db->table('admin')->where('admin_id', $userId)->get()->getRowArray();
-            $schoolId = $admin['school'] ?? 0;
+        $schoolId = $this->schoolId();
+        if (!$schoolId) {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'يرجى تحديد المدرسة (school_id)'])->setStatusCode(400);
         }
-
-        $school = $this->db->table('schools')->where('ID', $schoolId)->get()->getRowArray();
-        $currentYear = $school ? $school['year'] : '2025-2026';
+        $currentYear = $this->currentYear();
 
         $invoices = $this->db->table('invoice i')
             ->select('i.*, s.name as student_name')
@@ -1604,9 +1703,28 @@ class MobileApi extends Controller
             ->get()
             ->getResultArray();
 
+        // Computed status (paid / partial / unpaid), optional ?status= filter and totals
+        $filter = (string) ($this->request->getGet('status') ?? '');
+        $summary = ['total' => 0.0, 'collected' => 0.0, 'remaining' => 0.0, 'count' => 0, 'paid' => 0, 'partial' => 0, 'unpaid' => 0];
+        $list = [];
+        foreach ($invoices as $inv) {
+            $inv['payment_state'] = School::invoiceStatus($inv);
+            $summary['total'] += (float) $inv['amount'];
+            $summary['collected'] += (float) $inv['amount_paid'];
+            $summary['remaining'] += max(0, (float) $inv['due']);
+            $summary['count']++;
+            $summary[$inv['payment_state']]++;
+            if ($filter === '' || $filter === 'all' || $filter === $inv['payment_state']) {
+                $list[] = $inv;
+            }
+        }
+
         return $this->response->setJSON([
             'status' => 'success',
-            'invoices' => $invoices
+            'year' => $currentYear,
+            'currency' => 'د.ل',
+            'summary' => $summary,
+            'invoices' => $list
         ]);
     }
 
@@ -1616,6 +1734,28 @@ class MobileApi extends Controller
      */
     public function printInvoice($id)
     {
+        // Allowed with: a signed link from GET /api/finance/invoice/{id}/print-link,
+        // or a bearer token. Unauthenticated access only while api.legacyCompat is on
+        // (older app builds open this URL without credentials).
+        $allowed = false;
+        $sig = (string) $this->request->getGet('sig');
+        if ($sig !== '') {
+            $payload = \App\Libraries\ApiToken::readPayload($sig);
+            $allowed = $payload && ($payload['k'] ?? '') === 'invoice' && (int) $payload['id'] === (int) $id;
+        } elseif ($session = $this->authenticateToken(['admin', 'super_admin', 'student'])) {
+            $inv = $this->db->table('invoice')->where('invoice_id', (int) $id)->get()->getRowArray();
+            $allowed = $inv && (
+                $session['role'] === 'super_admin'
+                || ($session['role'] === 'admin' && (int) $inv['school'] === $this->schoolId())
+                || ($session['role'] === 'student' && (int) $inv['student_id'] === $this->userId())
+            );
+        } else {
+            $allowed = \App\Libraries\ApiToken::legacyCompat();
+        }
+        if (!$allowed) {
+            return $this->response->setStatusCode(403)->setBody('<h2 dir="rtl">غير مصرح بعرض هذه الفاتورة أو انتهت صلاحية الرابط</h2>');
+        }
+
         $invoice = $this->db->table('invoice i')
             ->select('i.*, s.name as student_name, s.phone as student_phone, c.name as class_name, sch.name as school_name')
             ->join('student s', 's.student_id = i.student_id', 'left')
@@ -1900,7 +2040,7 @@ class MobileApi extends Controller
      */
     public function marksOptions()
     {
-        $session = $this->authenticateToken();
+        $session = $this->authenticateToken(['admin', 'teacher', 'super_admin']);
         if (!$session) {
             return $this->response->setJSON(['status' => 'error', 'message' => 'غير مصرح لك بالوصول'])->setStatusCode(401);
         }
@@ -1940,7 +2080,7 @@ class MobileApi extends Controller
      */
     public function marksList()
     {
-        $session = $this->authenticateToken();
+        $session = $this->authenticateToken(['admin', 'teacher', 'super_admin']);
         if (!$session) {
             return $this->response->setJSON(['status' => 'error', 'message' => 'غير مصرح لك بالوصول'])->setStatusCode(401);
         }
@@ -1968,6 +2108,12 @@ class MobileApi extends Controller
 
         $school = $this->db->table('schools')->where('ID', $schoolId)->get()->getRowArray();
         $currentYear = $school ? $school['year'] : '2025-2026';
+
+        // The subject must belong to the caller's school and to the chosen class
+        $subjectRow = $this->db->table('subject')->where('subject_id', $subjectId)->where('school', $schoolId)->get()->getRowArray();
+        if (!$subjectRow || (int) $subjectRow['class_id'] !== (int) $classId) {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'المادة غير موجودة في هذا الصف'])->setStatusCode(404);
+        }
 
         // Load subject distribution
         $distribution = $this->db->table('subject_mark_distribution')
@@ -2015,7 +2161,7 @@ class MobileApi extends Controller
      */
     public function saveMarks()
     {
-        $session = $this->authenticateToken();
+        $session = $this->authenticateToken(['admin', 'teacher', 'super_admin']);
         if (!$session) {
             return $this->response->setJSON(['status' => 'error', 'message' => 'غير مصرح لك بالوصول'])->setStatusCode(401);
         }
@@ -2050,9 +2196,22 @@ class MobileApi extends Controller
         $school = $this->db->table('schools')->where('ID', $schoolId)->get()->getRowArray();
         $currentYear = $school ? $school['year'] : '2025-2026';
 
+        // The subject must belong to the caller's school and to the chosen class
+        $subjectRow = $this->db->table('subject')->where('subject_id', $subjectId)->where('school', $schoolId)->get()->getRowArray();
+        if (!$subjectRow || (int) $subjectRow['class_id'] !== (int) $classId) {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'المادة غير موجودة في هذا الصف'])->setStatusCode(404);
+        }
+
+        $enrolledIds = array_map('intval', array_column($this->db->table('enroll')->select('student_id')
+            ->where('class_id', $classId)->where('section_id', $sectionId)->where('year', $currentYear)
+            ->get()->getResultArray(), 'student_id'));
+
         // Save each student's marks
         foreach ($marksData as $studentMark) {
-            $studentId = (int)$studentMark['student_id'];
+            $studentId = (int)($studentMark['student_id'] ?? 0);
+            if (!in_array($studentId, $enrolledIds, true)) {
+                continue;
+            }
             $scores = isset($studentMark['scores']) ? $studentMark['scores'] : [];
             $comment = isset($studentMark['comment']) ? $studentMark['comment'] : '';
 
@@ -2105,7 +2264,7 @@ class MobileApi extends Controller
      */
     public function uploadStudentPhoto()
     {
-        $session = $this->authenticateToken();
+        $session = $this->authenticateToken(['admin', 'teacher', 'super_admin']);
         if (!$session) {
             return $this->response->setJSON(['status' => 'error', 'message' => 'غير مصرح لك بالوصول'])->setStatusCode(401);
         }
@@ -2120,11 +2279,15 @@ class MobileApi extends Controller
             return $this->response->setJSON(['status' => 'error', 'message' => 'الملف غير صالح أو لم يتم تحميل أي صورة']);
         }
 
-        // Validate that the student exists
-        $student = $this->db->table('student')->where('student_id', $studentId)->get()->getRowArray();
+        // Validate that the student exists and is in the caller's school
+        $student = $this->studentInScope((int) $studentId);
         if (!$student) {
-            return $this->response->setJSON(['status' => 'error', 'message' => 'الطالب غير موجود']);
+            return $this->response->setJSON(['status' => 'error', 'message' => 'الطالب غير موجود'])->setStatusCode(404);
         }
+        if (!in_array(strtolower((string) $file->getMimeType()), ['image/jpeg', 'image/png', 'image/webp'], true) || $file->getSize() > 5 * 1024 * 1024) {
+            return $this->response->setJSON(['status' => 'error', 'message' => 'يجب أن تكون الصورة JPG أو PNG بحجم أقل من 5 ميجابايت'])->setStatusCode(400);
+        }
+        $studentId = (int) $student['student_id'];
 
         // Save the photo in upload/student_images/ with name [studentId].jpg
         $newName = $studentId . '.jpg';
@@ -2322,7 +2485,7 @@ class MobileApi extends Controller
             return $this->response->setJSON(['status' => 'error', 'message' => 'غير مصرح لك بالوصول'])->setStatusCode(401);
         }
         $admins = $this->db->table('admin')
-            ->select('admin.*, schools.name as school_name')
+            ->select('admin.admin_id, admin.name, admin.username, admin.email, admin.phone, admin.school, admin.status, schools.name as school_name')
             ->join('schools', 'schools.ID = admin.school', 'left')
             ->get()
             ->getResultArray();
