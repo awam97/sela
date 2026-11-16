@@ -28,6 +28,8 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+          # Pinned: Flutter 3.50's Gradle plugin needs AGP 9, which this project doesn't use yet.
+          flutter-version: '3.44.0'
 
       - name: Install dependencies
         run: |
@@ -56,6 +58,8 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
+          # Pinned: Flutter 3.50's Gradle plugin needs AGP 9, which this project doesn't use yet.
+          flutter-version: '3.44.0'
 
       - name: Install dependencies
         run: |
