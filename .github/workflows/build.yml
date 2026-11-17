@@ -39,14 +39,21 @@ jobs:
       - name: Build Android Release APK
         run: |
           cd mobile_app
-          flutter build apk --release --android-skip-build-dependency-validation
-          mv build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/sela.apk
+          # One APK per CPU type instead of one universal APK with all three
+          # (each copy of the Flutter engine + barcode scanner is ~25 MB).
+          flutter build apk --release --split-per-abi --android-skip-build-dependency-validation
+          cd build/app/outputs/flutter-apk
+          # arm64 covers practically every phone from the last ~8 years.
+          mv app-arm64-v8a-release.apk sela.apk
+          mv app-armeabi-v7a-release.apk sela-old-32bit.apk
 
       - name: Upload Android APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: sela-android-apk
-          path: mobile_app/build/app/outputs/flutter-apk/sela.apk
+          path: |
+            mobile_app/build/app/outputs/flutter-apk/sela.apk
+            mobile_app/build/app/outputs/flutter-apk/sela-old-32bit.apk
 
   build-ios:
     name: Build iOS Native App
@@ -111,6 +118,7 @@ jobs:
           files: |
             sela.ipa
             sela.apk
+            sela-old-32bit.apk
           draft: false
           prerelease: false
           make_latest: true
