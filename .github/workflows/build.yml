@@ -41,7 +41,7 @@ jobs:
           cd mobile_app
           # One APK per CPU type instead of one universal APK with all three
           # (each copy of the Flutter engine + barcode scanner is ~25 MB).
-          flutter build apk --release --split-per-abi --android-skip-build-dependency-validation
+          flutter build apk --release --split-per-abi --split-debug-info=build/symbols --android-skip-build-dependency-validation
           cd build/app/outputs/flutter-apk
           # arm64 covers practically every phone from the last ~8 years.
           mv app-arm64-v8a-release.apk sela.apk
