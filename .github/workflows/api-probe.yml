@@ -8,7 +8,8 @@ jobs:
     steps:
       - run: |
           set +e
-          dig +short A sela-plus.ly @8.8.8.8
-          for u in https://sela-plus.ly/api https://sela-plus.ly/public/uploads/logo.png; do echo "===== GET $u"; curl -sS -m 30 -o /tmp/b -w "HTTP %{http_code} %{content_type}\n" "$u"; head -c 400 /tmp/b | tr -cd '[:print:]\n'; echo; done
-          echo "===== POST /api/login"
-          curl -sS -m 30 -i -X POST https://sela-plus.ly/api/login -H 'Content-Type: application/json' -d '{"username":"__probe__","password":"__probe__"}' | head -c 1500
+          for u in https://sela-plus.ly/api https://sela-plus.ly/api/ https://sela-plus.ly/index.php/api https://sela-plus.ly/ https://www.sela-plus.ly/api; do
+            echo "===== GET $u"; curl -sS -m 30 -i "$u" | grep -iE "^HTTP|^location|^x-powered|^set-cookie" ; curl -sS -m 30 -L "$u" | tr -cd '[:print:]\n' | grep -iE "status|title|codeigniter|error" | head -5
+          done
+          echo "===== POST /index.php/api/login"
+          curl -sS -m 30 -i -X POST https://sela-plus.ly/index.php/api/login -H 'Content-Type: application/json' -d '{"username":"__probe__","password":"__probe__"}' | grep -iE "^HTTP|status|message|title" | head
