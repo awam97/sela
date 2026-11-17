@@ -1,0 +1,19 @@
+name: API probe (temporary)
+on:
+  push:
+    branches: [claude/project-thread-hgs912]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Probe graya.ly API
+        run: |
+          set +e
+          for u in https://graya.ly/api https://graya.ly/api/years http://graya.ly/api; do
+            echo "===== GET $u"; curl -sS -m 30 -i "$u" | head -40; echo
+          done
+          echo "===== POST /api/login (dummy credentials)"
+          curl -sS -m 30 -i -X POST https://graya.ly/api/login -H 'Content-Type: application/json' -d '{"username":"__probe__","password":"__probe__"}' | head -60
+          echo
+          echo "===== TLS"
+          curl -sSv -m 30 -o /dev/null https://graya.ly/api 2>&1 | grep -iE "SSL|TLS|subject|issuer|expire|HTTP/" | head -20
