@@ -39,13 +39,21 @@ jobs:
       - name: Build Android Release APK
         run: |
           cd mobile_app
-          flutter build apk --release --android-skip-build-dependency-validation
+          # One APK per CPU type instead of one universal APK with all three
+          # (each copy of the Flutter engine + barcode scanner is ~25 MB).
+          flutter build apk --release --split-per-abi --split-debug-info=build/symbols --android-skip-build-dependency-validation
+          cd build/app/outputs/flutter-apk
+          # arm64 covers practically every phone from the last ~8 years.
+          mv app-arm64-v8a-release.apk sela.apk
+          mv app-armeabi-v7a-release.apk sela-old-32bit.apk
 
       - name: Upload Android APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: sela-android-release-apk
-          path: mobile_app/build/app/outputs/flutter-apk/app-release.apk
+          name: sela-android-apk
+          path: |
+            mobile_app/build/app/outputs/flutter-apk/sela.apk
+            mobile_app/build/app/outputs/flutter-apk/sela-old-32bit.apk
 
   build-ios:
     name: Build iOS Native App
@@ -71,11 +79,18 @@ jobs:
           cd mobile_app
           flutter build ios --release --no-codesign
 
-      - name: Upload iOS App Artifact
+      - name: Package iOS IPA
+        run: |
+          cd mobile_app/build/ios/iphoneos
+          mkdir -p Payload
+          cp -R Runner.app Payload/
+          zip -qr sela.ipa Payload
+
+      - name: Upload iOS IPA Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: sela-ios-release-app
-          path: mobile_app/build/ios/iphoneos/Runner.app
+          name: sela-ios-ipa
+          path: mobile_app/build/ios/iphoneos/sela.ipa
 
   publish-release:
     name: Publish Public GitHub Release
@@ -83,27 +98,17 @@ jobs:
     needs: [build-android, build-ios]
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master'
     steps:
-      - name: Download iOS App
+      - name: Download iOS IPA
         uses: actions/download-artifact@v4
         with:
-          name: sela-ios-release-app
-          path: ./Runner.app
+          name: sela-ios-ipa
+          path: ./
 
       - name: Download Android APK
         uses: actions/download-artifact@v4
         with:
-          name: sela-android-release-apk
+          name: sela-android-apk
           path: ./
-
-      - name: Package iOS IPA
-        run: |
-          mkdir Payload
-          cp -r Runner.app Payload/
-          zip -r sela.ipa Payload
-
-      - name: Rename Android APK
-        run: |
-          mv app-release.apk sela.apk
 
       - name: Upload Release Assets
         uses: softprops/action-gh-release@v2
@@ -113,6 +118,7 @@ jobs:
           files: |
             sela.ipa
             sela.apk
+            sela-old-32bit.apk
           draft: false
           prerelease: false
           make_latest: true
