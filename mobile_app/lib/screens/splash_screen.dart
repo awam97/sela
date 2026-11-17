@@ -103,44 +103,11 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Premium White Logo from server
-                    Container(
-                      padding: const EdgeInsets.all(24),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.05),
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: const Color(0xffB49C27).withOpacity(0.2), // Gold Highlight border
-                          width: 2,
-                        ),
-                      ),
-                      child: ClipOval(
-                        child: Image.network(
-                          'https://graya.ly/public/uploads/logo_white.png',
-                          width: 130,
-                          height: 130,
-                          fit: BoxFit.contain,
-                          loadingBuilder: (context, child, loadingProgress) {
-                            if (loadingProgress == null) return child;
-                            return Container(
-                              width: 130,
-                              height: 130,
-                              alignment: Alignment.center,
-                              child: const CircularProgressIndicator(
-                                color: Color(0xffB49C27),
-                              ),
-                            );
-                          },
-                          errorBuilder: (context, error, stackTrace) {
-                            // High-quality fallback logo icon if network fails
-                            return const Icon(
-                              Icons.school_rounded,
-                              size: 100,
-                              color: Colors.white,
-                            );
-                          },
-                        ),
-                      ),
+                    // Sela white logo (bundled asset)
+                    Image.asset(
+                      'assets/images/logo_white.png',
+                      width: 220,
+                      fit: BoxFit.contain,
                     ),
                     const SizedBox(height: 28),
 

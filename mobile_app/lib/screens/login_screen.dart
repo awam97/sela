@@ -180,46 +180,12 @@ class _LoginScreenState extends State<LoginScreen> {
         children: [
           const Spacer(flex: 2),
           
-          // Sela Premium Geometric Logo Header
+          // Sela brand logo (bundled asset)
           Center(
-            child: Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xffB49C27).withOpacity(0.3), width: 1.5), // Official Sela Gold border
-                color: Colors.white,
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xff0F5161).withOpacity(0.04),
-                    blurRadius: 20,
-                    spreadRadius: 2,
-                  ),
-                ],
-              ),
-              child: ClipOval(
-                child: Image.network(
-                  'https://graya.ly/public/uploads/logo.png', // Premium logo with colors
-                  width: 90,
-                  height: 90,
-                  fit: BoxFit.contain,
-                  loadingBuilder: (context, child, loadingProgress) {
-                    if (loadingProgress == null) return child;
-                    return Container(
-                      width: 90,
-                      height: 90,
-                      alignment: Alignment.center,
-                      child: const CircularProgressIndicator(color: Color(0xffB49C27)),
-                    );
-                  },
-                  errorBuilder: (context, error, stackTrace) {
-                    return const Icon(
-                      Icons.school_rounded,
-                      size: 70,
-                      color: Color(0xff0F5161),
-                    );
-                  },
-                ),
-              ),
+            child: Image.asset(
+              'assets/images/logo.png',
+              width: 200,
+              fit: BoxFit.contain,
             ),
           ),
           const SizedBox(height: 24),
