@@ -99,7 +99,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
           SnackBar(
             content: Text(
               AppTitles.lblSuccessSave,
-              style: GoogleFonts.cairo(fontWeight: FontWeight.bold),
+              style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             backgroundColor: Colors.green,
@@ -111,12 +111,12 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
         showDialog(
           context: context,
           builder: (context) => AlertDialog(
-            title: Text('تنبيه خطأ', style: GoogleFonts.cairo(fontWeight: FontWeight.bold, color: Colors.red)),
-            content: Text(result['message'] ?? 'فشلت عملية حفظ التحضير', style: GoogleFonts.cairo()),
+            title: Text('تنبيه خطأ', style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, color: Colors.red)),
+            content: Text(result['message'] ?? 'فشلت عملية حفظ التحضير', style: GoogleFonts.ibmPlexSansArabic()),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: Text('حسناً', style: GoogleFonts.cairo()),
+                child: Text('حسناً', style: GoogleFonts.ibmPlexSansArabic()),
               ),
             ],
           ),
@@ -136,7 +136,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
       appBar: AppBar(
         title: Text(
           AppTitles.attendance,
-          style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
         ),
         centerTitle: true,
         elevation: 0,
@@ -161,7 +161,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                           children: [
                             Text(
                               AppTitles.lblSelectClass,
-                              style: GoogleFonts.cairo(fontSize: 12, color: const Color(0xff64748b), fontWeight: FontWeight.bold),
+                              style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, color: const Color(0xff64748b), fontWeight: FontWeight.bold),
                             ),
                             const SizedBox(height: 4),
                             Container(
@@ -179,7 +179,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                                   items: _classes.map((c) {
                                     return DropdownMenuItem<int>(
                                       value: int.tryParse(c['class_id'].toString()),
-                                      child: Text(c['name'] ?? '', style: GoogleFonts.cairo(fontSize: 14, color: const Color(0xff0F5161), fontWeight: FontWeight.bold)),
+                                      child: Text(c['name'] ?? '', style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, color: const Color(0xff0F5161), fontWeight: FontWeight.bold)),
                                     );
                                   }).toList(),
                                   onChanged: (value) {
@@ -203,7 +203,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                           children: [
                             Text(
                               'تاريخ التحضير',
-                              style: GoogleFonts.cairo(fontSize: 12, color: const Color(0xff64748b), fontWeight: FontWeight.bold),
+                              style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, color: const Color(0xff64748b), fontWeight: FontWeight.bold),
                             ),
                             const SizedBox(height: 4),
                             InkWell(
@@ -233,7 +233,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                                   children: [
                                     Text(
                                       intl.DateFormat('yyyy/MM/dd').format(_selectedDate),
-                                      style: GoogleFonts.cairo(fontSize: 14, color: const Color(0xff0F5161), fontWeight: FontWeight.bold),
+                                      style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, color: const Color(0xff0F5161), fontWeight: FontWeight.bold),
                                     ),
                                     const Icon(Icons.calendar_month_rounded, color: Color(0xffB49C27), size: 20),
                                   ],
@@ -251,12 +251,12 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                 // 2. Roster List View
                 Expanded(
                   child: _errorMessage != null
-                      ? Center(child: Text(_errorMessage!, style: GoogleFonts.cairo()))
+                      ? Center(child: Text(_errorMessage!, style: GoogleFonts.ibmPlexSansArabic()))
                       : classStudents.isEmpty
                           ? Center(
                               child: Text(
                                 'لا يوجد طلاب مسجلين في هذا الصف الدراسي',
-                                style: GoogleFonts.cairo(fontSize: 14, color: const Color(0xff94a3b8)),
+                                style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, color: const Color(0xff94a3b8)),
                               ),
                             )
                           : ListView.builder(
@@ -285,7 +285,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                                             children: [
                                               Text(
                                                 student['name'] ?? '',
-                                                style: GoogleFonts.cairo(
+                                                style: GoogleFonts.ibmPlexSansArabic(
                                                   fontSize: 14,
                                                   fontWeight: FontWeight.bold,
                                                   color: const Color(0xff0F5161),
@@ -343,7 +343,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                       )
                     : Text(
                         AppTitles.lblSaveAttendance,
-                        style: GoogleFonts.cairo(fontWeight: FontWeight.bold),
+                        style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold),
                       ),
               ),
             ),
@@ -393,7 +393,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
             const SizedBox(width: 4),
             Text(
               label,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.ibmPlexSansArabic(
                 fontSize: 10,
                 color: isSelected ? color : const Color(0xff64748b),
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,

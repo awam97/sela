@@ -85,12 +85,12 @@ class _DashboardScreenState extends State<DashboardScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text(AppTitles.lblLogout, style: GoogleFonts.cairo(fontWeight: FontWeight.bold)),
-        content: Text('هل أنت متأكد من رغبتك في تسجيل الخروج من النظام؟', style: GoogleFonts.cairo()),
+        title: Text(AppTitles.lblLogout, style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold)),
+        content: Text('هل أنت متأكد من رغبتك في تسجيل الخروج من النظام؟', style: GoogleFonts.ibmPlexSansArabic()),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('إلغاء', style: GoogleFonts.cairo(color: Colors.grey)),
+            child: Text('إلغاء', style: GoogleFonts.ibmPlexSansArabic(color: Colors.grey)),
           ),
           TextButton(
             onPressed: () async {
@@ -102,7 +102,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 );
               }
             },
-            child: Text('خروج', style: GoogleFonts.cairo(color: Colors.redAccent, fontWeight: FontWeight.bold)),
+            child: Text('خروج', style: GoogleFonts.ibmPlexSansArabic(color: Colors.redAccent, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -123,7 +123,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       appBar: AppBar(
         title: Text(
           isSuper ? 'منصة صلة - الإدارة العامة' : _schoolName.isNotEmpty ? _schoolName : 'إدارة المدرسة',
-          style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
         ),
         centerTitle: true,
         elevation: 0,
@@ -177,7 +177,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           children: [
                             Text(
                               isSuper ? AppTitles.dashWelcomeAdmin : AppTitles.dashWelcomeTeacher,
-                              style: GoogleFonts.cairo(
+                              style: GoogleFonts.ibmPlexSansArabic(
                                 fontSize: 13,
                                 color: const Color(0xff64748b), // Slate gray
                                 fontWeight: FontWeight.w600,
@@ -185,7 +185,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             ),
                             Text(
                               _userName,
-                              style: GoogleFonts.cairo(
+                              style: GoogleFonts.ibmPlexSansArabic(
                                 fontSize: 22,
                                 fontWeight: FontWeight.w900,
                                 color: const Color(0xff0F5161), // Brand teal
@@ -200,7 +200,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               ),
                               child: Text(
                                 isSuper ? 'المدير العام للمنصة' : 'إدارة المدرسة',
-                                style: GoogleFonts.cairo(
+                                style: GoogleFonts.ibmPlexSansArabic(
                                   fontSize: 11,
                                   fontWeight: FontWeight.bold,
                                   color: const Color(0xffB49C27),
@@ -231,7 +231,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 return Center(
                                   child: Text(
                                     _userName.isNotEmpty ? _userName.substring(0, 1) : 'م',
-                                    style: GoogleFonts.cairo(
+                                    style: GoogleFonts.ibmPlexSansArabic(
                                       fontSize: 24,
                                       fontWeight: FontWeight.w900,
                                       color: const Color(0xff0F5161),
@@ -252,7 +252,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               // Statistics Section Header
               Text(
                 'إحصائيات سريعة',
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.ibmPlexSansArabic(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: const Color(0xff0F5161),
@@ -278,7 +278,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                   child: Text(
                     _errorMessage!,
-                    style: GoogleFonts.cairo(color: Colors.amber.shade900, fontSize: 13),
+                    style: GoogleFonts.ibmPlexSansArabic(color: Colors.amber.shade900, fontSize: 13),
                     textAlign: TextAlign.center,
                   ),
                 ),
@@ -334,7 +334,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               // Control Panel Actions
               Text(
                 AppTitles.dashSectionTitle,
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.ibmPlexSansArabic(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
                   color: const Color(0xff0F5161),
@@ -522,7 +522,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               children: [
                 Text(
                   value,
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.ibmPlexSansArabic(
                     fontSize: 22,
                     fontWeight: FontWeight.w900,
                     color: const Color(0xff0F5161),
@@ -532,7 +532,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 const SizedBox(height: 2),
                 Text(
                   title,
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.ibmPlexSansArabic(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
                     color: const Color(0xff64748b), // Slate gray
@@ -590,7 +590,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   children: [
                     Text(
                       title,
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.ibmPlexSansArabic(
                         fontSize: 15,
                         fontWeight: FontWeight.w900,
                         color: const Color(0xff0F5161),
@@ -599,7 +599,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     const SizedBox(height: 2),
                     Text(
                       subtitle,
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.ibmPlexSansArabic(
                         fontSize: 11,
                         color: const Color(0xff64748b),
                         fontWeight: FontWeight.w600,
@@ -617,7 +617,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                   child: Text(
                     '$badgeCount',
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.ibmPlexSansArabic(
                       color: Colors.white,
                       fontSize: 11,
                       fontWeight: FontWeight.w900,
@@ -639,7 +639,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       appBar: AppBar(
         title: Text(
           'منصة صلة - بوابة الطالب',
-          style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
         ),
         centerTitle: true,
         elevation: 0,
@@ -681,7 +681,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       children: [
                         Text(
                           'أهلاً بك يا بطل،',
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.ibmPlexSansArabic(
                             fontSize: 14,
                             color: const Color(0xff64748b), // Slate gray
                             fontWeight: FontWeight.w600,
@@ -689,7 +689,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         ),
                         Text(
                           _userName,
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.ibmPlexSansArabic(
                             fontSize: 22,
                             fontWeight: FontWeight.w900,
                             color: const Color(0xff0F5161), // Brand teal
@@ -704,7 +704,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           ),
                           child: Text(
                             _schoolName.isNotEmpty ? _schoolName : 'مدرسة صلة النموذجية',
-                            style: GoogleFonts.cairo(
+                            style: GoogleFonts.ibmPlexSansArabic(
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
                               color: const Color(0xffB49C27),
@@ -727,7 +727,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       backgroundColor: const Color(0xff0F5161).withOpacity(0.05),
                       child: Text(
                         _userName.isNotEmpty ? _userName.substring(0, 1) : 'ط',
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.ibmPlexSansArabic(
                           fontSize: 24,
                           fontWeight: FontWeight.w900,
                           color: const Color(0xff0F5161),
@@ -754,7 +754,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   children: [
                     Text(
                       'رمز الحضور الرقمي الخاص بك',
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.ibmPlexSansArabic(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                         color: const Color(0xff0F5161),
@@ -763,7 +763,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     const SizedBox(height: 6),
                     Text(
                       'أبرز هذا الرمز للمشرف أو المعلم لتسجيل حضورك اليومي',
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.ibmPlexSansArabic(
                         fontSize: 12,
                         color: Colors.grey.shade600,
                       ),
@@ -812,7 +812,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 const SizedBox(height: 10),
                                 Text(
                                   'تأكد من الاتصال بالإنترنت',
-                                  style: GoogleFonts.cairo(fontSize: 11, color: Colors.grey),
+                                  style: GoogleFonts.ibmPlexSansArabic(fontSize: 11, color: Colors.grey),
                                 ),
                               ],
                             ),
@@ -824,7 +824,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
                     Text(
                       'معرف الطالب الرقمي: #$_userId',
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.ibmPlexSansArabic(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
                         color: const Color(0xff0A3A46),
@@ -839,7 +839,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             // Student Quick Portal Tools
             Text(
               'الخدمات الأكاديمية',
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.ibmPlexSansArabic(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
                 color: const Color(0xff0F5161),
@@ -888,7 +888,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('بطاقتك الدراسية الرقمية', style: GoogleFonts.cairo(fontWeight: FontWeight.bold), textAlign: TextAlign.right),
+        title: Text('بطاقتك الدراسية الرقمية', style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold), textAlign: TextAlign.right),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.end,
@@ -909,7 +909,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('حسناً', style: GoogleFonts.cairo(fontWeight: FontWeight.bold)),
+            child: Text('حسناً', style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -925,14 +925,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
           Expanded(
             child: Text(
               value,
-              style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 13, color: Colors.grey.shade800),
+              style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 13, color: Colors.grey.shade800),
               textAlign: TextAlign.left,
             ),
           ),
           const SizedBox(width: 8),
           Text(
             '$label:',
-            style: GoogleFonts.cairo(fontSize: 12, color: Colors.grey.shade500),
+            style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, color: Colors.grey.shade500),
           ),
         ],
       ),

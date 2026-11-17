@@ -98,7 +98,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
               title: Text(
                 isEdit ? 'تعديل بيانات المدرسة' : 'إضافة مدرسة جديدة',
-                style: GoogleFonts.cairo(fontWeight: FontWeight.bold, color: const Color(0xff0F5161)),
+                style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, color: const Color(0xff0F5161)),
                 textAlign: TextAlign.center,
               ),
               content: SingleChildScrollView(
@@ -109,7 +109,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                     TextField(
                       controller: nameController,
                       decoration: _buildInputDecoration('اسم المدرسة', 'مثال: مدرسة الأمل النموذجية'),
-                      style: GoogleFonts.cairo(),
+                      style: GoogleFonts.ibmPlexSansArabic(),
                     ),
                     const SizedBox(height: 12),
                     
@@ -120,7 +120,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                       items: _cities.map<DropdownMenuItem<int>>((city) {
                         return DropdownMenuItem<int>(
                           value: int.parse(city['ID'].toString()),
-                          child: Text(city['name'] ?? '', style: GoogleFonts.cairo()),
+                          child: Text(city['name'] ?? '', style: GoogleFonts.ibmPlexSansArabic()),
                         );
                       }).toList(),
                       onChanged: (val) {
@@ -134,7 +134,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                     TextField(
                       controller: addressController,
                       decoration: _buildInputDecoration('العنوان والتفاصيل', 'مثال: حي الأندلس، بجانب المسجد الكبير'),
-                      style: GoogleFonts.cairo(),
+                      style: GoogleFonts.ibmPlexSansArabic(),
                     ),
                     const SizedBox(height: 12),
 
@@ -142,28 +142,28 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                       controller: emailController,
                       keyboardType: TextInputType.emailAddress,
                       decoration: _buildInputDecoration('البريد الإلكتروني', 'مثال: school@sela.ly'),
-                      style: GoogleFonts.cairo(),
+                      style: GoogleFonts.ibmPlexSansArabic(),
                     ),
                     const SizedBox(height: 12),
 
                     TextField(
                       controller: yearController,
                       decoration: _buildInputDecoration('العام الدراسي الحالي', 'مثال: 2025-2026'),
-                      style: GoogleFonts.cairo(),
+                      style: GoogleFonts.ibmPlexSansArabic(),
                     ),
                     const SizedBox(height: 12),
 
                     TextField(
                       controller: managerController,
                       decoration: _buildInputDecoration('اسم مدير المدرسة', 'مثال: أ. محمد عبد الله'),
-                      style: GoogleFonts.cairo(),
+                      style: GoogleFonts.ibmPlexSansArabic(),
                     ),
                     const SizedBox(height: 12),
 
                     TextField(
                       controller: examsManagerController,
                       decoration: _buildInputDecoration('اسم مسؤول الامتحانات', 'مثال: أ. علي سالم'),
-                      style: GoogleFonts.cairo(),
+                      style: GoogleFonts.ibmPlexSansArabic(),
                     ),
                   ],
                 ),
@@ -172,7 +172,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
               actions: [
                 TextButton(
                   onPressed: isSaving ? null : () => Navigator.pop(context),
-                  child: Text('إلغاء', style: GoogleFonts.cairo(color: Colors.grey)),
+                  child: Text('إلغاء', style: GoogleFonts.ibmPlexSansArabic(color: Colors.grey)),
                 ),
                 ElevatedButton(
                   onPressed: isSaving
@@ -187,19 +187,19 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
 
                           if (name.isEmpty) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text('يرجى إدخال اسم المدرسة', style: GoogleFonts.cairo()), backgroundColor: Colors.orange.shade800),
+                              SnackBar(content: Text('يرجى إدخال اسم المدرسة', style: GoogleFonts.ibmPlexSansArabic()), backgroundColor: Colors.orange.shade800),
                             );
                             return;
                           }
                           if (name.length < 3) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text('اسم المدرسة قصير جداً (3 حروف على الأقل)', style: GoogleFonts.cairo()), backgroundColor: Colors.orange.shade800),
+                              SnackBar(content: Text('اسم المدرسة قصير جداً (3 حروف على الأقل)', style: GoogleFonts.ibmPlexSansArabic()), backgroundColor: Colors.orange.shade800),
                             );
                             return;
                           }
                           if (selectedCityId == null) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text('يرجى اختيار المدينة أو المنطقة', style: GoogleFonts.cairo()), backgroundColor: Colors.orange.shade800),
+                              SnackBar(content: Text('يرجى اختيار المدينة أو المنطقة', style: GoogleFonts.ibmPlexSansArabic()), backgroundColor: Colors.orange.shade800),
                             );
                             return;
                           }
@@ -207,26 +207,26 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                             final emailRegex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
                             if (!emailRegex.hasMatch(email)) {
                               ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(content: Text('يرجى إدخال بريد إلكتروني صحيح', style: GoogleFonts.cairo()), backgroundColor: Colors.orange.shade800),
+                                SnackBar(content: Text('يرجى إدخال بريد إلكتروني صحيح', style: GoogleFonts.ibmPlexSansArabic()), backgroundColor: Colors.orange.shade800),
                               );
                               return;
                             }
                           }
                           if (year.isEmpty) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text('يرجى تحديد العام الدراسي (مثال: 2025-2026)', style: GoogleFonts.cairo()), backgroundColor: Colors.orange.shade800),
+                              SnackBar(content: Text('يرجى تحديد العام الدراسي (مثال: 2025-2026)', style: GoogleFonts.ibmPlexSansArabic()), backgroundColor: Colors.orange.shade800),
                             );
                             return;
                           }
                           if (manager.isEmpty) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text('يرجى إدخال اسم مدير المدرسة', style: GoogleFonts.cairo()), backgroundColor: Colors.orange.shade800),
+                              SnackBar(content: Text('يرجى إدخال اسم مدير المدرسة', style: GoogleFonts.ibmPlexSansArabic()), backgroundColor: Colors.orange.shade800),
                             );
                             return;
                           }
                           if (examsManager.isEmpty) {
                             ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(content: Text('يرجى إدخال اسم مسؤول الامتحانات', style: GoogleFonts.cairo()), backgroundColor: Colors.orange.shade800),
+                              SnackBar(content: Text('يرجى إدخال اسم مسؤول الامتحانات', style: GoogleFonts.ibmPlexSansArabic()), backgroundColor: Colors.orange.shade800),
                             );
                             return;
                           }
@@ -261,7 +261,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                             if (result['status'] == 'success') {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text(result['message'] ?? 'تم حفظ التغييرات بنجاح', style: GoogleFonts.cairo()),
+                                  content: Text(result['message'] ?? 'تم حفظ التغييرات بنجاح', style: GoogleFonts.ibmPlexSansArabic()),
                                   backgroundColor: Colors.green,
                                 ),
                               );
@@ -269,7 +269,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                             } else {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text(result['message'] ?? 'حدث خطأ ما', style: GoogleFonts.cairo()),
+                                  content: Text(result['message'] ?? 'حدث خطأ ما', style: GoogleFonts.ibmPlexSansArabic()),
                                   backgroundColor: Colors.redAccent,
                                 ),
                               );
@@ -284,7 +284,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                   ),
                   child: isSaving
                       ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                      : Text('حفظ', style: GoogleFonts.cairo(fontWeight: FontWeight.bold)),
+                      : Text('حفظ', style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold)),
                 ),
               ],
             );
@@ -299,19 +299,19 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
       context: context,
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Text('حذف المدرسة', style: GoogleFonts.cairo(fontWeight: FontWeight.bold, color: Colors.redAccent)),
+        title: Text('حذف المدرسة', style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, color: Colors.redAccent)),
         content: Text(
           'هل أنت متأكد من رغبتك في حذف مدرسة "${school['name']}"؟ سيؤدي هذا إلى مسح كل السجلات المرتبطة بها في حال عدم وجود قيود.',
-          style: GoogleFonts.cairo(),
+          style: GoogleFonts.ibmPlexSansArabic(),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text('إلغاء', style: GoogleFonts.cairo(color: Colors.grey)),
+            child: Text('إلغاء', style: GoogleFonts.ibmPlexSansArabic(color: Colors.grey)),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text('حذف', style: GoogleFonts.cairo(color: Colors.redAccent, fontWeight: FontWeight.bold)),
+            child: Text('حذف', style: GoogleFonts.ibmPlexSansArabic(color: Colors.redAccent, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -327,12 +327,12 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
       if (mounted) {
         if (result['status'] == 'success') {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(result['message'] ?? 'تم حذف المدرسة بنجاح', style: GoogleFonts.cairo()), backgroundColor: Colors.green),
+            SnackBar(content: Text(result['message'] ?? 'تم حذف المدرسة بنجاح', style: GoogleFonts.ibmPlexSansArabic()), backgroundColor: Colors.green),
           );
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text(result['message'] ?? 'فشل حذف المدرسة لوجود معلمين أو طلاب مسجلين بها', style: GoogleFonts.cairo()),
+              content: Text(result['message'] ?? 'فشل حذف المدرسة لوجود معلمين أو طلاب مسجلين بها', style: GoogleFonts.ibmPlexSansArabic()),
               backgroundColor: Colors.redAccent,
             ),
           );
@@ -345,9 +345,9 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
   InputDecoration _buildInputDecoration(String label, String hint) {
     return InputDecoration(
       labelText: label,
-      labelStyle: GoogleFonts.cairo(fontSize: 13, color: Colors.grey.shade600, fontWeight: FontWeight.bold),
+      labelStyle: GoogleFonts.ibmPlexSansArabic(fontSize: 13, color: Colors.grey.shade600, fontWeight: FontWeight.bold),
       hintText: hint.isNotEmpty ? hint : null,
-      hintStyle: GoogleFonts.cairo(fontSize: 12, color: Colors.grey.shade400),
+      hintStyle: GoogleFonts.ibmPlexSansArabic(fontSize: 12, color: Colors.grey.shade400),
       border: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
         borderSide: BorderSide(color: Colors.grey.shade300),
@@ -366,7 +366,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
       appBar: AppBar(
         title: Text(
           'إدارة المدارس والمنشآت',
-          style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
         ),
         centerTitle: true,
         backgroundColor: const Color(0xff0F5161),
@@ -378,7 +378,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
         onPressed: _cities.isEmpty
             ? () {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content: Text('يرجى إضافة مدينة أولاً قبل إضافة المدارس', style: GoogleFonts.cairo())),
+                  SnackBar(content: Text('يرجى إضافة مدينة أولاً قبل إضافة المدارس', style: GoogleFonts.ibmPlexSansArabic())),
                 );
               }
             : () => _showSchoolDialog(),
@@ -387,7 +387,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
         elevation: 4,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         icon: const Icon(Icons.add_home_work_rounded, size: 20),
-        label: Text('إضافة مدرسة', style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 13)),
+        label: Text('إضافة مدرسة', style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 13)),
       ),
       body: Column(
         children: [
@@ -410,7 +410,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                 controller: _searchController,
                 decoration: InputDecoration(
                   hintText: 'ابحث عن مدرسة، مدينة أو مدير...',
-                  hintStyle: GoogleFonts.cairo(fontSize: 13, color: Colors.grey.shade400),
+                  hintStyle: GoogleFonts.ibmPlexSansArabic(fontSize: 13, color: Colors.grey.shade400),
                   prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff0F5161)),
                   suffixIcon: _searchController.text.isNotEmpty
                       ? IconButton(
@@ -432,7 +432,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                   ),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 ),
-                style: GoogleFonts.cairo(fontSize: 14),
+                style: GoogleFonts.ibmPlexSansArabic(fontSize: 14),
               ),
             ),
           ),
@@ -455,14 +455,14 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                                 const SizedBox(height: 16),
                                 Text(
                                   _errorMessage!,
-                                  style: GoogleFonts.cairo(fontSize: 14, color: Colors.grey.shade700),
+                                  style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, color: Colors.grey.shade700),
                                   textAlign: TextAlign.center,
                                 ),
                                 const SizedBox(height: 20),
                                 ElevatedButton.icon(
                                   onPressed: _fetchData,
                                   icon: const Icon(Icons.refresh_rounded),
-                                  label: Text('إعادة المحاولة', style: GoogleFonts.cairo(fontWeight: FontWeight.bold)),
+                                  label: Text('إعادة المحاولة', style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold)),
                                   style: ElevatedButton.styleFrom(
                                     backgroundColor: const Color(0xff0F5161),
                                     foregroundColor: Colors.white,
@@ -489,7 +489,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                                     _searchController.text.isNotEmpty
                                         ? 'لم نجد أي مدرسة تطابق بحثك.'
                                         : 'لا توجد مدارس مسجلة بالنظام حالياً.',
-                                    style: GoogleFonts.cairo(fontSize: 15, color: Colors.grey.shade600),
+                                    style: GoogleFonts.ibmPlexSansArabic(fontSize: 15, color: Colors.grey.shade600),
                                   ),
                                 ],
                               ),
@@ -537,7 +537,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                                         // School Name
                                         Text(
                                           school['name'] ?? '',
-                                          style: GoogleFonts.cairo(
+                                          style: GoogleFonts.ibmPlexSansArabic(
                                             fontSize: 14,
                                             fontWeight: FontWeight.bold,
                                             color: const Color(0xff0F5161),
@@ -554,7 +554,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                                             Expanded(
                                               child: Text(
                                                 cityName,
-                                                style: GoogleFonts.cairo(fontSize: 11, color: Colors.grey.shade600, fontWeight: FontWeight.bold),
+                                                style: GoogleFonts.ibmPlexSansArabic(fontSize: 11, color: Colors.grey.shade600, fontWeight: FontWeight.bold),
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
                                               ),
@@ -570,7 +570,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                                             Expanded(
                                               child: Text(
                                                 manager,
-                                                style: GoogleFonts.cairo(fontSize: 11, color: Colors.grey.shade600),
+                                                style: GoogleFonts.ibmPlexSansArabic(fontSize: 11, color: Colors.grey.shade600),
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
                                               ),
@@ -591,7 +591,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                                                 ),
                                                 onPressed: () => _showSchoolDialog(school: school),
                                                 icon: const Icon(Icons.edit_outlined, size: 14),
-                                                label: Text('تعديل', style: GoogleFonts.cairo(fontSize: 10.5, fontWeight: FontWeight.bold)),
+                                                label: Text('تعديل', style: GoogleFonts.ibmPlexSansArabic(fontSize: 10.5, fontWeight: FontWeight.bold)),
                                               ),
                                             ),
                                             const SizedBox(width: 4),

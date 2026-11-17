@@ -77,7 +77,7 @@ class StudentAffairsScreen extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           AppTitles.studentAffairs,
-          style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
         ),
         centerTitle: true,
         elevation: 0,
@@ -101,7 +101,7 @@ class StudentAffairsScreen extends StatelessWidget {
               // Page Header
               Text(
                 'الخدمات والأدوات الطلابية',
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.ibmPlexSansArabic(
                   fontSize: 16,
                   fontWeight: FontWeight.w900,
                   color: primaryColor,
@@ -111,7 +111,7 @@ class StudentAffairsScreen extends StatelessWidget {
               const SizedBox(height: 6),
               Text(
                 'اختر أحد الأقسام التالية لإدارة شؤون الطلاب والعمليات الأكاديمية.',
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.ibmPlexSansArabic(
                   fontSize: 12,
                   color: const Color(0xff64748b),
                   fontWeight: FontWeight.w600,
@@ -189,7 +189,7 @@ class StudentAffairsScreen extends StatelessWidget {
                                       ),
                                       child: Text(
                                         '$badge',
-                                        style: GoogleFonts.cairo(
+                                        style: GoogleFonts.ibmPlexSansArabic(
                                           color: Colors.white,
                                           fontSize: 8,
                                           fontWeight: FontWeight.bold,
@@ -202,7 +202,7 @@ class StudentAffairsScreen extends StatelessWidget {
                             const SizedBox(height: 8),
                             Text(
                               item['title'],
-                              style: GoogleFonts.cairo(
+                              style: GoogleFonts.ibmPlexSansArabic(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w900,
                                 color: primaryColor,
@@ -214,7 +214,7 @@ class StudentAffairsScreen extends StatelessWidget {
                             const SizedBox(height: 2),
                             Text(
                               item['desc'],
-                              style: GoogleFonts.cairo(
+                              style: GoogleFonts.ibmPlexSansArabic(
                                 fontSize: 9,
                                 color: const Color(0xff64748b),
                                 fontWeight: FontWeight.bold,

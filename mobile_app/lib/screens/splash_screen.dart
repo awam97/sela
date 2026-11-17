@@ -147,7 +147,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     // App Title
                     Text(
                       'مَـنْـصَـة صِـلَـة',
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.ibmPlexSansArabic(
                         fontSize: 28,
                         fontWeight: FontWeight.w900,
                         color: Colors.white,
@@ -159,7 +159,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     // System subtitle
                     Text(
                       'نظام إدارة المدارس والجمعيات الذكي',
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.ibmPlexSansArabic(
                         fontSize: 14,
                         color: Colors.white70,
                         fontWeight: FontWeight.w600,
@@ -190,7 +190,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                 const SizedBox(height: 24),
                 Text(
                   'كل الحقوق محفوظة © منصة صلة',
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.ibmPlexSansArabic(
                     color: Colors.white30,
                     fontSize: 11,
                     fontWeight: FontWeight.bold,

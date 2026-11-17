@@ -138,7 +138,7 @@ class _StudentPhotosScreenState extends State<StudentPhotosScreen> {
       SnackBar(
         content: Text(
           msg,
-          style: GoogleFonts.cairo(color: Colors.white, fontWeight: FontWeight.bold),
+          style: GoogleFonts.ibmPlexSansArabic(color: Colors.white, fontWeight: FontWeight.bold),
           textAlign: TextAlign.right,
         ),
         backgroundColor: isError ? Colors.redAccent : const Color(0xff16a34a),
@@ -153,7 +153,7 @@ class _StudentPhotosScreenState extends State<StudentPhotosScreen> {
       appBar: AppBar(
         title: Text(
           AppTitles.studentPhotos,
-          style: GoogleFonts.cairo(fontWeight: FontWeight.w900, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.w900, color: Colors.white),
         ),
         centerTitle: true,
         backgroundColor: primaryColor,
@@ -196,12 +196,12 @@ class _StudentPhotosScreenState extends State<StudentPhotosScreen> {
                             });
                             _applyFilters();
                           },
-                          style: GoogleFonts.cairo(fontSize: 14),
+                          style: GoogleFonts.ibmPlexSansArabic(fontSize: 14),
                           decoration: InputDecoration(
                             filled: true,
                             fillColor: const Color(0xffE5EDEB),
                             hintText: 'ابحث عن اسم الطالب...',
-                            hintStyle: GoogleFonts.cairo(color: const Color(0xff94a3b8), fontSize: 13),
+                            hintStyle: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff94a3b8), fontSize: 13),
                             contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                             prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff64748b)),
                             border: OutlineInputBorder(
@@ -220,7 +220,7 @@ class _StudentPhotosScreenState extends State<StudentPhotosScreen> {
                               child: DropdownButtonFormField<int>(
                                 isExpanded: true,
                                 value: _selectedClassId,
-                                style: GoogleFonts.cairo(
+                                style: GoogleFonts.ibmPlexSansArabic(
                                   fontSize: 14,
                                   color: primaryColor,
                                   fontWeight: FontWeight.bold,
@@ -230,7 +230,7 @@ class _StudentPhotosScreenState extends State<StudentPhotosScreen> {
                                   fillColor: const Color(0xffE5EDEB),
                                   contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                                   labelText: 'الصف',
-                                  labelStyle: GoogleFonts.cairo(color: const Color(0xff64748b), fontSize: 12),
+                                  labelStyle: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff64748b), fontSize: 12),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(12),
                                     borderSide: BorderSide.none,
@@ -239,13 +239,13 @@ class _StudentPhotosScreenState extends State<StudentPhotosScreen> {
                                 items: [
                                   DropdownMenuItem<int>(
                                     value: null,
-                                    child: Text('الكل', style: GoogleFonts.cairo(), overflow: TextOverflow.ellipsis),
+                                    child: Text('الكل', style: GoogleFonts.ibmPlexSansArabic(), overflow: TextOverflow.ellipsis),
                                   ),
                                   ..._classes.map((c) {
                                     final id = int.tryParse(c['class_id']?.toString() ?? '');
                                     return DropdownMenuItem<int>(
                                       value: id,
-                                      child: Text(c['name'] ?? '', style: GoogleFonts.cairo(), overflow: TextOverflow.ellipsis),
+                                      child: Text(c['name'] ?? '', style: GoogleFonts.ibmPlexSansArabic(), overflow: TextOverflow.ellipsis),
                                     );
                                   }),
                                 ],
@@ -265,7 +265,7 @@ class _StudentPhotosScreenState extends State<StudentPhotosScreen> {
                               child: DropdownButtonFormField<int>(
                                 isExpanded: true,
                                 value: _selectedSectionId,
-                                style: GoogleFonts.cairo(
+                                style: GoogleFonts.ibmPlexSansArabic(
                                   fontSize: 14,
                                   color: primaryColor,
                                   fontWeight: FontWeight.bold,
@@ -275,7 +275,7 @@ class _StudentPhotosScreenState extends State<StudentPhotosScreen> {
                                   fillColor: const Color(0xffE5EDEB),
                                   contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                                   labelText: 'الفصل',
-                                  labelStyle: GoogleFonts.cairo(color: const Color(0xff64748b), fontSize: 12),
+                                  labelStyle: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff64748b), fontSize: 12),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.circular(12),
                                     borderSide: BorderSide.none,
@@ -284,14 +284,14 @@ class _StudentPhotosScreenState extends State<StudentPhotosScreen> {
                                 items: [
                                   DropdownMenuItem<int>(
                                     value: null,
-                                    child: Text('الكل', style: GoogleFonts.cairo(), overflow: TextOverflow.ellipsis),
+                                    child: Text('الكل', style: GoogleFonts.ibmPlexSansArabic(), overflow: TextOverflow.ellipsis),
                                   ),
                                   if (_selectedClassId != null)
                                     ..._filteredSections.map((sec) {
                                       final id = int.tryParse(sec['section_id']?.toString() ?? '');
                                       return DropdownMenuItem<int>(
                                         value: id,
-                                        child: Text(sec['name'] ?? '', style: GoogleFonts.cairo(), overflow: TextOverflow.ellipsis),
+                                        child: Text(sec['name'] ?? '', style: GoogleFonts.ibmPlexSansArabic(), overflow: TextOverflow.ellipsis),
                                       );
                                     }),
                                 ],
@@ -318,7 +318,7 @@ class _StudentPhotosScreenState extends State<StudentPhotosScreen> {
                       ? Center(
                           child: Text(
                             'لا يوجد طلاب مطابقين للبحث',
-                            style: GoogleFonts.cairo(
+                            style: GoogleFonts.ibmPlexSansArabic(
                               fontSize: 15,
                               color: const Color(0xff64748b),
                               fontWeight: FontWeight.bold,
@@ -414,7 +414,7 @@ class _StudentPhotosScreenState extends State<StudentPhotosScreen> {
                                           student['name'] ?? '',
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
-                                          style: GoogleFonts.cairo(
+                                          style: GoogleFonts.ibmPlexSansArabic(
                                             fontSize: 14,
                                             fontWeight: FontWeight.bold,
                                             color: primaryColor,
@@ -424,7 +424,7 @@ class _StudentPhotosScreenState extends State<StudentPhotosScreen> {
                                           'الصف: $className | الفصل: ${student['section_name'] ?? 'غير معين'}',
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
-                                          style: GoogleFonts.cairo(
+                                          style: GoogleFonts.ibmPlexSansArabic(
                                             fontSize: 12,
                                             color: const Color(0xff64748b),
                                             fontWeight: FontWeight.bold,
@@ -434,7 +434,7 @@ class _StudentPhotosScreenState extends State<StudentPhotosScreen> {
                                           'الرمز: #$sId',
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
-                                          style: GoogleFonts.cairo(
+                                          style: GoogleFonts.ibmPlexSansArabic(
                                             fontSize: 11,
                                             color: accentColor,
                                             fontWeight: FontWeight.bold,

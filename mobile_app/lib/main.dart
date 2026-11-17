@@ -65,8 +65,8 @@ class SelaMobileApp extends StatelessWidget {
           background: const Color(0xffEEF3F2),
         ),
         
-        // Cairo Font is the undisputed standard for luxury Arabic interfaces
-        textTheme: GoogleFonts.cairoTextTheme(
+        // IBM Plex Sans Arabic: brand typeface for the Arabic UI
+        textTheme: GoogleFonts.ibmPlexSansArabicTextTheme(
           Theme.of(context).textTheme,
         ).apply(
           bodyColor: const Color(0xff334155), // Slate dark
@@ -80,7 +80,7 @@ class SelaMobileApp extends StatelessWidget {
           elevation: 0,
           centerTitle: true,
           iconTheme: const IconThemeData(color: Color(0xff0F5161)),
-          titleTextStyle: GoogleFonts.cairo(
+          titleTextStyle: GoogleFonts.ibmPlexSansArabic(
             fontSize: 20,
             fontWeight: FontWeight.w900,
             color: const Color(0xff0F5161),
@@ -104,8 +104,8 @@ class SelaMobileApp extends StatelessWidget {
             borderRadius: BorderRadius.circular(20),
             borderSide: const BorderSide(color: Color(0xff0F5161), width: 2),
           ),
-          labelStyle: GoogleFonts.cairo(color: const Color(0xff64748b), fontSize: 13),
-          hintStyle: GoogleFonts.cairo(color: const Color(0xff94a3b8), fontSize: 13),
+          labelStyle: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff64748b), fontSize: 13),
+          hintStyle: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff94a3b8), fontSize: 13),
         ),
         
         // Luxury Flat Buttons
@@ -119,7 +119,7 @@ class SelaMobileApp extends StatelessWidget {
             ),
             elevation: 3,
             shadowColor: const Color(0xff0F5161).withOpacity(0.3),
-            textStyle: GoogleFonts.cairo(
+            textStyle: GoogleFonts.ibmPlexSansArabic(
               fontSize: 15,
               fontWeight: FontWeight.bold,
             ),

@@ -159,7 +159,7 @@ class _LoginScreenState extends State<LoginScreen> {
           Expanded(
             child: Text(
               _errorMessage!,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.ibmPlexSansArabic(
                 color: Colors.redAccent,
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -227,7 +227,7 @@ class _LoginScreenState extends State<LoginScreen> {
           // App title
           Text(
             AppTitles.loginWelcomeTitle,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.ibmPlexSansArabic(
               fontSize: 24,
               fontWeight: FontWeight.w900,
               color: const Color(0xff0F5161),
@@ -237,7 +237,7 @@ class _LoginScreenState extends State<LoginScreen> {
           const SizedBox(height: 8),
           Text(
             AppTitles.loginWelcomeSubtitle,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.ibmPlexSansArabic(
               fontSize: 14,
               color: const Color(0xff64748b),
               fontWeight: FontWeight.w600,
@@ -277,7 +277,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     decoration: InputDecoration(
                       filled: false,
                       labelText: AppTitles.loginUsernameHint,
-                      labelStyle: GoogleFonts.cairo(color: const Color(0xff64748b), fontSize: 13),
+                      labelStyle: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff64748b), fontSize: 13),
                       prefixIcon: const Icon(Icons.person_outline_rounded, color: Color(0xffB49C27)),
                       enabledBorder: const UnderlineInputBorder(
                         borderSide: BorderSide(color: Color(0xffDCE6E4), width: 1.5),
@@ -304,7 +304,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     decoration: InputDecoration(
                       filled: false,
                       labelText: AppTitles.loginPasswordHint,
-                      labelStyle: GoogleFonts.cairo(color: const Color(0xff64748b), fontSize: 13),
+                      labelStyle: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff64748b), fontSize: 13),
                       prefixIcon: const Icon(Icons.lock_outline_rounded, color: Color(0xffB49C27)),
                       suffixIcon: IconButton(
                         icon: Icon(
@@ -360,7 +360,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   )
                 : Text(
                     AppTitles.loginBtnText,
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.ibmPlexSansArabic(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
@@ -372,7 +372,7 @@ class _LoginScreenState extends State<LoginScreen> {
           // Copywrite metadata
           Text(
             'جميع الحقوق محفوظة © ${DateTime.now().year} منصة صلة',
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.ibmPlexSansArabic(
               color: const Color(0xff94a3b8),
               fontSize: 11,
             ),
@@ -410,7 +410,7 @@ class _LoginScreenState extends State<LoginScreen> {
         
         Text(
           'التحقق من الهوية',
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.ibmPlexSansArabic(
             fontSize: 24,
             fontWeight: FontWeight.w900,
             color: const Color(0xff0F5161),
@@ -420,7 +420,7 @@ class _LoginScreenState extends State<LoginScreen> {
         const SizedBox(height: 8),
         Text(
           'لحماية حسابك، يرجى اختيار وسيلة استلام رمز التحقق (OTP):',
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.ibmPlexSansArabic(
             fontSize: 13,
             color: const Color(0xff64748b),
           ),
@@ -491,7 +491,7 @@ class _LoginScreenState extends State<LoginScreen> {
                               children: [
                                 Text(
                                   'واتساب (WhatsApp)',
-                                  style: GoogleFonts.cairo(
+                                  style: GoogleFonts.ibmPlexSansArabic(
                                     color: const Color(0xff0F5161),
                                     fontSize: 13,
                                     fontWeight: FontWeight.bold,
@@ -567,7 +567,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 children: [
                                   Text(
                                     'البريد الإلكتروني',
-                                    style: GoogleFonts.cairo(
+                                    style: GoogleFonts.ibmPlexSansArabic(
                                       color: const Color(0xff0F5161),
                                       fontSize: 13,
                                       fontWeight: FontWeight.bold,
@@ -625,7 +625,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 )
               : Text(
                   'إرسال رمز التحقق',
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.ibmPlexSansArabic(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
@@ -643,7 +643,7 @@ class _LoginScreenState extends State<LoginScreen> {
           },
           child: Text(
             'تراجع لتسجيل الدخول',
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.ibmPlexSansArabic(
               color: const Color(0xff64748b),
               fontSize: 13,
               fontWeight: FontWeight.bold,
@@ -680,7 +680,7 @@ class _LoginScreenState extends State<LoginScreen> {
         
         Text(
           'أدخل رمز الأمان',
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.ibmPlexSansArabic(
             fontSize: 24,
             fontWeight: FontWeight.w900,
             color: const Color(0xff0F5161),
@@ -690,7 +690,7 @@ class _LoginScreenState extends State<LoginScreen> {
         const SizedBox(height: 8),
         Text(
           'يرجى كتابة رمز التحقق المكون من 6 أرقام المرسل إلى ${_selectedMethod == 'whatsapp' ? 'الواتساب' : 'البريد الإلكتروني'}:',
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.ibmPlexSansArabic(
             fontSize: 13,
             color: const Color(0xff64748b),
           ),
@@ -769,7 +769,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 )
               : Text(
                   'تحقق ودخول',
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.ibmPlexSansArabic(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
@@ -785,7 +785,7 @@ class _LoginScreenState extends State<LoginScreen> {
               onPressed: _isLoading ? null : _handleSendOtp,
               child: Text(
                 'إعادة إرسال الرمز',
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.ibmPlexSansArabic(
                   color: const Color(0xffB49C27),
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
@@ -801,7 +801,7 @@ class _LoginScreenState extends State<LoginScreen> {
               },
               child: Text(
                 'تغيير وسيلة الاستلام',
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.ibmPlexSansArabic(
                   color: const Color(0xff64748b),
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
@@ -821,7 +821,7 @@ class _LoginScreenState extends State<LoginScreen> {
           },
           child: Text(
             'تراجع لتسجيل الدخول',
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.ibmPlexSansArabic(
               color: const Color(0xff64748b),
               fontSize: 13,
               fontWeight: FontWeight.bold,

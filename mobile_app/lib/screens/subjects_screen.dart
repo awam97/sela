@@ -72,7 +72,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
       appBar: AppBar(
         title: Text(
           AppTitles.subjects,
-          style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
         ),
         centerTitle: true,
         elevation: 0,
@@ -103,7 +103,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                   textDirection: TextDirection.rtl,
                   decoration: InputDecoration(
                     hintText: 'ابحث عن مادة أو معلم...',
-                    hintStyle: GoogleFonts.cairo(color: const Color(0xff94a3b8), fontSize: 13),
+                    hintStyle: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff94a3b8), fontSize: 13),
                     prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff0F5161)),
                     filled: true,
                     fillColor: const Color(0xffEEF3F2),
@@ -139,7 +139,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                           child: ChoiceChip(
                             label: Text(
                               label,
-                              style: GoogleFonts.cairo(
+                              style: GoogleFonts.ibmPlexSansArabic(
                                 fontSize: 12,
                                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                                 color: isSelected ? Colors.white : const Color(0xff0F5161),
@@ -179,7 +179,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                     ? Center(
                         child: Text(
                           _errorMessage!,
-                          style: GoogleFonts.cairo(color: Colors.redAccent),
+                          style: GoogleFonts.ibmPlexSansArabic(color: Colors.redAccent),
                           textAlign: TextAlign.center,
                         ),
                       )
@@ -201,7 +201,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                       const SizedBox(height: 16),
                                       Text(
                                         'لا يوجد مواد دراسية مطابقة لبحثك',
-                                        style: GoogleFonts.cairo(color: const Color(0xff94a3b8), fontSize: 14),
+                                        style: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff94a3b8), fontSize: 14),
                                       ),
                                     ],
                                   ),
@@ -235,7 +235,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                             children: [
                                               Text(
                                                 subject['name'] ?? '',
-                                                style: GoogleFonts.cairo(
+                                                style: GoogleFonts.ibmPlexSansArabic(
                                                   fontSize: 16,
                                                   fontWeight: FontWeight.w900,
                                                   color: const Color(0xff0F5161),
@@ -250,7 +250,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                                 ),
                                                 child: Text(
                                                   subject['class_name'] ?? 'صف دراسي',
-                                                  style: GoogleFonts.cairo(
+                                                  style: GoogleFonts.ibmPlexSansArabic(
                                                     color: const Color(0xffB49C27),
                                                     fontSize: 11,
                                                     fontWeight: FontWeight.bold,
@@ -279,7 +279,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                               const SizedBox(width: 10),
                                               Text(
                                                 teacherName,
-                                                style: GoogleFonts.cairo(
+                                                style: GoogleFonts.ibmPlexSansArabic(
                                                   fontSize: 13,
                                                   color: const Color(0xff475569),
                                                   fontWeight: FontWeight.w600,
@@ -308,7 +308,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                                     children: [
                                                       Text(
                                                         'الدرجة الكاملة',
-                                                        style: GoogleFonts.cairo(
+                                                        style: GoogleFonts.ibmPlexSansArabic(
                                                           fontSize: 10,
                                                           color: const Color(0xff64748b),
                                                           fontWeight: FontWeight.bold,
@@ -317,7 +317,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                                       const SizedBox(height: 2),
                                                       Text(
                                                         '$totalMark',
-                                                        style: GoogleFonts.cairo(
+                                                        style: GoogleFonts.ibmPlexSansArabic(
                                                           fontSize: 16,
                                                           fontWeight: FontWeight.w900,
                                                           color: const Color(0xff0F5161),
@@ -343,7 +343,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                                     children: [
                                                       Text(
                                                         'درجة النجاح',
-                                                        style: GoogleFonts.cairo(
+                                                        style: GoogleFonts.ibmPlexSansArabic(
                                                           fontSize: 10,
                                                           color: const Color(0xffB49C27),
                                                           fontWeight: FontWeight.bold,
@@ -352,7 +352,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                                       const SizedBox(height: 2),
                                                       Text(
                                                         '$passMark',
-                                                        style: GoogleFonts.cairo(
+                                                        style: GoogleFonts.ibmPlexSansArabic(
                                                           fontSize: 16,
                                                           fontWeight: FontWeight.w900,
                                                           color: const Color(0xffB49C27),

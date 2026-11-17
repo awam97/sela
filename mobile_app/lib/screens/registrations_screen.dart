@@ -59,7 +59,7 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
           SnackBar(
             content: Text(
               'تم اعتماد الطالب "$studentName" بنجاح، وإرسال تفاصيل الدخول بالواتساب!',
-              style: GoogleFonts.cairo(fontWeight: FontWeight.bold),
+              style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             backgroundColor: Colors.green,
@@ -78,12 +78,12 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('رفض طلب الالتحاق', style: GoogleFonts.cairo(fontWeight: FontWeight.bold)),
-        content: Text('هل أنت متأكد من رغبتك في رفض طلب التحاق الطالب "$studentName"؟', style: GoogleFonts.cairo()),
+        title: Text('رفض طلب الالتحاق', style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold)),
+        content: Text('هل أنت متأكد من رغبتك في رفض طلب التحاق الطالب "$studentName"؟', style: GoogleFonts.ibmPlexSansArabic()),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('إلغاء', style: GoogleFonts.cairo(color: Colors.grey)),
+            child: Text('إلغاء', style: GoogleFonts.ibmPlexSansArabic(color: Colors.grey)),
           ),
           TextButton(
             onPressed: () async {
@@ -104,7 +104,7 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
                     SnackBar(
                       content: Text(
                         'تم رفض طلب الالتحاق بنجاح',
-                        style: GoogleFonts.cairo(fontWeight: FontWeight.bold),
+                        style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold),
                         textAlign: TextAlign.center,
                       ),
                       backgroundColor: Colors.orange.shade800,
@@ -117,7 +117,7 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
                 }
               }
             },
-            child: Text('رفض الطلب', style: GoogleFonts.cairo(color: Colors.redAccent, fontWeight: FontWeight.bold)),
+            child: Text('رفض الطلب', style: GoogleFonts.ibmPlexSansArabic(color: Colors.redAccent, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -128,12 +128,12 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('تنبيه خطأ', style: GoogleFonts.cairo(fontWeight: FontWeight.bold, color: Colors.red)),
-        content: Text(message, style: GoogleFonts.cairo()),
+        title: Text('تنبيه خطأ', style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, color: Colors.red)),
+        content: Text(message, style: GoogleFonts.ibmPlexSansArabic()),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: Text('حسناً', style: GoogleFonts.cairo()),
+            child: Text('حسناً', style: GoogleFonts.ibmPlexSansArabic()),
           ),
         ],
       ),
@@ -146,7 +146,7 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
       appBar: AppBar(
         title: Text(
           AppTitles.registrations,
-          style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
         ),
         centerTitle: true,
         elevation: 0,
@@ -178,7 +178,7 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
               const SizedBox(height: 16),
               Text(
                 _errorMessage!,
-                style: GoogleFonts.cairo(fontSize: 14, color: Colors.grey.shade700),
+                style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, color: Colors.grey.shade700),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 16),
@@ -201,12 +201,12 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
             const SizedBox(height: 16),
             Text(
               'لا توجد طلبات التحاق معلقة حالياً',
-              style: GoogleFonts.cairo(fontSize: 14, color: Colors.grey.shade600, fontWeight: FontWeight.bold),
+              style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, color: Colors.grey.shade600, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             Text(
               'سيظهر أي طالب جديد يسجل هنا فوراً.',
-              style: GoogleFonts.cairo(fontSize: 12, color: Colors.grey.shade400),
+              style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, color: Colors.grey.shade400),
             ),
           ],
         ),
@@ -257,7 +257,7 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
                         children: [
                           Text(
                             studentName,
-                            style: GoogleFonts.cairo(
+                            style: GoogleFonts.ibmPlexSansArabic(
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
                               color: const Color(0xff0F5161),
@@ -265,7 +265,7 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
                           ),
                           Text(
                             request['school_name'] ?? 'المدرسة الافتراضية',
-                            style: GoogleFonts.cairo(fontSize: 11, color: const Color(0xff94a3b8)),
+                            style: GoogleFonts.ibmPlexSansArabic(fontSize: 11, color: const Color(0xff94a3b8)),
                           ),
                         ],
                       ),
@@ -286,11 +286,11 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
                       children: [
                         Text(
                           'الصف الدراسي المطلوب',
-                          style: GoogleFonts.cairo(fontSize: 10, color: const Color(0xff94a3b8)),
+                          style: GoogleFonts.ibmPlexSansArabic(fontSize: 10, color: const Color(0xff94a3b8)),
                         ),
                         Text(
                           request['class_name'] ?? 'غير محدد',
-                          style: GoogleFonts.cairo(fontSize: 13, color: const Color(0xff0F5161), fontWeight: FontWeight.bold),
+                          style: GoogleFonts.ibmPlexSansArabic(fontSize: 13, color: const Color(0xff0F5161), fontWeight: FontWeight.bold),
                         ),
                       ],
                     ),
@@ -299,7 +299,7 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
                       children: [
                         Text(
                           'هاتف ولي الأمر',
-                          style: GoogleFonts.cairo(fontSize: 10, color: const Color(0xff94a3b8)),
+                          style: GoogleFonts.ibmPlexSansArabic(fontSize: 10, color: const Color(0xff94a3b8)),
                         ),
                         Text(
                           request['phone'] ?? '',
@@ -341,7 +341,7 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
                             children: [
                               const Icon(Icons.check_circle_rounded, size: 18),
                               const SizedBox(width: 8),
-                              Text('اعتماد وقبول', style: GoogleFonts.cairo(fontSize: 12, fontWeight: FontWeight.bold)),
+                              Text('اعتماد وقبول', style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, fontWeight: FontWeight.bold)),
                             ],
                           ),
                         ),
@@ -365,7 +365,7 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
                             children: [
                               const Icon(Icons.cancel_rounded, size: 18),
                               const SizedBox(width: 8),
-                              Text('رفض الطلب', style: GoogleFonts.cairo(fontSize: 12, fontWeight: FontWeight.bold)),
+                              Text('رفض الطلب', style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, fontWeight: FontWeight.bold)),
                             ],
                           ),
                         ),
