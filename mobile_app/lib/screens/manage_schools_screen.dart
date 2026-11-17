@@ -98,7 +98,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
               title: Text(
                 isEdit ? 'تعديل بيانات المدرسة' : 'إضافة مدرسة جديدة',
-                style: GoogleFonts.cairo(fontWeight: FontWeight.bold, color: const Color(0xff192A56)),
+                style: GoogleFonts.cairo(fontWeight: FontWeight.bold, color: const Color(0xff0F5161)),
                 textAlign: TextAlign.center,
               ),
               content: SingleChildScrollView(
@@ -277,7 +277,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                           }
                         },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xff192A56),
+                    backgroundColor: const Color(0xff0F5161),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -354,7 +354,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: Color(0xffC5A021), width: 1.5),
+        borderSide: const BorderSide(color: Color(0xffB49C27), width: 1.5),
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
     );
@@ -369,7 +369,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
           style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
         ),
         centerTitle: true,
-        backgroundColor: const Color(0xff192A56),
+        backgroundColor: const Color(0xff0F5161),
         foregroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Colors.white),
         elevation: 0,
@@ -382,7 +382,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                 );
               }
             : () => _showSchoolDialog(),
-        backgroundColor: const Color(0xff192A56),
+        backgroundColor: const Color(0xff0F5161),
         foregroundColor: Colors.white,
         elevation: 4,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
@@ -411,7 +411,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                 decoration: InputDecoration(
                   hintText: 'ابحث عن مدرسة، مدينة أو مدير...',
                   hintStyle: GoogleFonts.cairo(fontSize: 13, color: Colors.grey.shade400),
-                  prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff192A56)),
+                  prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff0F5161)),
                   suffixIcon: _searchController.text.isNotEmpty
                       ? IconButton(
                           icon: const Icon(Icons.clear_rounded, color: Colors.grey),
@@ -428,7 +428,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(20),
-                    borderSide: const BorderSide(color: Color(0xffC5A021), width: 1.5),
+                    borderSide: const BorderSide(color: Color(0xffB49C27), width: 1.5),
                   ),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 ),
@@ -441,9 +441,9 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
           Expanded(
             child: RefreshIndicator(
               onRefresh: _fetchData,
-              color: const Color(0xff192A56),
+              color: const Color(0xff0F5161),
               child: _isLoading
-                  ? const Center(child: CircularProgressIndicator(color: Color(0xff192A56)))
+                  ? const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)))
                   : _errorMessage != null
                       ? Center(
                           child: Padding(
@@ -464,7 +464,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                                   icon: const Icon(Icons.refresh_rounded),
                                   label: Text('إعادة المحاولة', style: GoogleFonts.cairo(fontWeight: FontWeight.bold)),
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: const Color(0xff192A56),
+                                    backgroundColor: const Color(0xff0F5161),
                                     foregroundColor: Colors.white,
                                   ),
                                 ),
@@ -527,10 +527,10 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                                           child: Container(
                                             padding: const EdgeInsets.all(8),
                                             decoration: BoxDecoration(
-                                              color: const Color(0xff192A56).withOpacity(0.08),
+                                              color: const Color(0xff0F5161).withOpacity(0.08),
                                               shape: BoxShape.circle,
                                             ),
-                                            child: const Icon(Icons.apartment_rounded, color: Color(0xff192A56), size: 18),
+                                            child: const Icon(Icons.apartment_rounded, color: Color(0xff0F5161), size: 18),
                                           ),
                                         ),
                                         const Spacer(),
@@ -540,7 +540,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                                           style: GoogleFonts.cairo(
                                             fontSize: 14,
                                             fontWeight: FontWeight.bold,
-                                            color: const Color(0xff192A56),
+                                            color: const Color(0xff0F5161),
                                           ),
                                           maxLines: 2,
                                           overflow: TextOverflow.ellipsis,
@@ -549,7 +549,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                                         // City Location Pill
                                         Row(
                                           children: [
-                                            const Icon(Icons.location_on_rounded, size: 12, color: Color(0xffC5A021)),
+                                            const Icon(Icons.location_on_rounded, size: 12, color: Color(0xffB49C27)),
                                             const SizedBox(width: 4),
                                             Expanded(
                                               child: Text(
@@ -587,7 +587,7 @@ class _ManageSchoolsScreenState extends State<ManageSchoolsScreen> {
                                               child: TextButton.icon(
                                                 style: TextButton.styleFrom(
                                                   padding: EdgeInsets.zero,
-                                                  foregroundColor: Colors.blueAccent,
+                                                  foregroundColor: Color(0xff0F5161),
                                                 ),
                                                 onPressed: () => _showSchoolDialog(school: school),
                                                 icon: const Icon(Icons.edit_outlined, size: 14),

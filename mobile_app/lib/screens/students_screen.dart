@@ -125,7 +125,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                         style: GoogleFonts.cairo(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: const Color(0xff192a56),
+                          color: const Color(0xff0F5161),
                         ),
                       ),
                       const SizedBox(height: 16),
@@ -142,7 +142,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                         decoration: InputDecoration(
                           hintText: 'أدخل الاسم رباعياً...',
                           hintStyle: GoogleFonts.cairo(color: Colors.grey.shade400, fontSize: 13),
-                          prefixIcon: const Icon(Icons.person_rounded, color: Color(0xff192a56)),
+                          prefixIcon: const Icon(Icons.person_rounded, color: Color(0xff0F5161)),
                           filled: true,
                           fillColor: Colors.grey.shade50,
                           border: OutlineInputBorder(
@@ -172,7 +172,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                         decoration: InputDecoration(
                           hintText: '09xxxxxxxx',
                           hintStyle: GoogleFonts.cairo(color: Colors.grey.shade400, fontSize: 13),
-                          prefixIcon: const Icon(Icons.phone_iphone_rounded, color: Color(0xff192a56)),
+                          prefixIcon: const Icon(Icons.phone_iphone_rounded, color: Color(0xff0F5161)),
                           filled: true,
                           fillColor: Colors.grey.shade50,
                           border: OutlineInputBorder(
@@ -194,7 +194,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                         decoration: InputDecoration(
                           filled: true,
                           fillColor: Colors.grey.shade50,
-                          prefixIcon: const Icon(Icons.school_rounded, color: Color(0xff192a56)),
+                          prefixIcon: const Icon(Icons.school_rounded, color: Color(0xff0F5161)),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide(color: Colors.grey.shade200),
@@ -337,7 +337,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                             }
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xff192a56),
+                            backgroundColor: const Color(0xff0F5161),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
@@ -452,7 +452,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
         ),
         centerTitle: true,
         elevation: 0,
-        backgroundColor: const Color(0xff192A56),
+        backgroundColor: const Color(0xff0F5161),
         foregroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Colors.white),
       ),
@@ -472,21 +472,21 @@ class _StudentsScreenState extends State<StudentsScreen> {
               decoration: InputDecoration(
                 hintText: AppTitles.lblSearchStudent,
                 hintStyle: GoogleFonts.cairo(color: const Color(0xff94a3b8), fontSize: 13),
-                prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff192a56)),
+                prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff0F5161)),
                 filled: true,
                 fillColor: Colors.white,
                 contentPadding: const EdgeInsets.symmetric(vertical: 12),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
-                  borderSide: const BorderSide(color: Color(0xffe2e8f0)),
+                  borderSide: const BorderSide(color: Color(0xffDCE6E4)),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
-                  borderSide: const BorderSide(color: Color(0xffe2e8f0)),
+                  borderSide: const BorderSide(color: Color(0xffDCE6E4)),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
-                  borderSide: const BorderSide(color: Color(0xffc5a021), width: 1.5),
+                  borderSide: const BorderSide(color: Color(0xffB49C27), width: 1.5),
                 ),
               ),
             ),
@@ -513,17 +513,17 @@ class _StudentsScreenState extends State<StudentsScreen> {
                     child: ChoiceChip(
                       label: Text(className),
                       selected: isSelected,
-                      selectedColor: const Color(0xff192a56),
+                      selectedColor: const Color(0xff0F5161),
                       backgroundColor: Colors.white,
                       labelStyle: GoogleFonts.cairo(
-                        color: isSelected ? Colors.white : const Color(0xff192a56),
+                        color: isSelected ? Colors.white : const Color(0xff0F5161),
                         fontWeight: FontWeight.bold,
                         fontSize: 12,
                       ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20),
                         side: BorderSide(
-                          color: isSelected ? const Color(0xff192a56) : const Color(0xffe2e8f0),
+                          color: isSelected ? const Color(0xff0F5161) : const Color(0xffDCE6E4),
                         ),
                       ),
                       onSelected: (_) {
@@ -544,7 +544,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
           Expanded(
             child: RefreshIndicator(
               onRefresh: _fetchStudentsData,
-              color: const Color(0xffc5a021),
+              color: const Color(0xffB49C27),
               child: _buildMainContent(),
             ),
           ),
@@ -552,8 +552,8 @@ class _StudentsScreenState extends State<StudentsScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showStudentForm(null),
-        backgroundColor: const Color(0xff192a56),
-        icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xffc5a021)),
+        backgroundColor: const Color(0xff0F5161),
+        icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xffB49C27)),
         label: Text(
           'إضافة طالب جديد',
           style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 13, color: Colors.white),
@@ -564,7 +564,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
 
   Widget _buildMainContent() {
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator(color: Color(0xff192a56)));
+      return const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)));
     }
 
     if (_errorMessage != null) {
@@ -623,7 +623,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
           color: Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: const BorderSide(color: Color(0xffe2e8f0), width: 1),
+            side: const BorderSide(color: Color(0xffDCE6E4), width: 1),
           ),
           child: Padding(
             padding: const EdgeInsets.all(14),
@@ -651,7 +651,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                         style: GoogleFonts.cairo(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
-                          color: const Color(0xff192a56),
+                          color: const Color(0xff0F5161),
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -660,7 +660,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                             decoration: BoxDecoration(
-                              color: const Color(0xfff1f5f9),
+                              color: const Color(0xffE5EDEB),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
@@ -705,7 +705,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                     ),
                     const SizedBox(width: 4),
                     PopupMenuButton<String>(
-                      icon: const Icon(Icons.more_vert_rounded, color: Color(0xff192a56), size: 20),
+                      icon: const Icon(Icons.more_vert_rounded, color: Color(0xff0F5161), size: 20),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       onSelected: (value) {
                         if (value == 'edit') {
@@ -722,7 +722,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                             children: [
                               Text('تعديل البيانات', style: GoogleFonts.cairo(fontSize: 12, fontWeight: FontWeight.bold)),
                               const SizedBox(width: 8),
-                              const Icon(Icons.edit_rounded, color: Colors.blue, size: 18),
+                              const Icon(Icons.edit_rounded, color: Color(0xff0F5161), size: 18),
                             ],
                           ),
                         ),

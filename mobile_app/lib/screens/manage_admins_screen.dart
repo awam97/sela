@@ -97,7 +97,7 @@ class _ManageAdminsScreenState extends State<ManageAdminsScreen> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
               title: Text(
                 isEdit ? 'تعديل حساب المسؤول' : 'إنشاء حساب مسؤول جديد',
-                style: GoogleFonts.cairo(fontWeight: FontWeight.bold, color: const Color(0xff192A56)),
+                style: GoogleFonts.cairo(fontWeight: FontWeight.bold, color: const Color(0xff0F5161)),
                 textAlign: TextAlign.center,
               ),
               content: SingleChildScrollView(
@@ -296,7 +296,7 @@ class _ManageAdminsScreenState extends State<ManageAdminsScreen> {
                           }
                         },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xff192A56),
+                    backgroundColor: const Color(0xff0F5161),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -367,7 +367,7 @@ class _ManageAdminsScreenState extends State<ManageAdminsScreen> {
       ),
       focusedBorder: OutlineInputBorder(
         borderRadius: BorderRadius.circular(16),
-        borderSide: const BorderSide(color: Color(0xffC5A021), width: 1.5),
+        borderSide: const BorderSide(color: Color(0xffB49C27), width: 1.5),
       ),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
     );
@@ -382,7 +382,7 @@ class _ManageAdminsScreenState extends State<ManageAdminsScreen> {
           style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
         ),
         centerTitle: true,
-        backgroundColor: const Color(0xff192A56),
+        backgroundColor: const Color(0xff0F5161),
         foregroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Colors.white),
         elevation: 0,
@@ -424,7 +424,7 @@ class _ManageAdminsScreenState extends State<ManageAdminsScreen> {
                 decoration: InputDecoration(
                   hintText: 'ابحث عن مسؤول، مدرسة أو اسم مستخدم...',
                   hintStyle: GoogleFonts.cairo(fontSize: 13, color: Colors.grey.shade400),
-                  prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff192A56)),
+                  prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff0F5161)),
                   suffixIcon: _searchController.text.isNotEmpty
                       ? IconButton(
                           icon: const Icon(Icons.clear_rounded, color: Colors.grey),
@@ -441,7 +441,7 @@ class _ManageAdminsScreenState extends State<ManageAdminsScreen> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(20),
-                    borderSide: const BorderSide(color: Color(0xffC5A021), width: 1.5),
+                    borderSide: const BorderSide(color: Color(0xffB49C27), width: 1.5),
                   ),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 ),
@@ -454,9 +454,9 @@ class _ManageAdminsScreenState extends State<ManageAdminsScreen> {
           Expanded(
             child: RefreshIndicator(
               onRefresh: _fetchData,
-              color: const Color(0xff192A56),
+              color: const Color(0xff0F5161),
               child: _isLoading
-                  ? const Center(child: CircularProgressIndicator(color: Color(0xff192A56)))
+                  ? const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)))
                   : _errorMessage != null
                       ? Center(
                           child: Padding(
@@ -477,7 +477,7 @@ class _ManageAdminsScreenState extends State<ManageAdminsScreen> {
                                   icon: const Icon(Icons.refresh_rounded),
                                   label: Text('إعادة المحاولة', style: GoogleFonts.cairo(fontWeight: FontWeight.bold)),
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: const Color(0xff192A56),
+                                    backgroundColor: const Color(0xff0F5161),
                                     foregroundColor: Colors.white,
                                   ),
                                 ),
@@ -553,7 +553,7 @@ class _ManageAdminsScreenState extends State<ManageAdminsScreen> {
                                           style: GoogleFonts.cairo(
                                             fontSize: 14,
                                             fontWeight: FontWeight.bold,
-                                            color: const Color(0xff192A56),
+                                            color: const Color(0xff0F5161),
                                           ),
                                           maxLines: 2,
                                           overflow: TextOverflow.ellipsis,
@@ -578,12 +578,12 @@ class _ManageAdminsScreenState extends State<ManageAdminsScreen> {
                                         // Username
                                         Row(
                                           children: [
-                                            const Icon(Icons.alternate_email_rounded, size: 12, color: Color(0xffC5A021)),
+                                            const Icon(Icons.alternate_email_rounded, size: 12, color: Color(0xffB49C27)),
                                             const SizedBox(width: 4),
                                             Expanded(
                                               child: Text(
                                                 admin['username'] ?? '',
-                                                style: GoogleFonts.cairo(fontSize: 11, color: const Color(0xffC5A021), fontWeight: FontWeight.bold),
+                                                style: GoogleFonts.cairo(fontSize: 11, color: const Color(0xffB49C27), fontWeight: FontWeight.bold),
                                                 maxLines: 1,
                                                 overflow: TextOverflow.ellipsis,
                                               ),
@@ -600,7 +600,7 @@ class _ManageAdminsScreenState extends State<ManageAdminsScreen> {
                                               child: TextButton.icon(
                                                 style: TextButton.styleFrom(
                                                   padding: EdgeInsets.zero,
-                                                  foregroundColor: Colors.blueAccent,
+                                                  foregroundColor: Color(0xff0F5161),
                                                 ),
                                                 onPressed: () => _showAdminDialog(admin: admin),
                                                 icon: const Icon(Icons.edit_outlined, size: 14),

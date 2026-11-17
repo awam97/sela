@@ -143,7 +143,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
   }
 
   void _showInvoiceDetails(dynamic inv) {
-    final primaryColor = const Color(0xff192A56);
+    final primaryColor = const Color(0xff0F5161);
 
     double amount = double.tryParse(inv['amount']?.toString() ?? '0') ?? 0.0;
     double paid = double.tryParse(inv['amount_paid']?.toString() ?? '0') ?? 0.0;
@@ -228,9 +228,9 @@ class _FinanceScreenState extends State<FinanceScreen> {
               
               Container(
                 decoration: BoxDecoration(
-                  color: const Color(0xfff8fafc),
+                  color: const Color(0xffEEF3F2),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xffe2e8f0), width: 1.2),
+                  border: Border.all(color: const Color(0xffDCE6E4), width: 1.2),
                 ),
                 padding: const EdgeInsets.all(18),
                 child: Column(
@@ -336,11 +336,11 @@ class _FinanceScreenState extends State<FinanceScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = const Color(0xff192A56);
-    final goldAccentColor = const Color(0xffC5A021);
+    final primaryColor = const Color(0xff0F5161);
+    final goldAccentColor = const Color(0xffB49C27);
 
     return Scaffold(
-      backgroundColor: const Color(0xfff8fafc),
+      backgroundColor: const Color(0xffEEF3F2),
       appBar: AppBar(
         title: Text(
           AppTitles.finance,
@@ -353,7 +353,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
         iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: Color(0xff192A56)))
+          ? const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)))
           : RefreshIndicator(
               onRefresh: _fetchFinanceData,
               color: primaryColor,
@@ -417,7 +417,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                                   primaryColor,
                                 ),
                               ),
-                              Container(height: 40, width: 1, color: const Color(0xffe2e8f0)),
+                              Container(height: 40, width: 1, color: const Color(0xffDCE6E4)),
                               Expanded(
                                 child: _buildSummaryItem(
                                   AppTitles.lblTotalPaid,
@@ -425,7 +425,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                                   const Color(0xff16a34a),
                                 ),
                               ),
-                              Container(height: 40, width: 1, color: const Color(0xffe2e8f0)),
+                              Container(height: 40, width: 1, color: const Color(0xffDCE6E4)),
                               Expanded(
                                 child: _buildSummaryItem(
                                   AppTitles.lblRemainingBalance,
@@ -461,7 +461,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                         fillColor: Colors.white,
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
-                          borderSide: const BorderSide(color: Color(0xffe2e8f0), width: 1.2),
+                          borderSide: const BorderSide(color: Color(0xffDCE6E4), width: 1.2),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
@@ -601,7 +601,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(color: Color(0xffe2e8f0), width: 1.2),
+        side: const BorderSide(color: Color(0xffDCE6E4), width: 1.2),
       ),
       child: Container(
         padding: const EdgeInsets.all(18),

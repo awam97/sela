@@ -140,12 +140,12 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
         ),
         centerTitle: true,
         elevation: 0,
-        backgroundColor: const Color(0xff192A56),
+        backgroundColor: const Color(0xff0F5161),
         foregroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: Color(0xff192a56)))
+          ? const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)))
           : Column(
               children: [
                 // 1. Selector bar (Class & Date)
@@ -167,9 +167,9 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 12),
                               decoration: BoxDecoration(
-                                color: const Color(0xfff8fafc),
+                                color: const Color(0xffEEF3F2),
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: const Color(0xffe2e8f0)),
+                                border: Border.all(color: const Color(0xffDCE6E4)),
                               ),
                               child: DropdownButtonHideUnderline(
                                 child: DropdownButton<int>(
@@ -179,7 +179,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                                   items: _classes.map((c) {
                                     return DropdownMenuItem<int>(
                                       value: int.tryParse(c['class_id'].toString()),
-                                      child: Text(c['name'] ?? '', style: GoogleFonts.cairo(fontSize: 14, color: const Color(0xff192A56), fontWeight: FontWeight.bold)),
+                                      child: Text(c['name'] ?? '', style: GoogleFonts.cairo(fontSize: 14, color: const Color(0xff0F5161), fontWeight: FontWeight.bold)),
                                     );
                                   }).toList(),
                                   onChanged: (value) {
@@ -224,18 +224,18 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                               child: Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xfff8fafc),
+                                  color: const Color(0xffEEF3F2),
                                   borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(color: const Color(0xffe2e8f0)),
+                                  border: Border.all(color: const Color(0xffDCE6E4)),
                                 ),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
                                       intl.DateFormat('yyyy/MM/dd').format(_selectedDate),
-                                      style: GoogleFonts.cairo(fontSize: 14, color: const Color(0xff192A56), fontWeight: FontWeight.bold),
+                                      style: GoogleFonts.cairo(fontSize: 14, color: const Color(0xff0F5161), fontWeight: FontWeight.bold),
                                     ),
-                                    const Icon(Icons.calendar_month_rounded, color: Color(0xffc5a021), size: 20),
+                                    const Icon(Icons.calendar_month_rounded, color: Color(0xffB49C27), size: 20),
                                   ],
                                 ),
                               ),
@@ -246,7 +246,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                     ],
                   ),
                 ),
-                const Divider(height: 1, thickness: 1, color: Color(0xffe2e8f0)),
+                const Divider(height: 1, thickness: 1, color: Color(0xffDCE6E4)),
 
                 // 2. Roster List View
                 Expanded(
@@ -273,7 +273,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                                   color: Colors.white,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(16),
-                                    side: const BorderSide(color: Color(0xffe2e8f0), width: 1),
+                                    side: const BorderSide(color: Color(0xffDCE6E4), width: 1),
                                   ),
                                   child: Padding(
                                     padding: const EdgeInsets.all(12),
@@ -288,7 +288,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                                                 style: GoogleFonts.cairo(
                                                   fontSize: 14,
                                                   fontWeight: FontWeight.bold,
-                                                  color: const Color(0xff192a56),
+                                                  color: const Color(0xff0F5161),
                                                 ),
                                               ),
                                             ],
@@ -321,13 +321,13 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
               decoration: const BoxDecoration(
                 color: Colors.white,
                 border: Border(
-                  top: BorderSide(color: Color(0xffe2e8f0), width: 1),
+                  top: BorderSide(color: Color(0xffDCE6E4), width: 1),
                 ),
               ),
               child: ElevatedButton(
                 onPressed: _isSaving ? null : _handleSaveAttendance,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xff192a56),
+                  backgroundColor: const Color(0xff0F5161),
                   foregroundColor: Colors.white,
                   elevation: 0,
                   padding: const EdgeInsets.symmetric(vertical: 14),
@@ -376,7 +376,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
           color: bgSelectionColor,
           borderRadius: BorderRadius.circular(30),
           border: Border.all(
-            color: isSelected ? color : const Color(0xffe2e8f0),
+            color: isSelected ? color : const Color(0xffDCE6E4),
             width: isSelected ? 1.5 : 1.0,
           ),
         ),

@@ -79,7 +79,7 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
               title: Text(
                 isEdit ? 'تعديل اسم المدينة' : 'إضافة مدينة جديدة',
-                style: GoogleFonts.cairo(fontWeight: FontWeight.bold, color: const Color(0xff192A56)),
+                style: GoogleFonts.cairo(fontWeight: FontWeight.bold, color: const Color(0xff0F5161)),
                 textAlign: TextAlign.center,
               ),
               content: Column(
@@ -99,7 +99,7 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
-                        borderSide: const BorderSide(color: Color(0xffC5A021), width: 1.5),
+                        borderSide: const BorderSide(color: Color(0xffB49C27), width: 1.5),
                       ),
                       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     ),
@@ -175,7 +175,7 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                           }
                         },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xff192A56),
+                    backgroundColor: const Color(0xff0F5161),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
@@ -265,14 +265,14 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
           style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
         ),
         centerTitle: true,
-        backgroundColor: const Color(0xff192A56),
+        backgroundColor: const Color(0xff0F5161),
         foregroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Colors.white),
         elevation: 0,
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showCityDialog(),
-        backgroundColor: const Color(0xffC5A021),
+        backgroundColor: const Color(0xffB49C27),
         foregroundColor: Colors.white,
         elevation: 4,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
@@ -301,7 +301,7 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                 decoration: InputDecoration(
                   hintText: 'ابحث عن مدينة أو منطقة...',
                   hintStyle: GoogleFonts.cairo(fontSize: 13, color: Colors.grey.shade400),
-                  prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff192A56)),
+                  prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff0F5161)),
                   suffixIcon: _searchController.text.isNotEmpty
                       ? IconButton(
                           icon: const Icon(Icons.clear_rounded, color: Colors.grey),
@@ -318,7 +318,7 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(20),
-                    borderSide: const BorderSide(color: Color(0xffC5A021), width: 1.5),
+                    borderSide: const BorderSide(color: Color(0xffB49C27), width: 1.5),
                   ),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 ),
@@ -331,9 +331,9 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
           Expanded(
             child: RefreshIndicator(
               onRefresh: _fetchCities,
-              color: const Color(0xff192A56),
+              color: const Color(0xff0F5161),
               child: _isLoading
-                  ? const Center(child: CircularProgressIndicator(color: Color(0xff192A56)))
+                  ? const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)))
                   : _errorMessage != null
                       ? Center(
                           child: Padding(
@@ -354,7 +354,7 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                                   icon: const Icon(Icons.refresh_rounded),
                                   label: Text('إعادة المحاولة', style: GoogleFonts.cairo(fontWeight: FontWeight.bold)),
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: const Color(0xff192A56),
+                                    backgroundColor: const Color(0xff0F5161),
                                     foregroundColor: Colors.white,
                                   ),
                                 ),
@@ -415,10 +415,10 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                                           child: Container(
                                             padding: const EdgeInsets.all(10),
                                             decoration: BoxDecoration(
-                                              color: const Color(0xffC5A021).withOpacity(0.08),
+                                              color: const Color(0xffB49C27).withOpacity(0.08),
                                               shape: BoxShape.circle,
                                             ),
-                                            child: const Icon(Icons.location_on_rounded, color: Color(0xffC5A021), size: 20),
+                                            child: const Icon(Icons.location_on_rounded, color: Color(0xffB49C27), size: 20),
                                           ),
                                         ),
                                         const Spacer(),
@@ -428,7 +428,7 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                                           style: GoogleFonts.cairo(
                                             fontSize: 15,
                                             fontWeight: FontWeight.bold,
-                                            color: const Color(0xff192A56),
+                                            color: const Color(0xff0F5161),
                                           ),
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
@@ -449,7 +449,7 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                                               child: TextButton.icon(
                                                 style: TextButton.styleFrom(
                                                   padding: EdgeInsets.zero,
-                                                  foregroundColor: Colors.blueAccent,
+                                                  foregroundColor: Color(0xff0F5161),
                                                 ),
                                                 onPressed: () => _showCityDialog(city: city),
                                                 icon: const Icon(Icons.edit_outlined, size: 16),

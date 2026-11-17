@@ -12,8 +12,8 @@ class MarksScreen extends StatefulWidget {
 }
 
 class _MarksScreenState extends State<MarksScreen> {
-  final primaryColor = const Color(0xff192a56);
-  final accentColor = const Color(0xffc5a021);
+  final primaryColor = const Color(0xff0F5161);
+  final accentColor = const Color(0xffB49C27);
 
   bool _loadingOptions = true;
   bool _loadingStudents = false;
@@ -348,7 +348,7 @@ class _MarksScreenState extends State<MarksScreen> {
     }).toList();
 
     return Scaffold(
-      backgroundColor: const Color(0xfff8fafc),
+      backgroundColor: const Color(0xffEEF3F2),
       appBar: AppBar(
         title: Text(
           AppTitles.marks,
@@ -362,7 +362,7 @@ class _MarksScreenState extends State<MarksScreen> {
       body: _loadingOptions
           ? const Center(
               child: CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Color(0xff192a56)),
+                valueColor: AlwaysStoppedAnimation<Color>(Color(0xff0F5161)),
               ),
             )
           : Column(
@@ -577,11 +577,11 @@ class _MarksScreenState extends State<MarksScreen> {
                         prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff64748b)),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
-                          borderSide: const BorderSide(color: Color(0xffe2e8f0), width: 1.2),
+                          borderSide: const BorderSide(color: Color(0xffDCE6E4), width: 1.2),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
-                          borderSide: const BorderSide(color: Color(0xffe2e8f0), width: 1.2),
+                          borderSide: const BorderSide(color: Color(0xffDCE6E4), width: 1.2),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
@@ -598,7 +598,7 @@ class _MarksScreenState extends State<MarksScreen> {
                   child: _loadingStudents
                       ? const Center(
                           child: CircularProgressIndicator(
-                            valueColor: AlwaysStoppedAnimation<Color>(Color(0xff192a56)),
+                            valueColor: AlwaysStoppedAnimation<Color>(Color(0xff0F5161)),
                           ),
                         )
                       : (_selectedClassId == null ||
@@ -722,7 +722,7 @@ class _MarksScreenState extends State<MarksScreen> {
         const SizedBox(height: 6),
         Container(
           decoration: BoxDecoration(
-            color: disabled ? const Color(0xfff1f5f9) : Colors.white,
+            color: disabled ? const Color(0xffE5EDEB) : Colors.white,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: const Color(0xffcbd5e1), width: 1.1),
           ),
@@ -762,7 +762,7 @@ class _MarksScreenState extends State<MarksScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xffe2e8f0), width: 1.2),
+        border: Border.all(color: const Color(0xffDCE6E4), width: 1.2),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.02),
@@ -890,7 +890,7 @@ class _MarksScreenState extends State<MarksScreen> {
                       },
                       decoration: InputDecoration(
                         filled: true,
-                        fillColor: const Color(0xfff1f5f9),
+                        fillColor: const Color(0xffE5EDEB),
                         contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
                         hintText: '-',
                         hintStyle: GoogleFonts.cairo(color: const Color(0xff94a3b8)),
@@ -934,7 +934,7 @@ class _MarksScreenState extends State<MarksScreen> {
                 style: GoogleFonts.cairo(fontSize: 13, color: primaryColor),
                 decoration: InputDecoration(
                   filled: true,
-                  fillColor: const Color(0xfff1f5f9),
+                  fillColor: const Color(0xffE5EDEB),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   hintText: 'أضف تعليقاً على أداء الطالب هنا (اختياري)...',
                   hintStyle: GoogleFonts.cairo(color: const Color(0xff94a3b8), fontSize: 11),

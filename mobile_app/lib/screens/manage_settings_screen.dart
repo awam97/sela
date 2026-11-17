@@ -160,12 +160,12 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
           style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
         ),
         centerTitle: true,
-        backgroundColor: const Color(0xff192A56),
+        backgroundColor: const Color(0xff0F5161),
         foregroundColor: Colors.white,
         elevation: 0,
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: Color(0xff192A56)))
+          ? const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)))
           : _errorMessage != null
               ? Center(
                   child: Padding(
@@ -186,7 +186,7 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
                           icon: const Icon(Icons.refresh_rounded),
                           label: Text('إعادة المحاولة', style: GoogleFonts.cairo(fontWeight: FontWeight.bold)),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xff192A56),
+                            backgroundColor: const Color(0xff0F5161),
                             foregroundColor: Colors.white,
                           ),
                         ),
@@ -203,13 +203,13 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
                           Container(
                             padding: const EdgeInsets.all(16),
                             decoration: BoxDecoration(
-                              color: const Color(0xffC5A021).withOpacity(0.08),
+                              color: const Color(0xffB49C27).withOpacity(0.08),
                               borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: const Color(0xffC5A021).withOpacity(0.2), width: 1),
+                              border: Border.all(color: const Color(0xffB49C27).withOpacity(0.2), width: 1),
                             ),
                             child: Row(
                               children: [
-                                const Icon(Icons.security_rounded, color: Color(0xffC5A021), size: 28),
+                                const Icon(Icons.security_rounded, color: Color(0xffB49C27), size: 28),
                                 const SizedBox(width: 14),
                                 Expanded(
                                   child: Column(
@@ -217,7 +217,7 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
                                     children: [
                                       Text(
                                         'لوحة التحكم الإدارية',
-                                        style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 14, color: const Color(0xff192A56)),
+                                        style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 14, color: const Color(0xff0F5161)),
                                       ),
                                       Text(
                                         'تغيير هذه الإعدادات يؤثر مباشرة على عمل كافة التطبيقات ومواقع الويب التابعة للمنصة.',
@@ -256,7 +256,7 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
                                       style: GoogleFonts.cairo(
                                         fontSize: 15,
                                         fontWeight: FontWeight.bold,
-                                        color: const Color(0xff192A56),
+                                        color: const Color(0xff0F5161),
                                       ),
                                     ),
                                     const SizedBox(height: 4),
@@ -279,7 +279,7 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
                                           ),
                                           Switch.adaptive(
                                             value: _switches[key] ?? false,
-                                            activeColor: const Color(0xff192A56),
+                                            activeColor: const Color(0xff0F5161),
                                             onChanged: (val) {
                                               setState(() {
                                                 _switches[key] = val;
@@ -298,7 +298,7 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
                                           ),
                                           focusedBorder: OutlineInputBorder(
                                             borderRadius: BorderRadius.circular(14),
-                                            borderSide: const BorderSide(color: Color(0xffC5A021), width: 1.5),
+                                            borderSide: const BorderSide(color: Color(0xffB49C27), width: 1.5),
                                           ),
                                           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                                         ),
@@ -320,7 +320,7 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
                         child: ElevatedButton(
                           onPressed: _isSaving ? null : _saveSettings,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xff192A56),
+                            backgroundColor: const Color(0xff0F5161),
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                             elevation: 2,

@@ -127,7 +127,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ),
         centerTitle: true,
         elevation: 0,
-        backgroundColor: const Color(0xff192A56),
+        backgroundColor: const Color(0xff0F5161),
         foregroundColor: Colors.white,
         actions: [
           IconButton(
@@ -139,7 +139,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: _fetchStats,
-        color: const Color(0xff192A56),
+        color: const Color(0xff0F5161),
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.all(20),
@@ -159,10 +159,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(24),
                     color: Colors.white,
-                    border: Border.all(color: const Color(0xffC5A021).withOpacity(0.15), width: 1.5),
+                    border: Border.all(color: const Color(0xffB49C27).withOpacity(0.15), width: 1.5),
                     boxShadow: [
                       BoxShadow(
-                        color: const Color(0xff192A56).withOpacity(0.04),
+                        color: const Color(0xff0F5161).withOpacity(0.04),
                         blurRadius: 20,
                         spreadRadius: 2,
                       ),
@@ -188,14 +188,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                               style: GoogleFonts.cairo(
                                 fontSize: 22,
                                 fontWeight: FontWeight.w900,
-                                color: const Color(0xff192A56), // Official Nile Blue
+                                color: const Color(0xff0F5161), // Brand teal
                               ),
                             ),
                             const SizedBox(height: 8),
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                               decoration: BoxDecoration(
-                                color: const Color(0xffC5A021).withOpacity(0.1),
+                                color: const Color(0xffB49C27).withOpacity(0.1),
                                 borderRadius: BorderRadius.circular(30),
                               ),
                               child: Text(
@@ -203,7 +203,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                 style: GoogleFonts.cairo(
                                   fontSize: 11,
                                   fontWeight: FontWeight.bold,
-                                  color: const Color(0xffC5A021),
+                                  color: const Color(0xffB49C27),
                                 ),
                               ),
                             ),
@@ -216,14 +216,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         padding: const EdgeInsets.all(4),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          border: Border.all(color: const Color(0xffC5A021).withOpacity(0.3), width: 1.5),
+                          border: Border.all(color: const Color(0xffB49C27).withOpacity(0.3), width: 1.5),
                         ),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(100),
                           child: Container(
                             width: 64,
                             height: 64,
-                            color: const Color(0xff192A56).withOpacity(0.05),
+                            color: const Color(0xff0F5161).withOpacity(0.05),
                             child: Image.network(
                               'https://graya.ly/upload/${_userRole}_image/$_userId.jpg',
                               fit: BoxFit.cover,
@@ -234,7 +234,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                                     style: GoogleFonts.cairo(
                                       fontSize: 24,
                                       fontWeight: FontWeight.w900,
-                                      color: const Color(0xff192A56),
+                                      color: const Color(0xff0F5161),
                                     ),
                                   ),
                                 );
@@ -255,7 +255,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 style: GoogleFonts.cairo(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xff192a56),
+                  color: const Color(0xff0F5161),
                 ),
               ),
               const SizedBox(height: 16),
@@ -265,7 +265,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 const Center(
                   child: Padding(
                     padding: EdgeInsets.symmetric(vertical: 40),
-                    child: CircularProgressIndicator(color: Color(0xff192a56)),
+                    child: CircularProgressIndicator(color: Color(0xff0F5161)),
                   ),
                 ),
               ] else if (_errorMessage != null) ...[
@@ -337,7 +337,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 style: GoogleFonts.cairo(
                   fontSize: 18,
                   fontWeight: FontWeight.bold,
-                  color: const Color(0xff192a56),
+                  color: const Color(0xff0F5161),
                 ),
               ),
               const SizedBox(height: 16),
@@ -349,7 +349,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   'إدارة المدن والمناطق',
                   'إضافة وتعديل وحذف المدن والمناطق في النظام ومتابعة تغطيتها الجغرافية.',
                   Icons.map_rounded,
-                  const Color(0xff192a56),
+                  const Color(0xff0F5161),
                   () => Navigator.push(
                     context,
                     MaterialPageRoute(builder: (context) => const ManageCitiesScreen()),
@@ -361,7 +361,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   'إدارة المدارس والمنشآت',
                   'إدارة بيانات المدارس المشتركة في المنصة، وتوزيعها الجغرافي وربطها بالمدن.',
                   Icons.apartment_rounded,
-                  const Color(0xffc5a021),
+                  const Color(0xffB49C27),
                   () => Navigator.push(
                     context,
                     MaterialPageRoute(builder: (context) => const ManageSchoolsScreen()),
@@ -398,7 +398,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   AppTitles.studentAffairs,
                   'إدارة ملفات الطلاب، الحضور والغياب، رصد الدرجات، الصور الشخصية، والطلبات الجديدة.',
                   Icons.school_rounded,
-                  const Color(0xff192a56),
+                  const Color(0xff0F5161),
                   () => Navigator.push(
                     context,
                     MaterialPageRoute(
@@ -417,7 +417,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   AppTitles.subjects,
                   'استعراض المواد والمنهج الدراسي والدرجات المطلوبة للنجاح.',
                   Icons.menu_book_rounded,
-                  const Color(0xffc5a021),
+                  const Color(0xffB49C27),
                   () => Navigator.push(
                     context,
                     MaterialPageRoute(builder: (context) => const SubjectsScreen()),
@@ -442,7 +442,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 AppTitles.profile,
                 'تحديث بياناتك الشخصية، البريد الإلكتروني، ورقم الهاتف، وتعديل كلمة المرور.',
                 Icons.manage_accounts_rounded,
-                const Color(0xff192a56),
+                const Color(0xff0F5161),
                 () => Navigator.push(
                   context,
                   MaterialPageRoute(builder: (context) => const ProfileScreen()),
@@ -462,17 +462,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
     Color accentColor;
 
     if (highlight) {
-      baseBgColor = const Color(0xffFFF7ED); // Soft orange
-      accentColor = const Color(0xffC5A021); // Gold accent
+      baseBgColor = const Color(0xffF8F3E1); // Soft gold tint
+      accentColor = const Color(0xffB49C27); // Gold accent
     } else if (color == Colors.blue) {
-      baseBgColor = const Color(0xffEFF6FF); // Ice blue
-      accentColor = const Color(0xff1E40AF); // Royal blue
+      baseBgColor = const Color(0xffE3EFEF); // Soft teal tint
+      accentColor = const Color(0xff0F5161); // Brand teal
     } else if (color == Colors.green) {
       baseBgColor = const Color(0xffECFDF5); // Soft emerald
       accentColor = const Color(0xff047857); // Deep emerald
     } else if (color == Colors.purple) {
-      baseBgColor = const Color(0xffF5F3FF); // Soft violet
-      accentColor = const Color(0xff6D28D9); // Violet accent
+      baseBgColor = const Color(0xffF8F3E1); // Soft gold tint
+      accentColor = const Color(0xff8A7417); // Deep gold (readable on light bg)
     } else {
       baseBgColor = color.withOpacity(0.05);
       accentColor = color;
@@ -484,7 +484,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(24),
         side: BorderSide(
-          color: highlight ? const Color(0xffC5A021).withOpacity(0.3) : const Color(0xffe2e8f0),
+          color: highlight ? const Color(0xffB49C27).withOpacity(0.3) : const Color(0xffDCE6E4),
           width: highlight ? 1.8 : 1.2,
         ),
       ),
@@ -525,7 +525,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   style: GoogleFonts.cairo(
                     fontSize: 22,
                     fontWeight: FontWeight.w900,
-                    color: const Color(0xff192A56),
+                    color: const Color(0xff0F5161),
                     height: 1.1,
                   ),
                 ),
@@ -559,7 +559,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
   }) {
     // Beautiful soft HSL light backgrounds and matching rich accent colors
     Color baseBgColor = color.withOpacity(0.08);
-    Color accentColor = color == const Color(0xffc5a021) ? const Color(0xffC5A021) : color;
+    Color accentColor = color == const Color(0xffB49C27) ? const Color(0xffB49C27) : color;
 
     return InkWell(
       onTap: onTap,
@@ -569,7 +569,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         color: Colors.white,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
-          side: const BorderSide(color: Color(0xffe2e8f0), width: 1.2),
+          side: const BorderSide(color: Color(0xffDCE6E4), width: 1.2),
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
@@ -593,7 +593,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       style: GoogleFonts.cairo(
                         fontSize: 15,
                         fontWeight: FontWeight.w900,
-                        color: const Color(0xff192A56),
+                        color: const Color(0xff0F5161),
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -643,7 +643,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         ),
         centerTitle: true,
         elevation: 0,
-        backgroundColor: const Color(0xff192A56),
+        backgroundColor: const Color(0xff0F5161),
         foregroundColor: Colors.white,
         actions: [
           IconButton(
@@ -663,10 +663,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(24),
                 color: Colors.white,
-                border: Border.all(color: const Color(0xffC5A021).withOpacity(0.15), width: 1.5),
+                border: Border.all(color: const Color(0xffB49C27).withOpacity(0.15), width: 1.5),
                 boxShadow: [
                   BoxShadow(
-                    color: const Color(0xff192A56).withOpacity(0.04),
+                    color: const Color(0xff0F5161).withOpacity(0.04),
                     blurRadius: 20,
                     spreadRadius: 2,
                   ),
@@ -692,14 +692,14 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           style: GoogleFonts.cairo(
                             fontSize: 22,
                             fontWeight: FontWeight.w900,
-                            color: const Color(0xff192A56), // Official Nile Blue
+                            color: const Color(0xff0F5161), // Brand teal
                           ),
                         ),
                         const SizedBox(height: 8),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                           decoration: BoxDecoration(
-                            color: const Color(0xffC5A021).withOpacity(0.1),
+                            color: const Color(0xffB49C27).withOpacity(0.1),
                             borderRadius: BorderRadius.circular(30),
                           ),
                           child: Text(
@@ -707,7 +707,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             style: GoogleFonts.cairo(
                               fontSize: 11,
                               fontWeight: FontWeight.bold,
-                              color: const Color(0xffC5A021),
+                              color: const Color(0xffB49C27),
                             ),
                           ),
                         ),
@@ -720,17 +720,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     padding: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      border: Border.all(color: const Color(0xffC5A021).withOpacity(0.3), width: 1.5),
+                      border: Border.all(color: const Color(0xffB49C27).withOpacity(0.3), width: 1.5),
                     ),
                     child: CircleAvatar(
                       radius: 32,
-                      backgroundColor: const Color(0xff192A56).withOpacity(0.05),
+                      backgroundColor: const Color(0xff0F5161).withOpacity(0.05),
                       child: Text(
                         _userName.isNotEmpty ? _userName.substring(0, 1) : 'ط',
                         style: GoogleFonts.cairo(
                           fontSize: 24,
                           fontWeight: FontWeight.w900,
-                          color: const Color(0xff192A56),
+                          color: const Color(0xff0F5161),
                         ),
                       ),
                     ),
@@ -746,7 +746,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               color: Colors.white,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(28),
-                side: const BorderSide(color: Color(0xffe2e8f0), width: 1.2),
+                side: const BorderSide(color: Color(0xffDCE6E4), width: 1.2),
               ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 32, horizontal: 24),
@@ -757,7 +757,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       style: GoogleFonts.cairo(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: const Color(0xff192A56),
+                        color: const Color(0xff0F5161),
                       ),
                     ),
                     const SizedBox(height: 6),
@@ -784,7 +784,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             spreadRadius: 2,
                           ),
                         ],
-                        border: Border.all(color: const Color(0xffC5A021).withOpacity(0.3), width: 2),
+                        border: Border.all(color: const Color(0xffB49C27).withOpacity(0.3), width: 2),
                       ),
                       child: Image.network(
                         'https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=$_userId',
@@ -796,7 +796,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             width: 200,
                             height: 200,
                             alignment: Alignment.center,
-                            child: const CircularProgressIndicator(color: Color(0xff192A56)),
+                            child: const CircularProgressIndicator(color: Color(0xff0F5161)),
                           );
                         },
                         errorBuilder: (context, error, stackTrace) {
@@ -827,7 +827,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       style: GoogleFonts.cairo(
                         fontSize: 14,
                         fontWeight: FontWeight.bold,
-                        color: const Color(0xff1e1b4b),
+                        color: const Color(0xff0A3A46),
                       ),
                     ),
                   ],
@@ -842,7 +842,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               style: GoogleFonts.cairo(
                 fontSize: 18,
                 fontWeight: FontWeight.bold,
-                color: const Color(0xff192a56),
+                color: const Color(0xff0F5161),
               ),
             ),
             const SizedBox(height: 16),
@@ -852,7 +852,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               'جدول المناهج والمواد الدراسية',
               'تصفح المواد الدراسية ودرجات النجاح الخاصة بصفك.',
               Icons.menu_book_rounded,
-              const Color(0xffc5a021),
+              const Color(0xffB49C27),
               () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (context) => const SubjectsScreen()),
@@ -865,7 +865,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
               'بطاقة تفاصيل الطالب',
               'عرض بياناتك الدراسية المسجلة بقاعدة بيانات المنصة.',
               Icons.contact_mail_rounded,
-              const Color(0xff192a56),
+              const Color(0xff0F5161),
               () async {
                 setState(() => _isLoading = true);
                 final result = await ApiService.identifyStudent(_userId);

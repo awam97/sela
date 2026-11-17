@@ -150,13 +150,13 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
         ),
         centerTitle: true,
         elevation: 0,
-        backgroundColor: const Color(0xff192A56),
+        backgroundColor: const Color(0xff0F5161),
         foregroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: RefreshIndicator(
         onRefresh: _fetchRequests,
-        color: const Color(0xffc5a021),
+        color: const Color(0xffB49C27),
         child: _buildMainContent(),
       ),
     );
@@ -164,7 +164,7 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
 
   Widget _buildMainContent() {
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator(color: Color(0xff192a56)));
+      return const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)));
     }
 
     if (_errorMessage != null) {
@@ -231,7 +231,7 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
           color: Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(20),
-            side: const BorderSide(color: Color(0xffe2e8f0), width: 1),
+            side: const BorderSide(color: Color(0xffDCE6E4), width: 1),
           ),
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -260,7 +260,7 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
                             style: GoogleFonts.cairo(
                               fontSize: 15,
                               fontWeight: FontWeight.bold,
-                              color: const Color(0xff192a56),
+                              color: const Color(0xff0F5161),
                             ),
                           ),
                           Text(
@@ -274,7 +274,7 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
                 ),
                 const Padding(
                   padding: EdgeInsets.symmetric(vertical: 12),
-                  child: Divider(height: 1, thickness: 0.5, color: Color(0xffe2e8f0)),
+                  child: Divider(height: 1, thickness: 0.5, color: Color(0xffDCE6E4)),
                 ),
 
                 // Request specifications
@@ -290,7 +290,7 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
                         ),
                         Text(
                           request['class_name'] ?? 'غير محدد',
-                          style: GoogleFonts.cairo(fontSize: 13, color: const Color(0xff192a56), fontWeight: FontWeight.bold),
+                          style: GoogleFonts.cairo(fontSize: 13, color: const Color(0xff0F5161), fontWeight: FontWeight.bold),
                         ),
                       ],
                     ),
@@ -303,7 +303,7 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
                         ),
                         Text(
                           request['phone'] ?? '',
-                          style: const TextStyle(fontSize: 13, color: Color(0xff192a56), fontWeight: FontWeight.bold),
+                          style: const TextStyle(fontSize: 13, color: Color(0xff0F5161), fontWeight: FontWeight.bold),
                         ),
                       ],
                     ),
@@ -317,7 +317,7 @@ class _RegistrationsScreenState extends State<RegistrationsScreen> {
                   const Center(
                     child: Padding(
                       padding: EdgeInsets.symmetric(vertical: 8),
-                      child: CircularProgressIndicator(color: Color(0xff192a56)),
+                      child: CircularProgressIndicator(color: Color(0xff0F5161)),
                     ),
                   ),
                 ] else ...[

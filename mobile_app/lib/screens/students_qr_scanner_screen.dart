@@ -128,7 +128,7 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
                           decoration: const BoxDecoration(
                             shape: BoxShape.circle,
                             gradient: LinearGradient(
-                              colors: [Color(0xff192A56), Color(0xffC5A021)],
+                              colors: [Color(0xff0F5161), Color(0xffB49C27)],
                             ),
                           ),
                           child: CircleAvatar(
@@ -139,7 +139,7 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
                               style: GoogleFonts.cairo(
                                 fontSize: 36,
                                 fontWeight: FontWeight.bold,
-                                color: const Color(0xff192A56),
+                                color: const Color(0xff0F5161),
                               ),
                             ),
                           ),
@@ -150,7 +150,7 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
                           style: GoogleFonts.cairo(
                             fontSize: 22,
                             fontWeight: FontWeight.bold,
-                            color: const Color(0xff192A56),
+                            color: const Color(0xff0F5161),
                           ),
                           textAlign: TextAlign.center,
                         ),
@@ -158,7 +158,7 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
                           decoration: BoxDecoration(
-                            color: const Color(0xffC5A021).withOpacity(0.1),
+                            color: const Color(0xffB49C27).withOpacity(0.1),
                             borderRadius: BorderRadius.circular(30),
                           ),
                           child: Text(
@@ -166,7 +166,7 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
                             style: GoogleFonts.cairo(
                               fontSize: 13,
                               fontWeight: FontWeight.bold,
-                              color: const Color(0xffC5A021),
+                              color: const Color(0xffB49C27),
                             ),
                           ),
                         ),
@@ -181,7 +181,7 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
                     style: GoogleFonts.cairo(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
-                      color: const Color(0xff192A56),
+                      color: const Color(0xff0F5161),
                     ),
                     textAlign: TextAlign.right,
                   ),
@@ -189,21 +189,21 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
                   // Modern Grid of Student Details
                   Container(
                     decoration: BoxDecoration(
-                      color: const Color(0xfff8fafc),
+                      color: const Color(0xffEEF3F2),
                       borderRadius: BorderRadius.circular(20),
-                      border: Border.all(color: const Color(0xffe2e8f0)),
+                      border: Border.all(color: const Color(0xffDCE6E4)),
                     ),
                     padding: const EdgeInsets.all(20),
                     child: Column(
                       children: [
                         _buildDetailRow('رقم المعرف للطالب', '#$id', Icons.fingerprint_rounded),
-                        const Divider(color: Color(0xffe2e8f0)),
+                        const Divider(color: Color(0xffDCE6E4)),
                         _buildDetailRow('اسم الأم', mother, Icons.face_retouching_natural_rounded),
-                        const Divider(color: Color(0xffe2e8f0)),
+                        const Divider(color: Color(0xffDCE6E4)),
                         _buildDetailRow('الرقم الوطني', nationalid, Icons.credit_card_rounded),
-                        const Divider(color: Color(0xffe2e8f0)),
+                        const Divider(color: Color(0xffDCE6E4)),
                         _buildDetailRow('تاريخ الميلاد', birthday, Icons.calendar_month_rounded),
-                        const Divider(color: Color(0xffe2e8f0)),
+                        const Divider(color: Color(0xffDCE6E4)),
                         _buildDetailRow('رقم الهاتف', phone, Icons.phone_android_rounded),
                       ],
                     ),
@@ -216,12 +216,12 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                         decoration: BoxDecoration(
-                          color: const Color(0xffeff6ff),
+                          color: const Color(0xffE3EFEF),
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
                           'آخر 10 أيام',
-                          style: GoogleFonts.cairo(fontSize: 11, color: const Color(0xff1d4ed8), fontWeight: FontWeight.bold),
+                          style: GoogleFonts.cairo(fontSize: 11, color: const Color(0xff0F5161), fontWeight: FontWeight.bold),
                         ),
                       ),
                       Text(
@@ -229,7 +229,7 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
                         style: GoogleFonts.cairo(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
-                          color: const Color(0xff192A56),
+                          color: const Color(0xff0F5161),
                         ),
                       ),
                     ],
@@ -240,9 +240,9 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
                     Container(
                       padding: const EdgeInsets.all(20),
                       decoration: BoxDecoration(
-                        color: const Color(0xfff8fafc),
+                        color: const Color(0xffEEF3F2),
                         borderRadius: BorderRadius.circular(16),
-                        border: Border.all(color: const Color(0xffe2e8f0)),
+                        border: Border.all(color: const Color(0xffDCE6E4)),
                       ),
                       child: Center(
                         child: Text(
@@ -313,7 +313,7 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
                     child: ElevatedButton(
                       onPressed: () => Navigator.pop(context),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xff192A56),
+                        backgroundColor: const Color(0xff0F5161),
                         elevation: 0,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       ),
@@ -345,7 +345,7 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
               style: GoogleFonts.cairo(
                 fontSize: 14,
                 fontWeight: FontWeight.bold,
-                color: const Color(0xff192A56),
+                color: const Color(0xff0F5161),
               ),
               textAlign: TextAlign.left,
             ),
@@ -363,7 +363,7 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
                 textAlign: TextAlign.right,
               ),
               const SizedBox(width: 8),
-              Icon(icon, color: const Color(0xffC5A021), size: 20),
+              Icon(icon, color: const Color(0xffB49C27), size: 20),
             ],
           ),
         ],
@@ -381,7 +381,7 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
         ),
         centerTitle: true,
         elevation: 0,
-        backgroundColor: const Color(0xff192A56),
+        backgroundColor: const Color(0xff0F5161),
         foregroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Colors.white),
       ),
@@ -399,11 +399,11 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
                   height: 280,
                   decoration: BoxDecoration(
                     color: Colors.black,
-                    border: Border.all(color: const Color(0xffC5A021), width: 3),
+                    border: Border.all(color: const Color(0xffB49C27), width: 3),
                     borderRadius: BorderRadius.circular(28),
                     boxShadow: const [
                       BoxShadow(
-                        color: Color(0xffeff6ff),
+                        color: Color(0xffE3EFEF),
                         blurRadius: 16,
                         spreadRadius: 2,
                       ),
@@ -442,11 +442,11 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
                             child: Container(
                               height: 4,
                               decoration: BoxDecoration(
-                                color: const Color(0xffC5A021),
+                                color: const Color(0xffB49C27),
                                 borderRadius: BorderRadius.circular(10),
                                 boxShadow: const [
                                   BoxShadow(
-                                    color: Color(0xffC5A021),
+                                    color: Color(0xffB49C27),
                                     blurRadius: 10,
                                     spreadRadius: 2,
                                   ),
@@ -491,11 +491,11 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
                   onPressed: () => _scannerController.toggleTorch(),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,
-                    foregroundColor: const Color(0xff192A56),
+                    foregroundColor: const Color(0xff0F5161),
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
-                      side: const BorderSide(color: Color(0xffe2e8f0)),
+                      side: const BorderSide(color: Color(0xffDCE6E4)),
                     ),
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                   ),
@@ -507,11 +507,11 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
                   onPressed: () => _scannerController.switchCamera(),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: Colors.white,
-                    foregroundColor: const Color(0xff192A56),
+                    foregroundColor: const Color(0xff0F5161),
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(12),
-                      side: const BorderSide(color: Color(0xffe2e8f0)),
+                      side: const BorderSide(color: Color(0xffDCE6E4)),
                     ),
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                   ),
@@ -525,7 +525,7 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
             // Quick Tester Grid for PC/Chrome Browser Previews
             Text(
               'محاكاة المسح السريع للطلاب (للاختبار والويب)',
-              style: GoogleFonts.cairo(fontSize: 14, fontWeight: FontWeight.bold, color: const Color(0xff192A56)),
+              style: GoogleFonts.cairo(fontSize: 14, fontWeight: FontWeight.bold, color: const Color(0xff0F5161)),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 12),
@@ -542,7 +542,7 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
             // Divider or manual input
             Row(
               children: [
-                const Expanded(child: Divider(color: Color(0xffe2e8f0))),
+                const Expanded(child: Divider(color: Color(0xffDCE6E4))),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: Text(
@@ -550,7 +550,7 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
                     style: GoogleFonts.cairo(fontSize: 12, color: const Color(0xff94a3b8)),
                   ),
                 ),
-                const Expanded(child: Divider(color: Color(0xffe2e8f0))),
+                const Expanded(child: Divider(color: Color(0xffDCE6E4))),
               ],
             ),
             const SizedBox(height: 20),
@@ -562,17 +562,17 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
               decoration: InputDecoration(
                 labelText: 'رقم معرف الطالب (مثال: 1)',
                 labelStyle: GoogleFonts.cairo(color: const Color(0xff64748b), fontSize: 13),
-                prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff192A56)),
+                prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff0F5161)),
                 filled: true,
-                fillColor: const Color(0xfff8fafc),
+                fillColor: const Color(0xffEEF3F2),
                 contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
-                  borderSide: const BorderSide(color: Color(0xffe2e8f0), width: 1),
+                  borderSide: const BorderSide(color: Color(0xffDCE6E4), width: 1),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
-                  borderSide: const BorderSide(color: Color(0xff192A56), width: 1.5),
+                  borderSide: const BorderSide(color: Color(0xff0F5161), width: 1.5),
                 ),
               ),
             ),
@@ -614,7 +614,7 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
                         _handleIdentifyStudent(id);
                       },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xff192A56),
+                  backgroundColor: const Color(0xff0F5161),
                   elevation: 0,
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                 ),
@@ -644,11 +644,11 @@ class _StudentsQrScannerScreenState extends State<StudentsQrScannerScreen> with 
       onPressed: _isSearching ? null : () => _handleIdentifyStudent(studentId),
       style: ElevatedButton.styleFrom(
         backgroundColor: Colors.white,
-        foregroundColor: const Color(0xff192A56),
+        foregroundColor: const Color(0xff0F5161),
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
-          side: const BorderSide(color: Color(0xffe2e8f0), width: 1),
+          side: const BorderSide(color: Color(0xffDCE6E4), width: 1),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
       ),

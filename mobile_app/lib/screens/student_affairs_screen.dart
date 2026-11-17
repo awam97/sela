@@ -22,7 +22,7 @@ class StudentAffairsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = const Color(0xff192A56);
+    final primaryColor = const Color(0xff0F5161);
 
     // List of student affairs items
     final List<Map<String, dynamic>> items = [
@@ -30,14 +30,14 @@ class StudentAffairsScreen extends StatelessWidget {
         'title': AppTitles.students,
         'desc': AppTitles.studentsDesc,
         'icon': Icons.supervised_user_circle_rounded,
-        'color': const Color(0xff0f172a),
+        'color': const Color(0xff0A3A46),
         'page': const StudentsScreen(),
       },
       {
         'title': AppTitles.qrScanner,
         'desc': AppTitles.qrScannerDesc,
         'icon': Icons.qr_code_scanner_rounded,
-        'color': const Color(0xff192a56),
+        'color': const Color(0xff0F5161),
         'page': const StudentsQrScannerScreen(),
       },
       if (!isSuper)
@@ -45,21 +45,21 @@ class StudentAffairsScreen extends StatelessWidget {
           'title': AppTitles.attendance,
           'desc': AppTitles.attendanceDesc,
           'icon': Icons.assignment_turned_in_rounded,
-          'color': const Color(0xffc5a021),
+          'color': const Color(0xffB49C27),
           'page': const AttendanceScreen(),
         },
       {
         'title': AppTitles.marks,
         'desc': AppTitles.marksDesc,
         'icon': Icons.app_registration_rounded,
-        'color': const Color(0xffc5a021),
+        'color': const Color(0xffB49C27),
         'page': const MarksScreen(),
       },
       {
         'title': AppTitles.studentPhotos,
         'desc': AppTitles.studentPhotosDesc,
         'icon': Icons.camera_enhance_rounded,
-        'color': const Color(0xff0284c7),
+        'color': const Color(0xff2A7F8F),
         'page': const StudentPhotosScreen(),
       },
       {
@@ -73,7 +73,7 @@ class StudentAffairsScreen extends StatelessWidget {
     ];
 
     return Scaffold(
-      backgroundColor: const Color(0xfff8fafc),
+      backgroundColor: const Color(0xffEEF3F2),
       appBar: AppBar(
         title: Text(
           AppTitles.studentAffairs,
@@ -152,7 +152,7 @@ class StudentAffairsScreen extends StatelessWidget {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: const Color(0xffe2e8f0), width: 1.2),
+                          border: Border.all(color: const Color(0xffDCE6E4), width: 1.2),
                           boxShadow: [
                             BoxShadow(
                               color: primaryColor.withOpacity(0.02),
