@@ -8,8 +8,11 @@ jobs:
     steps:
       - run: |
           set +e
-          for u in https://sela-plus.ly/api https://sela-plus.ly/api/ https://sela-plus.ly/index.php/api https://sela-plus.ly/ https://www.sela-plus.ly/api; do
-            echo "===== GET $u"; curl -sS -m 30 -i "$u" | grep -iE "^HTTP|^location|^x-powered|^set-cookie" ; curl -sS -m 30 -L "$u" | tr -cd '[:print:]\n' | grep -iE "status|title|codeigniter|error" | head -5
+          for h in graya.ly sela-plus.ly; do
+            echo "===== https 102.213.180.22 Host=$h /api"
+            curl -sS -m 20 -k -i --resolve $h:443:102.213.180.22 https://$h/api | tr -cd '[:print:]\n' | grep -iE "^HTTP|x-powered|status|message|title" | head -6
+            echo "===== http 102.213.180.22 Host=$h /api"
+            curl -sS -m 20 -i -H "Host: $h" http://102.213.180.22/api | tr -cd '[:print:]\n' | grep -iE "^HTTP|x-powered|location|status|title" | head -6
           done
-          echo "===== POST /index.php/api/login"
-          curl -sS -m 30 -i -X POST https://sela-plus.ly/index.php/api/login -H 'Content-Type: application/json' -d '{"username":"__probe__","password":"__probe__"}' | grep -iE "^HTTP|status|message|title" | head
+          echo "===== sela-plus.ly /api/ subpaths"
+          for p in api/index.php api/login public/api public/index.php/api; do echo "-- $p"; curl -sS -m 20 -i https://sela-plus.ly/$p | tr -cd '[:print:]\n' | grep -iE "^HTTP|x-powered|status|title" | head -4; done
