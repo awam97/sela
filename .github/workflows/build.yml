@@ -40,12 +40,13 @@ jobs:
         run: |
           cd mobile_app
           flutter build apk --release --android-skip-build-dependency-validation
+          mv build/app/outputs/flutter-apk/app-release.apk build/app/outputs/flutter-apk/sela.apk
 
       - name: Upload Android APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: sela-android-release-apk
-          path: mobile_app/build/app/outputs/flutter-apk/app-release.apk
+          name: sela-android-apk
+          path: mobile_app/build/app/outputs/flutter-apk/sela.apk
 
   build-ios:
     name: Build iOS Native App
@@ -99,12 +100,8 @@ jobs:
       - name: Download Android APK
         uses: actions/download-artifact@v4
         with:
-          name: sela-android-release-apk
+          name: sela-android-apk
           path: ./
-
-      - name: Rename Android APK
-        run: |
-          mv app-release.apk sela.apk
 
       - name: Upload Release Assets
         uses: softprops/action-gh-release@v2
