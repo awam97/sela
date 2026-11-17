@@ -1,6 +1,6 @@
 # Sela mobile API
 
-Base URL: `https://<host>/api` (the app uses `https://graya.ly/api`).
+Base URL: `https://<host>/api` (the app uses `https://sela-plus.ly/api`).
 
 All responses are JSON with `"status": "success"` or `"status": "error"` plus a `message` (Arabic). Errors use proper HTTP codes: `400` bad input, `401` not signed in / token expired (`"code": "unauthenticated"`), `403` wrong role (`"code": "forbidden"`), `404` not found or not in your school, `409` already processed, `429` too many attempts, `503` maintenance mode.
 

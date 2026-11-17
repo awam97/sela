@@ -225,7 +225,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             height: 64,
                             color: const Color(0xff192A56).withOpacity(0.05),
                             child: Image.network(
-                              'https://graya.ly/upload/${_userRole}_image/$_userId.jpg',
+                              'https://sela-plus.ly/upload/${_userRole}_image/$_userId.jpg',
                               fit: BoxFit.cover,
                               errorBuilder: (ctx, err, st) {
                                 return Center(

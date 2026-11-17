@@ -1,0 +1,14 @@
+name: API probe (temporary)
+on:
+  push:
+    branches: [claude/project-thread-hgs912]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set +e
+          dig +short A sela-plus.ly @8.8.8.8
+          for u in https://sela-plus.ly/api https://sela-plus.ly/public/uploads/logo.png; do echo "===== GET $u"; curl -sS -m 30 -o /tmp/b -w "HTTP %{http_code} %{content_type}\n" "$u"; head -c 400 /tmp/b | tr -cd '[:print:]\n'; echo; done
+          echo "===== POST /api/login"
+          curl -sS -m 30 -i -X POST https://sela-plus.ly/api/login -H 'Content-Type: application/json' -d '{"username":"__probe__","password":"__probe__"}' | head -c 1500

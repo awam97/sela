@@ -210,7 +210,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   height: 80,
                                   color: primaryColor.withOpacity(0.05),
                                   child: Image.network(
-                                    'https://graya.ly/upload/${_userRole}_image/$_userId.jpg',
+                                    'https://sela-plus.ly/upload/${_userRole}_image/$_userId.jpg',
                                     fit: BoxFit.cover,
                                     errorBuilder: (ctx, err, st) {
                                       return Center(

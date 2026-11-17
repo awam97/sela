@@ -116,7 +116,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                       ),
                       child: ClipOval(
                         child: Image.network(
-                          'https://graya.ly/public/uploads/logo_white.png',
+                          'https://sela-plus.ly/public/uploads/logo_white.png',
                           width: 130,
                           height: 130,
                           fit: BoxFit.contain,

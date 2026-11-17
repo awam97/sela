@@ -198,7 +198,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               child: ClipOval(
                 child: Image.network(
-                  'https://graya.ly/public/uploads/logo.png', // Premium logo with colors
+                  'https://sela-plus.ly/public/uploads/logo.png', // Premium logo with colors
                   width: 90,
                   height: 90,
                   fit: BoxFit.contain,
