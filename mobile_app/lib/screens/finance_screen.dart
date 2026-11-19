@@ -4,6 +4,7 @@ import '../services/api_service.dart';
 import '../services/app_titles.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:url_launcher/url_launcher.dart';
+import 'record_payment_screen.dart';
 
 class FinanceScreen extends StatefulWidget {
   const FinanceScreen({Key? key}) : super(key: key);
@@ -351,6 +352,19 @@ class _FinanceScreenState extends State<FinanceScreen> {
         backgroundColor: primaryColor,
         foregroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Colors.white),
+        actions: [
+          IconButton(
+            tooltip: 'تسجيل دفعة',
+            icon: const Icon(Icons.add_rounded, color: Colors.white),
+            onPressed: () async {
+              final saved = await Navigator.push<bool>(
+                context,
+                MaterialPageRoute(builder: (context) => const RecordPaymentScreen()),
+              );
+              if (saved == true) _fetchFinanceData();
+            },
+          ),
+        ],
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)))

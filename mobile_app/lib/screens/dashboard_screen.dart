@@ -18,6 +18,11 @@ import 'manage_cities_screen.dart';
 import 'manage_schools_screen.dart';
 import 'manage_admins_screen.dart';
 import 'manage_settings_screen.dart';
+import 'timetable_screen.dart';
+import 'news_screen.dart';
+import 'my_invoices_screen.dart';
+import 'student_exams_screen.dart';
+import 'admin_exams_screen.dart';
 
 class DashboardScreen extends StatefulWidget {
   const DashboardScreen({Key? key}) : super(key: key);
@@ -436,6 +441,30 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                 ),
                 const SizedBox(height: 12),
+                _buildActionButton(
+                  context,
+                  'أخبار المدرسة',
+                  'نشر خبر جديد لطلاب المدرسة ومتابعة الأخبار المنشورة.',
+                  Icons.campaign_rounded,
+                  const Color(0xff0F5161),
+                  () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const NewsScreen(isAdmin: true)),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                _buildActionButton(
+                  context,
+                  'الامتحانات الإلكترونية',
+                  'إنشاء امتحانات اختيار من متعدد ونشرها ومتابعة نتائج الطلاب.',
+                  Icons.fact_check_rounded,
+                  const Color(0xffB49C27),
+                  () => Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const AdminExamsScreen()),
+                  ),
+                ),
+                const SizedBox(height: 12),
               ],
               _buildActionButton(
                 context,
@@ -847,6 +876,54 @@ class _DashboardScreenState extends State<DashboardScreen> {
             ),
             const SizedBox(height: 16),
 
+            _buildActionButton(
+              context,
+              'الجدول الدراسي',
+              'حصص كل يوم ومواعيدها، والحصة الحالية.',
+              Icons.calendar_month_rounded,
+              const Color(0xff0F5161),
+              () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const TimetableScreen()),
+              ),
+            ),
+            const SizedBox(height: 12),
+            _buildActionButton(
+              context,
+              'الامتحانات',
+              'الامتحانات الإلكترونية المتاحة لك ونتائجها.',
+              Icons.fact_check_rounded,
+              const Color(0xff0F5161),
+              () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const StudentExamsScreen()),
+              ),
+            ),
+            const SizedBox(height: 12),
+            _buildActionButton(
+              context,
+              'أخبار المدرسة',
+              'آخر الأخبار والإعلانات من إدارة المدرسة.',
+              Icons.campaign_rounded,
+              const Color(0xffB49C27),
+              () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const NewsScreen()),
+              ),
+            ),
+            const SizedBox(height: 12),
+            _buildActionButton(
+              context,
+              'فواتيري',
+              'المتبقي من الرسوم الدراسية والدفعات وإيصالاتها.',
+              Icons.receipt_long_rounded,
+              const Color(0xff16a34a),
+              () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const MyInvoicesScreen()),
+              ),
+            ),
+            const SizedBox(height: 12),
             _buildActionButton(
               context,
               'جدول المناهج والمواد الدراسية',
