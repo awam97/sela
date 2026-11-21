@@ -122,17 +122,17 @@ class _StudentsScreenState extends State<StudentsScreen> {
                       const SizedBox(height: 16),
                       Text(
                         isEdit ? 'تعديل بيانات الطالب' : 'إضافة طالب جديد للمؤسسة',
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.ibmPlexSansArabic(
                           fontSize: 18,
                           fontWeight: FontWeight.bold,
-                          color: const Color(0xff192a56),
+                          color: const Color(0xff0F5161),
                         ),
                       ),
                       const SizedBox(height: 16),
 
                       Text(
                         'اسم الطالب الكامل',
-                        style: GoogleFonts.cairo(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey.shade700),
+                        style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey.shade700),
                       ),
                       const SizedBox(height: 6),
                       TextFormField(
@@ -141,8 +141,8 @@ class _StudentsScreenState extends State<StudentsScreen> {
                         textDirection: TextDirection.rtl,
                         decoration: InputDecoration(
                           hintText: 'أدخل الاسم رباعياً...',
-                          hintStyle: GoogleFonts.cairo(color: Colors.grey.shade400, fontSize: 13),
-                          prefixIcon: const Icon(Icons.person_rounded, color: Color(0xff192a56)),
+                          hintStyle: GoogleFonts.ibmPlexSansArabic(color: Colors.grey.shade400, fontSize: 13),
+                          prefixIcon: const Icon(Icons.person_rounded, color: Color(0xff0F5161)),
                           filled: true,
                           fillColor: Colors.grey.shade50,
                           border: OutlineInputBorder(
@@ -161,7 +161,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
 
                       Text(
                         'رقم الهاتف للمتابعة',
-                        style: GoogleFonts.cairo(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey.shade700),
+                        style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey.shade700),
                       ),
                       const SizedBox(height: 6),
                       TextFormField(
@@ -171,8 +171,8 @@ class _StudentsScreenState extends State<StudentsScreen> {
                         textDirection: TextDirection.ltr,
                         decoration: InputDecoration(
                           hintText: '09xxxxxxxx',
-                          hintStyle: GoogleFonts.cairo(color: Colors.grey.shade400, fontSize: 13),
-                          prefixIcon: const Icon(Icons.phone_iphone_rounded, color: Color(0xff192a56)),
+                          hintStyle: GoogleFonts.ibmPlexSansArabic(color: Colors.grey.shade400, fontSize: 13),
+                          prefixIcon: const Icon(Icons.phone_iphone_rounded, color: Color(0xff0F5161)),
                           filled: true,
                           fillColor: Colors.grey.shade50,
                           border: OutlineInputBorder(
@@ -185,7 +185,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
 
                       Text(
                         'المرحلة والصف الدراسي',
-                        style: GoogleFonts.cairo(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey.shade700),
+                        style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey.shade700),
                       ),
                       const SizedBox(height: 6),
                       DropdownButtonFormField<int>(
@@ -194,7 +194,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                         decoration: InputDecoration(
                           filled: true,
                           fillColor: Colors.grey.shade50,
-                          prefixIcon: const Icon(Icons.school_rounded, color: Color(0xff192a56)),
+                          prefixIcon: const Icon(Icons.school_rounded, color: Color(0xff0F5161)),
                           border: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(12),
                             borderSide: BorderSide(color: Colors.grey.shade200),
@@ -206,7 +206,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                             alignment: Alignment.centerRight,
                             child: Text(
                               item['name'],
-                              style: GoogleFonts.cairo(fontSize: 13, fontWeight: FontWeight.bold),
+                              style: GoogleFonts.ibmPlexSansArabic(fontSize: 13, fontWeight: FontWeight.bold),
                             ),
                           );
                         }).toList(),
@@ -220,17 +220,17 @@ class _StudentsScreenState extends State<StudentsScreen> {
 
                       Text(
                         'جنس الطالب',
-                        style: GoogleFonts.cairo(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey.shade700),
+                        style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey.shade700),
                       ),
                       const SizedBox(height: 6),
                       Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
                           ChoiceChip(
-                            label: Text('أنثى', style: GoogleFonts.cairo(fontSize: 12)),
+                            label: Text('أنثى', style: GoogleFonts.ibmPlexSansArabic(fontSize: 12)),
                             selected: selectedSex == 'female',
                             selectedColor: Colors.pink.shade50,
-                            labelStyle: GoogleFonts.cairo(
+                            labelStyle: GoogleFonts.ibmPlexSansArabic(
                               color: selectedSex == 'female' ? Colors.pink.shade700 : Colors.grey,
                               fontWeight: FontWeight.bold,
                             ),
@@ -244,10 +244,10 @@ class _StudentsScreenState extends State<StudentsScreen> {
                           ),
                           const SizedBox(width: 12),
                           ChoiceChip(
-                            label: Text('ذكر', style: GoogleFonts.cairo(fontSize: 12)),
+                            label: Text('ذكر', style: GoogleFonts.ibmPlexSansArabic(fontSize: 12)),
                             selected: selectedSex == 'male',
                             selectedColor: Colors.blue.shade50,
-                            labelStyle: GoogleFonts.cairo(
+                            labelStyle: GoogleFonts.ibmPlexSansArabic(
                               color: selectedSex == 'male' ? Colors.blue.shade700 : Colors.grey,
                               fontWeight: FontWeight.bold,
                             ),
@@ -274,7 +274,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                                   SnackBar(
                                     content: Text(
                                       'يرجى تحديد الصف الدراسي أولاً',
-                                      style: GoogleFonts.cairo(),
+                                      style: GoogleFonts.ibmPlexSansArabic(),
                                       textAlign: TextAlign.right,
                                     ),
                                   ),
@@ -313,7 +313,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                                     backgroundColor: Colors.green.shade700,
                                     content: Text(
                                       AppTitles.lblSuccessSave,
-                                      style: GoogleFonts.cairo(fontWeight: FontWeight.bold),
+                                      style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold),
                                       textAlign: TextAlign.right,
                                     ),
                                   ),
@@ -325,7 +325,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                                     backgroundColor: Colors.red.shade700,
                                     content: Text(
                                       response['message'] ?? 'فشل حفظ التعديلات',
-                                      style: GoogleFonts.cairo(fontWeight: FontWeight.bold),
+                                      style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold),
                                       textAlign: TextAlign.right,
                                     ),
                                   ),
@@ -337,14 +337,14 @@ class _StudentsScreenState extends State<StudentsScreen> {
                             }
                           },
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xff192a56),
+                            backgroundColor: const Color(0xff0F5161),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(12),
                             ),
                           ),
                           child: Text(
                             isEdit ? 'تحديث البيانات' : 'حفظ البيانات وإضافة',
-                            style: GoogleFonts.cairo(
+                            style: GoogleFonts.ibmPlexSansArabic(
                               color: Colors.white,
                               fontWeight: FontWeight.bold,
                               fontSize: 14,
@@ -374,12 +374,12 @@ class _StudentsScreenState extends State<StudentsScreen> {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
           title: Text(
             'تأكيد الحذف!',
-            style: GoogleFonts.cairo(fontWeight: FontWeight.bold, color: Colors.red.shade800),
+            style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, color: Colors.red.shade800),
             textAlign: TextAlign.right,
           ),
           content: Text(
             'هل أنت متأكد من حذف الطالب "$name" نهائياً؟ هذا الإجراء سيقوم بمسح كافة السجلات التابعة له ولا يمكن التراجع عنه.',
-            style: GoogleFonts.cairo(fontSize: 13),
+            style: GoogleFonts.ibmPlexSansArabic(fontSize: 13),
             textAlign: TextAlign.right,
           ),
           actions: [
@@ -387,7 +387,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
               onPressed: () => Navigator.pop(context),
               child: Text(
                 'إلغاء',
-                style: GoogleFonts.cairo(color: Colors.grey, fontWeight: FontWeight.bold),
+                style: GoogleFonts.ibmPlexSansArabic(color: Colors.grey, fontWeight: FontWeight.bold),
               ),
             ),
             ElevatedButton(
@@ -405,7 +405,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                       backgroundColor: Colors.green.shade700,
                       content: Text(
                         'تم حذف الطالب بنجاح',
-                        style: GoogleFonts.cairo(fontWeight: FontWeight.bold),
+                        style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold),
                         textAlign: TextAlign.right,
                       ),
                     ),
@@ -417,7 +417,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                       backgroundColor: Colors.red.shade700,
                       content: Text(
                         response['message'] ?? 'فشل حذف الطالب',
-                        style: GoogleFonts.cairo(fontWeight: FontWeight.bold),
+                        style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold),
                         textAlign: TextAlign.right,
                       ),
                     ),
@@ -433,7 +433,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
               ),
               child: Text(
                 'حذف نهائي',
-                style: GoogleFonts.cairo(color: Colors.white, fontWeight: FontWeight.bold),
+                style: GoogleFonts.ibmPlexSansArabic(color: Colors.white, fontWeight: FontWeight.bold),
               ),
             ),
           ],
@@ -448,11 +448,11 @@ class _StudentsScreenState extends State<StudentsScreen> {
       appBar: AppBar(
         title: Text(
           AppTitles.students,
-          style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
         ),
         centerTitle: true,
         elevation: 0,
-        backgroundColor: const Color(0xff192A56),
+        backgroundColor: const Color(0xff0F5161),
         foregroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Colors.white),
       ),
@@ -471,22 +471,22 @@ class _StudentsScreenState extends State<StudentsScreen> {
               },
               decoration: InputDecoration(
                 hintText: AppTitles.lblSearchStudent,
-                hintStyle: GoogleFonts.cairo(color: const Color(0xff94a3b8), fontSize: 13),
-                prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff192a56)),
+                hintStyle: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff94a3b8), fontSize: 13),
+                prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff0F5161)),
                 filled: true,
                 fillColor: Colors.white,
                 contentPadding: const EdgeInsets.symmetric(vertical: 12),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
-                  borderSide: const BorderSide(color: Color(0xffe2e8f0)),
+                  borderSide: const BorderSide(color: Color(0xffDCE6E4)),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
-                  borderSide: const BorderSide(color: Color(0xffe2e8f0)),
+                  borderSide: const BorderSide(color: Color(0xffDCE6E4)),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
-                  borderSide: const BorderSide(color: Color(0xffc5a021), width: 1.5),
+                  borderSide: const BorderSide(color: Color(0xffB49C27), width: 1.5),
                 ),
               ),
             ),
@@ -513,17 +513,17 @@ class _StudentsScreenState extends State<StudentsScreen> {
                     child: ChoiceChip(
                       label: Text(className),
                       selected: isSelected,
-                      selectedColor: const Color(0xff192a56),
+                      selectedColor: const Color(0xff0F5161),
                       backgroundColor: Colors.white,
-                      labelStyle: GoogleFonts.cairo(
-                        color: isSelected ? Colors.white : const Color(0xff192a56),
+                      labelStyle: GoogleFonts.ibmPlexSansArabic(
+                        color: isSelected ? Colors.white : const Color(0xff0F5161),
                         fontWeight: FontWeight.bold,
                         fontSize: 12,
                       ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(20),
                         side: BorderSide(
-                          color: isSelected ? const Color(0xff192a56) : const Color(0xffe2e8f0),
+                          color: isSelected ? const Color(0xff0F5161) : const Color(0xffDCE6E4),
                         ),
                       ),
                       onSelected: (_) {
@@ -544,7 +544,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
           Expanded(
             child: RefreshIndicator(
               onRefresh: _fetchStudentsData,
-              color: const Color(0xffc5a021),
+              color: const Color(0xffB49C27),
               child: _buildMainContent(),
             ),
           ),
@@ -552,11 +552,11 @@ class _StudentsScreenState extends State<StudentsScreen> {
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showStudentForm(null),
-        backgroundColor: const Color(0xff192a56),
-        icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xffc5a021)),
+        backgroundColor: const Color(0xff0F5161),
+        icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xffB49C27)),
         label: Text(
           'إضافة طالب جديد',
-          style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 13, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 13, color: Colors.white),
         ),
       ),
     );
@@ -564,7 +564,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
 
   Widget _buildMainContent() {
     if (_isLoading) {
-      return const Center(child: CircularProgressIndicator(color: Color(0xff192a56)));
+      return const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)));
     }
 
     if (_errorMessage != null) {
@@ -578,7 +578,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
               const SizedBox(height: 16),
               Text(
                 _errorMessage!,
-                style: GoogleFonts.cairo(fontSize: 14, color: Colors.grey.shade700),
+                style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, color: Colors.grey.shade700),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 16),
@@ -601,7 +601,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
             const SizedBox(height: 16),
             Text(
               'لا يوجد طلاب مطابقين لمعايير البحث حالياً',
-              style: GoogleFonts.cairo(fontSize: 14, color: Colors.grey.shade600),
+              style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, color: Colors.grey.shade600),
             ),
           ],
         ),
@@ -623,7 +623,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
           color: Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: const BorderSide(color: Color(0xffe2e8f0), width: 1),
+            side: const BorderSide(color: Color(0xffDCE6E4), width: 1),
           ),
           child: Padding(
             padding: const EdgeInsets.all(14),
@@ -648,10 +648,10 @@ class _StudentsScreenState extends State<StudentsScreen> {
                     children: [
                       Text(
                         student['name'] ?? '',
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.ibmPlexSansArabic(
                           fontSize: 15,
                           fontWeight: FontWeight.bold,
-                          color: const Color(0xff192a56),
+                          color: const Color(0xff0F5161),
                         ),
                       ),
                       const SizedBox(height: 4),
@@ -660,12 +660,12 @@ class _StudentsScreenState extends State<StudentsScreen> {
                           Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                             decoration: BoxDecoration(
-                              color: const Color(0xfff1f5f9),
+                              color: const Color(0xffE5EDEB),
                               borderRadius: BorderRadius.circular(6),
                             ),
                             child: Text(
                               student['class_name'] ?? 'غير مصنف',
-                              style: GoogleFonts.cairo(
+                              style: GoogleFonts.ibmPlexSansArabic(
                                 fontSize: 11,
                                 color: const Color(0xff475569),
                                 fontWeight: FontWeight.bold,
@@ -696,7 +696,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                       ),
                       child: Text(
                         isActive ? 'نشط' : 'معطل',
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.ibmPlexSansArabic(
                           color: isActive ? const Color(0xff16a34a) : const Color(0xffdc2626),
                           fontSize: 10,
                           fontWeight: FontWeight.bold,
@@ -705,7 +705,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                     ),
                     const SizedBox(width: 4),
                     PopupMenuButton<String>(
-                      icon: const Icon(Icons.more_vert_rounded, color: Color(0xff192a56), size: 20),
+                      icon: const Icon(Icons.more_vert_rounded, color: Color(0xff0F5161), size: 20),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                       onSelected: (value) {
                         if (value == 'edit') {
@@ -720,9 +720,9 @@ class _StudentsScreenState extends State<StudentsScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
-                              Text('تعديل البيانات', style: GoogleFonts.cairo(fontSize: 12, fontWeight: FontWeight.bold)),
+                              Text('تعديل البيانات', style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, fontWeight: FontWeight.bold)),
                               const SizedBox(width: 8),
-                              const Icon(Icons.edit_rounded, color: Colors.blue, size: 18),
+                              const Icon(Icons.edit_rounded, color: Color(0xff0F5161), size: 18),
                             ],
                           ),
                         ),
@@ -731,7 +731,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
-                              Text('حذف الطالب', style: GoogleFonts.cairo(fontSize: 12, color: Colors.red, fontWeight: FontWeight.bold)),
+                              Text('حذف الطالب', style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, color: Colors.red, fontWeight: FontWeight.bold)),
                               const SizedBox(width: 8),
                               const Icon(Icons.delete_forever_rounded, color: Colors.red, size: 18),
                             ],

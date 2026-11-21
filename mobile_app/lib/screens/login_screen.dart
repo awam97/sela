@@ -159,7 +159,7 @@ class _LoginScreenState extends State<LoginScreen> {
           Expanded(
             child: Text(
               _errorMessage!,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.ibmPlexSansArabic(
                 color: Colors.redAccent,
                 fontSize: 13,
                 fontWeight: FontWeight.w600,
@@ -180,46 +180,12 @@ class _LoginScreenState extends State<LoginScreen> {
         children: [
           const Spacer(flex: 2),
           
-          // Sela Premium Geometric Logo Header
+          // Sela brand logo (bundled asset)
           Center(
-            child: Container(
-              padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                border: Border.all(color: const Color(0xffC5A021).withOpacity(0.3), width: 1.5), // Official Sela Gold border
-                color: Colors.white,
-                boxShadow: [
-                  BoxShadow(
-                    color: const Color(0xff192A56).withOpacity(0.04),
-                    blurRadius: 20,
-                    spreadRadius: 2,
-                  ),
-                ],
-              ),
-              child: ClipOval(
-                child: Image.network(
-                  'https://graya.ly/public/uploads/logo.png', // Premium logo with colors
-                  width: 90,
-                  height: 90,
-                  fit: BoxFit.contain,
-                  loadingBuilder: (context, child, loadingProgress) {
-                    if (loadingProgress == null) return child;
-                    return Container(
-                      width: 90,
-                      height: 90,
-                      alignment: Alignment.center,
-                      child: const CircularProgressIndicator(color: Color(0xffC5A021)),
-                    );
-                  },
-                  errorBuilder: (context, error, stackTrace) {
-                    return const Icon(
-                      Icons.school_rounded,
-                      size: 70,
-                      color: Color(0xff192A56),
-                    );
-                  },
-                ),
-              ),
+            child: Image.asset(
+              'assets/images/logo.png',
+              width: 200,
+              fit: BoxFit.contain,
             ),
           ),
           const SizedBox(height: 24),
@@ -227,17 +193,17 @@ class _LoginScreenState extends State<LoginScreen> {
           // App title
           Text(
             AppTitles.loginWelcomeTitle,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.ibmPlexSansArabic(
               fontSize: 24,
               fontWeight: FontWeight.w900,
-              color: const Color(0xff192A56),
+              color: const Color(0xff0F5161),
             ),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 8),
           Text(
             AppTitles.loginWelcomeSubtitle,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.ibmPlexSansArabic(
               fontSize: 14,
               color: const Color(0xff64748b),
               fontWeight: FontWeight.w600,
@@ -260,7 +226,7 @@ class _LoginScreenState extends State<LoginScreen> {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(24),
               side: const BorderSide(
-                color: Color(0xffe2e8f0),
+                color: Color(0xffDCE6E4),
                 width: 1.2,
               ),
             ),
@@ -271,19 +237,19 @@ class _LoginScreenState extends State<LoginScreen> {
                   // Username field
                   TextFormField(
                     controller: _usernameController,
-                    style: const TextStyle(color: Color(0xff192A56), fontSize: 15),
+                    style: const TextStyle(color: Color(0xff0F5161), fontSize: 15),
                     keyboardType: TextInputType.text,
                     textDirection: TextDirection.rtl,
                     decoration: InputDecoration(
                       filled: false,
                       labelText: AppTitles.loginUsernameHint,
-                      labelStyle: GoogleFonts.cairo(color: const Color(0xff64748b), fontSize: 13),
-                      prefixIcon: const Icon(Icons.person_outline_rounded, color: Color(0xffC5A021)),
+                      labelStyle: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff64748b), fontSize: 13),
+                      prefixIcon: const Icon(Icons.person_outline_rounded, color: Color(0xffB49C27)),
                       enabledBorder: const UnderlineInputBorder(
-                        borderSide: BorderSide(color: Color(0xffe2e8f0), width: 1.5),
+                        borderSide: BorderSide(color: Color(0xffDCE6E4), width: 1.5),
                       ),
                       focusedBorder: const UnderlineInputBorder(
-                        borderSide: BorderSide(color: Color(0xffC5A021), width: 2.2),
+                        borderSide: BorderSide(color: Color(0xffB49C27), width: 2.2),
                       ),
                     ),
                     validator: (value) {
@@ -299,13 +265,13 @@ class _LoginScreenState extends State<LoginScreen> {
                   TextFormField(
                     controller: _passwordController,
                     obscureText: _obscurePassword,
-                    style: const TextStyle(color: Color(0xff192A56), fontSize: 15),
+                    style: const TextStyle(color: Color(0xff0F5161), fontSize: 15),
                     textDirection: TextDirection.rtl,
                     decoration: InputDecoration(
                       filled: false,
                       labelText: AppTitles.loginPasswordHint,
-                      labelStyle: GoogleFonts.cairo(color: const Color(0xff64748b), fontSize: 13),
-                      prefixIcon: const Icon(Icons.lock_outline_rounded, color: Color(0xffC5A021)),
+                      labelStyle: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff64748b), fontSize: 13),
+                      prefixIcon: const Icon(Icons.lock_outline_rounded, color: Color(0xffB49C27)),
                       suffixIcon: IconButton(
                         icon: Icon(
                           _obscurePassword ? Icons.visibility_off_outlined : Icons.visibility_outlined,
@@ -318,10 +284,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         },
                       ),
                       enabledBorder: const UnderlineInputBorder(
-                        borderSide: BorderSide(color: Color(0xffe2e8f0), width: 1.5),
+                        borderSide: BorderSide(color: Color(0xffDCE6E4), width: 1.5),
                       ),
                       focusedBorder: const UnderlineInputBorder(
-                        borderSide: BorderSide(color: Color(0xffC5A021), width: 2.2),
+                        borderSide: BorderSide(color: Color(0xffB49C27), width: 2.2),
                       ),
                     ),
                     validator: (value) {
@@ -341,7 +307,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ElevatedButton(
             onPressed: _isLoading ? null : _handleLogin,
             style: ElevatedButton.styleFrom(
-              backgroundColor: const Color(0xff192A56), // Official Nile Blue
+              backgroundColor: const Color(0xff0F5161), // Brand teal
               foregroundColor: Colors.white,
               elevation: 0,
               padding: const EdgeInsets.symmetric(vertical: 16),
@@ -360,7 +326,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   )
                 : Text(
                     AppTitles.loginBtnText,
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.ibmPlexSansArabic(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                     ),
@@ -372,7 +338,7 @@ class _LoginScreenState extends State<LoginScreen> {
           // Copywrite metadata
           Text(
             'جميع الحقوق محفوظة © ${DateTime.now().year} منصة صلة',
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.ibmPlexSansArabic(
               color: const Color(0xff94a3b8),
               fontSize: 11,
             ),
@@ -396,13 +362,13 @@ class _LoginScreenState extends State<LoginScreen> {
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: const Color(0xffc5a021).withOpacity(0.3), width: 1.5),
-              color: const Color(0xffFFF7ED),
+              border: Border.all(color: const Color(0xffB49C27).withOpacity(0.3), width: 1.5),
+              color: const Color(0xffF8F3E1),
             ),
             child: const Icon(
               Icons.shield_outlined,
               size: 72,
-              color: Color(0xffc5a021),
+              color: Color(0xffB49C27),
             ),
           ),
         ),
@@ -410,17 +376,17 @@ class _LoginScreenState extends State<LoginScreen> {
         
         Text(
           'التحقق من الهوية',
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.ibmPlexSansArabic(
             fontSize: 24,
             fontWeight: FontWeight.w900,
-            color: const Color(0xff192A56),
+            color: const Color(0xff0F5161),
           ),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 8),
         Text(
           'لحماية حسابك، يرجى اختيار وسيلة استلام رمز التحقق (OTP):',
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.ibmPlexSansArabic(
             fontSize: 13,
             color: const Color(0xff64748b),
           ),
@@ -440,7 +406,7 @@ class _LoginScreenState extends State<LoginScreen> {
           color: Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
-            side: const BorderSide(color: Color(0xffe2e8f0), width: 1.2),
+            side: const BorderSide(color: Color(0xffDCE6E4), width: 1.2),
           ),
           child: Padding(
             padding: const EdgeInsets.all(20),
@@ -458,13 +424,13 @@ class _LoginScreenState extends State<LoginScreen> {
                     padding: const EdgeInsets.all(16),
                     decoration: BoxDecoration(
                       color: _selectedMethod == 'whatsapp' 
-                          ? const Color(0xff192A56).withOpacity(0.05)
+                          ? const Color(0xff0F5161).withOpacity(0.05)
                           : Colors.transparent,
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
                         color: _selectedMethod == 'whatsapp' 
-                            ? const Color(0xffc5a021) 
-                            : const Color(0xffe2e8f0),
+                            ? const Color(0xffB49C27) 
+                            : const Color(0xffDCE6E4),
                         width: 2,
                       ),
                     ),
@@ -491,8 +457,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               children: [
                                 Text(
                                   'واتساب (WhatsApp)',
-                                  style: GoogleFonts.cairo(
-                                    color: const Color(0xff192A56),
+                                  style: GoogleFonts.ibmPlexSansArabic(
+                                    color: const Color(0xff0F5161),
                                     fontSize: 13,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -512,7 +478,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         if (_selectedMethod == 'whatsapp')
                           const Icon(
                             Icons.check_circle_rounded,
-                            color: Color(0xffc5a021),
+                            color: Color(0xffB49C27),
                             size: 20,
                           ),
                       ],
@@ -534,13 +500,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
                         color: _selectedMethod == 'email' 
-                            ? const Color(0xff192A56).withOpacity(0.05)
+                            ? const Color(0xff0F5161).withOpacity(0.05)
                             : Colors.transparent,
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
                           color: _selectedMethod == 'email' 
-                              ? const Color(0xffc5a021) 
-                              : const Color(0xffe2e8f0),
+                              ? const Color(0xffB49C27) 
+                              : const Color(0xffDCE6E4),
                           width: 2,
                         ),
                       ),
@@ -553,11 +519,11 @@ class _LoginScreenState extends State<LoginScreen> {
                                 padding: const EdgeInsets.all(8),
                                 decoration: const BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: Color(0xffEFF6FF),
+                                  color: Color(0xffE3EFEF),
                                 ),
                                 child: const Icon(
                                   Icons.alternate_email_rounded,
-                                  color: Color(0xff1E40AF),
+                                  color: Color(0xff0F5161),
                                   size: 24,
                                 ),
                               ),
@@ -567,8 +533,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                 children: [
                                   Text(
                                     'البريد الإلكتروني',
-                                    style: GoogleFonts.cairo(
-                                      color: const Color(0xff192A56),
+                                    style: GoogleFonts.ibmPlexSansArabic(
+                                      color: const Color(0xff0F5161),
                                       fontSize: 13,
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -588,7 +554,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           if (_selectedMethod == 'email')
                             const Icon(
                               Icons.check_circle_rounded,
-                              color: Color(0xffc5a021),
+                              color: Color(0xffB49C27),
                               size: 20,
                             ),
                         ],
@@ -606,7 +572,7 @@ class _LoginScreenState extends State<LoginScreen> {
         ElevatedButton(
           onPressed: _isLoading ? null : _handleSendOtp,
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xff192A56),
+            backgroundColor: const Color(0xff0F5161),
             foregroundColor: Colors.white,
             elevation: 0,
             padding: const EdgeInsets.symmetric(vertical: 16),
@@ -625,7 +591,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 )
               : Text(
                   'إرسال رمز التحقق',
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.ibmPlexSansArabic(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
@@ -643,7 +609,7 @@ class _LoginScreenState extends State<LoginScreen> {
           },
           child: Text(
             'تراجع لتسجيل الدخول',
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.ibmPlexSansArabic(
               color: const Color(0xff64748b),
               fontSize: 13,
               fontWeight: FontWeight.bold,
@@ -666,13 +632,13 @@ class _LoginScreenState extends State<LoginScreen> {
             padding: const EdgeInsets.all(18),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: const Color(0xffc5a021).withOpacity(0.3), width: 1.5),
-              color: const Color(0xffFFF7ED),
+              border: Border.all(color: const Color(0xffB49C27).withOpacity(0.3), width: 1.5),
+              color: const Color(0xffF8F3E1),
             ),
             child: const Icon(
               Icons.lock_clock_rounded,
               size: 72,
-              color: Color(0xffc5a021),
+              color: Color(0xffB49C27),
             ),
           ),
         ),
@@ -680,17 +646,17 @@ class _LoginScreenState extends State<LoginScreen> {
         
         Text(
           'أدخل رمز الأمان',
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.ibmPlexSansArabic(
             fontSize: 24,
             fontWeight: FontWeight.w900,
-            color: const Color(0xff192A56),
+            color: const Color(0xff0F5161),
           ),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 8),
         Text(
           'يرجى كتابة رمز التحقق المكون من 6 أرقام المرسل إلى ${_selectedMethod == 'whatsapp' ? 'الواتساب' : 'البريد الإلكتروني'}:',
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.ibmPlexSansArabic(
             fontSize: 13,
             color: const Color(0xff64748b),
           ),
@@ -710,7 +676,7 @@ class _LoginScreenState extends State<LoginScreen> {
           color: Colors.white,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(24),
-            side: const BorderSide(color: Color(0xffe2e8f0), width: 1.2),
+            side: const BorderSide(color: Color(0xffDCE6E4), width: 1.2),
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: 24, horizontal: 20),
@@ -719,7 +685,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 TextField(
                   controller: _otpController,
                   style: const TextStyle(
-                    color: Color(0xff192A56),
+                    color: Color(0xff0F5161),
                     fontSize: 24,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 8,
@@ -733,10 +699,10 @@ class _LoginScreenState extends State<LoginScreen> {
                     hintText: '000000',
                     hintStyle: const TextStyle(color: Color(0xffcbd5e1), letterSpacing: 8),
                     enabledBorder: const UnderlineInputBorder(
-                      borderSide: BorderSide(color: Color(0xffe2e8f0), width: 1.5),
+                      borderSide: BorderSide(color: Color(0xffDCE6E4), width: 1.5),
                     ),
                     focusedBorder: const UnderlineInputBorder(
-                      borderSide: BorderSide(color: Color(0xffc5a021), width: 2.5),
+                      borderSide: BorderSide(color: Color(0xffB49C27), width: 2.5),
                     ),
                   ),
                 ),
@@ -750,7 +716,7 @@ class _LoginScreenState extends State<LoginScreen> {
         ElevatedButton(
           onPressed: _isLoading ? null : _handleVerifyOtp,
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xff192A56),
+            backgroundColor: const Color(0xff0F5161),
             foregroundColor: Colors.white,
             elevation: 0,
             padding: const EdgeInsets.symmetric(vertical: 16),
@@ -769,7 +735,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 )
               : Text(
                   'تحقق ودخول',
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.ibmPlexSansArabic(
                     fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
@@ -785,8 +751,8 @@ class _LoginScreenState extends State<LoginScreen> {
               onPressed: _isLoading ? null : _handleSendOtp,
               child: Text(
                 'إعادة إرسال الرمز',
-                style: GoogleFonts.cairo(
-                  color: const Color(0xffc5a021),
+                style: GoogleFonts.ibmPlexSansArabic(
+                  color: const Color(0xffB49C27),
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
                 ),
@@ -801,7 +767,7 @@ class _LoginScreenState extends State<LoginScreen> {
               },
               child: Text(
                 'تغيير وسيلة الاستلام',
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.ibmPlexSansArabic(
                   color: const Color(0xff64748b),
                   fontSize: 12,
                   fontWeight: FontWeight.bold,
@@ -821,7 +787,7 @@ class _LoginScreenState extends State<LoginScreen> {
           },
           child: Text(
             'تراجع لتسجيل الدخول',
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.ibmPlexSansArabic(
               color: const Color(0xff64748b),
               fontSize: 13,
               fontWeight: FontWeight.bold,
@@ -837,7 +803,7 @@ class _LoginScreenState extends State<LoginScreen> {
     final size = MediaQuery.of(context).size;
 
     return Scaffold(
-      backgroundColor: const Color(0xfff8fafc), // Soft premium light theme background
+      backgroundColor: const Color(0xffEEF3F2), // Soft premium light theme background
       body: SafeArea(
           child: SingleChildScrollView(
             padding: const EdgeInsets.symmetric(horizontal: 28),

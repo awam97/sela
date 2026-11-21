@@ -132,7 +132,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
           SnackBar(
             content: Text(
               'تعذر فتح رابط الفاتورة للطباعة',
-              style: GoogleFonts.cairo(color: Colors.white),
+              style: GoogleFonts.ibmPlexSansArabic(color: Colors.white),
               textAlign: TextAlign.right,
             ),
             backgroundColor: Colors.redAccent,
@@ -143,7 +143,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
   }
 
   void _showInvoiceDetails(dynamic inv) {
-    final primaryColor = const Color(0xff192A56);
+    final primaryColor = const Color(0xff0F5161);
 
     double amount = double.tryParse(inv['amount']?.toString() ?? '0') ?? 0.0;
     double paid = double.tryParse(inv['amount_paid']?.toString() ?? '0') ?? 0.0;
@@ -195,7 +195,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                 children: [
                   Text(
                     'تفاصيل الفاتورة #${inv['invoice_id']}',
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.ibmPlexSansArabic(
                       fontSize: 18,
                       fontWeight: FontWeight.w900,
                       color: primaryColor,
@@ -228,9 +228,9 @@ class _FinanceScreenState extends State<FinanceScreen> {
               
               Container(
                 decoration: BoxDecoration(
-                  color: const Color(0xfff8fafc),
+                  color: const Color(0xffEEF3F2),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: const Color(0xffe2e8f0), width: 1.2),
+                  border: Border.all(color: const Color(0xffDCE6E4), width: 1.2),
                 ),
                 padding: const EdgeInsets.all(18),
                 child: Column(
@@ -256,7 +256,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                   icon: const Icon(Icons.picture_as_pdf_rounded, color: Colors.white),
                   label: Text(
                     'طباعة / تحميل الفاتورة (PDF)',
-                    style: GoogleFonts.cairo(fontSize: 15, fontWeight: FontWeight.bold),
+                    style: GoogleFonts.ibmPlexSansArabic(fontSize: 15, fontWeight: FontWeight.bold),
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: primaryColor,
@@ -286,7 +286,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
           const SizedBox(width: 10),
           Text(
             label,
-            style: GoogleFonts.cairo(
+            style: GoogleFonts.ibmPlexSansArabic(
               fontSize: 13,
               fontWeight: FontWeight.bold,
               color: const Color(0xff64748b),
@@ -296,7 +296,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
           Expanded(
             child: Text(
               val,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.ibmPlexSansArabic(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
                 color: textValColor ?? const Color(0xff1e293b),
@@ -315,7 +315,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
       children: [
         Text(
           label,
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.ibmPlexSansArabic(
             fontSize: 13,
             fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
             color: const Color(0xff1e293b),
@@ -323,7 +323,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
         ),
         Text(
           '${val.toStringAsFixed(2)} د.ل',
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.ibmPlexSansArabic(
             fontSize: isBold ? 15 : 13,
             fontWeight: FontWeight.w900,
             color: color,
@@ -336,15 +336,15 @@ class _FinanceScreenState extends State<FinanceScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = const Color(0xff192A56);
-    final goldAccentColor = const Color(0xffC5A021);
+    final primaryColor = const Color(0xff0F5161);
+    final goldAccentColor = const Color(0xffB49C27);
 
     return Scaffold(
-      backgroundColor: const Color(0xfff8fafc),
+      backgroundColor: const Color(0xffEEF3F2),
       appBar: AppBar(
         title: Text(
           AppTitles.finance,
-          style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
         ),
         centerTitle: true,
         elevation: 0,
@@ -353,7 +353,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
         iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: Color(0xff192A56)))
+          ? const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)))
           : RefreshIndicator(
               onRefresh: _fetchFinanceData,
               color: primaryColor,
@@ -384,7 +384,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                             children: [
                               Text(
                                 'الخلاصة المالية للمدرسة',
-                                style: GoogleFonts.cairo(
+                                style: GoogleFonts.ibmPlexSansArabic(
                                   fontSize: 14,
                                   fontWeight: FontWeight.bold,
                                   color: primaryColor,
@@ -398,7 +398,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                                 ),
                                 child: Text(
                                   '${_invoices.length} فاتورة',
-                                  style: GoogleFonts.cairo(
+                                  style: GoogleFonts.ibmPlexSansArabic(
                                     fontSize: 11,
                                     fontWeight: FontWeight.bold,
                                     color: primaryColor,
@@ -417,7 +417,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                                   primaryColor,
                                 ),
                               ),
-                              Container(height: 40, width: 1, color: const Color(0xffe2e8f0)),
+                              Container(height: 40, width: 1, color: const Color(0xffDCE6E4)),
                               Expanded(
                                 child: _buildSummaryItem(
                                   AppTitles.lblTotalPaid,
@@ -425,7 +425,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                                   const Color(0xff16a34a),
                                 ),
                               ),
-                              Container(height: 40, width: 1, color: const Color(0xffe2e8f0)),
+                              Container(height: 40, width: 1, color: const Color(0xffDCE6E4)),
                               Expanded(
                                 child: _buildSummaryItem(
                                   AppTitles.lblRemainingBalance,
@@ -443,10 +443,10 @@ class _FinanceScreenState extends State<FinanceScreen> {
                     TextField(
                       controller: _searchController,
                       textAlign: TextAlign.right,
-                      style: GoogleFonts.cairo(fontSize: 14, fontWeight: FontWeight.bold, color: primaryColor),
+                      style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, fontWeight: FontWeight.bold, color: primaryColor),
                       decoration: InputDecoration(
                         hintText: AppTitles.lblSearchStudent,
-                        hintStyle: GoogleFonts.cairo(fontSize: 13, color: const Color(0xff94a3b8)),
+                        hintStyle: GoogleFonts.ibmPlexSansArabic(fontSize: 13, color: const Color(0xff94a3b8)),
                         prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff94a3b8)),
                         suffixIcon: _searchController.text.isNotEmpty
                             ? IconButton(
@@ -461,7 +461,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                         fillColor: Colors.white,
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
-                          borderSide: const BorderSide(color: Color(0xffe2e8f0), width: 1.2),
+                          borderSide: const BorderSide(color: Color(0xffDCE6E4), width: 1.2),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
@@ -476,7 +476,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                       children: [
                         Text(
                           'سجل الفواتير والعمليات',
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.ibmPlexSansArabic(
                             fontSize: 16,
                             fontWeight: FontWeight.bold,
                             color: primaryColor,
@@ -484,7 +484,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                         ),
                         Text(
                           'عرض ${_filteredInvoices.length} من ${_invoices.length}',
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.ibmPlexSansArabic(
                             fontSize: 12,
                             color: const Color(0xff64748b),
                             fontWeight: FontWeight.bold,
@@ -504,7 +504,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                         ),
                         child: Text(
                           _errorMessage!,
-                          style: GoogleFonts.cairo(color: Colors.amber.shade900, fontSize: 13),
+                          style: GoogleFonts.ibmPlexSansArabic(color: Colors.amber.shade900, fontSize: 13),
                           textAlign: TextAlign.center,
                         ),
                       ),
@@ -517,7 +517,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                             const SizedBox(height: 12),
                             Text(
                               'لا توجد فواتير مطابقة لعملية البحث',
-                              style: GoogleFonts.cairo(
+                              style: GoogleFonts.ibmPlexSansArabic(
                                 fontSize: 14,
                                 color: const Color(0xff64748b),
                                 fontWeight: FontWeight.bold,
@@ -556,7 +556,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
       children: [
         Text(
           label,
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.ibmPlexSansArabic(
             fontSize: 11,
             fontWeight: FontWeight.bold,
             color: const Color(0xff64748b),
@@ -565,7 +565,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
         const SizedBox(height: 4),
         Text(
           '${val.toStringAsFixed(1)} د.ل',
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.ibmPlexSansArabic(
             fontSize: 15,
             fontWeight: FontWeight.w900,
             color: color,
@@ -601,7 +601,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
       margin: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(color: Color(0xffe2e8f0), width: 1.2),
+        side: const BorderSide(color: Color(0xffDCE6E4), width: 1.2),
       ),
       child: Container(
         padding: const EdgeInsets.all(18),
@@ -614,7 +614,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                 Expanded(
                   child: Text(
                     inv['student_name'] ?? 'طالب غير محدد',
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.ibmPlexSansArabic(
                       fontSize: 15,
                       fontWeight: FontWeight.w900,
                       color: primaryColor,
@@ -632,7 +632,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                   ),
                   child: Text(
                     statusText,
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.ibmPlexSansArabic(
                       fontSize: 11,
                       fontWeight: FontWeight.bold,
                       color: statusColor,
@@ -645,7 +645,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
             
             Text(
               inv['title'] ?? 'تفاصيل الفاتورة',
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.ibmPlexSansArabic(
                 fontSize: 13,
                 fontWeight: FontWeight.bold,
                 color: const Color(0xff334155),
@@ -655,7 +655,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
               const SizedBox(height: 4),
               Text(
                 inv['description'].toString(),
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.ibmPlexSansArabic(
                   fontSize: 12,
                   color: const Color(0xff64748b),
                 ),
@@ -674,7 +674,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                   children: [
                     Text(
                       'المطالبة: ${amount.toStringAsFixed(1)} د.ل',
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.ibmPlexSansArabic(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                         color: const Color(0xff64748b),
@@ -683,7 +683,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                     ),
                     Text(
                       'المدفوع: ${paid.toStringAsFixed(1)} د.ل',
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.ibmPlexSansArabic(
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
                         color: const Color(0xff16a34a),
@@ -697,7 +697,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                   children: [
                     Text(
                       'المتبقي المستحق',
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.ibmPlexSansArabic(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
                         color: const Color(0xff94a3b8),
@@ -705,7 +705,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                     ),
                     Text(
                       '${due.toStringAsFixed(1)} د.ل',
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.ibmPlexSansArabic(
                         fontSize: 16,
                         fontWeight: FontWeight.w900,
                         color: due <= 0 ? const Color(0xff16a34a) : const Color(0xffdc2626),
@@ -723,7 +723,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
               children: [
                 Text(
                   'التاريخ: ${_formatDate(inv['creation_timestamp'] ?? inv['payment_timestamp'])}',
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.ibmPlexSansArabic(
                     fontSize: 11,
                     color: const Color(0xff94a3b8),
                     fontWeight: FontWeight.bold,
@@ -732,7 +732,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
                 if (inv['payment_method'] != null && inv['payment_method'].toString().isNotEmpty)
                   Text(
                     'طريقة الدفع: ${inv['payment_method']}',
-                    style: GoogleFonts.cairo(
+                    style: GoogleFonts.ibmPlexSansArabic(
                       fontSize: 11,
                       color: const Color(0xff94a3b8),
                       fontWeight: FontWeight.bold,

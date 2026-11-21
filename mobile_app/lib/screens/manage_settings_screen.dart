@@ -129,7 +129,7 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
       if (result['status'] == 'success') {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(result['message'] ?? 'تم حفظ إعدادات النظام بنجاح', style: GoogleFonts.cairo()),
+            content: Text(result['message'] ?? 'تم حفظ إعدادات النظام بنجاح', style: GoogleFonts.ibmPlexSansArabic()),
             backgroundColor: Colors.green,
           ),
         );
@@ -137,7 +137,7 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text(result['message'] ?? 'فشل حفظ الإعدادات', style: GoogleFonts.cairo()),
+            content: Text(result['message'] ?? 'فشل حفظ الإعدادات', style: GoogleFonts.ibmPlexSansArabic()),
             backgroundColor: Colors.redAccent,
           ),
         );
@@ -157,15 +157,15 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
       appBar: AppBar(
         title: Text(
           'إعدادات النظام العامة',
-          style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
         ),
         centerTitle: true,
-        backgroundColor: const Color(0xff192A56),
+        backgroundColor: const Color(0xff0F5161),
         foregroundColor: Colors.white,
         elevation: 0,
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: Color(0xff192A56)))
+          ? const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)))
           : _errorMessage != null
               ? Center(
                   child: Padding(
@@ -177,16 +177,16 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
                         const SizedBox(height: 16),
                         Text(
                           _errorMessage!,
-                          style: GoogleFonts.cairo(fontSize: 14, color: Colors.grey.shade700),
+                          style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, color: Colors.grey.shade700),
                           textAlign: TextAlign.center,
                         ),
                         const SizedBox(height: 20),
                         ElevatedButton.icon(
                           onPressed: _fetchSettings,
                           icon: const Icon(Icons.refresh_rounded),
-                          label: Text('إعادة المحاولة', style: GoogleFonts.cairo(fontWeight: FontWeight.bold)),
+                          label: Text('إعادة المحاولة', style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold)),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xff192A56),
+                            backgroundColor: const Color(0xff0F5161),
                             foregroundColor: Colors.white,
                           ),
                         ),
@@ -203,13 +203,13 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
                           Container(
                             padding: const EdgeInsets.all(16),
                             decoration: BoxDecoration(
-                              color: const Color(0xffC5A021).withOpacity(0.08),
+                              color: const Color(0xffB49C27).withOpacity(0.08),
                               borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: const Color(0xffC5A021).withOpacity(0.2), width: 1),
+                              border: Border.all(color: const Color(0xffB49C27).withOpacity(0.2), width: 1),
                             ),
                             child: Row(
                               children: [
-                                const Icon(Icons.security_rounded, color: Color(0xffC5A021), size: 28),
+                                const Icon(Icons.security_rounded, color: Color(0xffB49C27), size: 28),
                                 const SizedBox(width: 14),
                                 Expanded(
                                   child: Column(
@@ -217,11 +217,11 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
                                     children: [
                                       Text(
                                         'لوحة التحكم الإدارية',
-                                        style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 14, color: const Color(0xff192A56)),
+                                        style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 14, color: const Color(0xff0F5161)),
                                       ),
                                       Text(
                                         'تغيير هذه الإعدادات يؤثر مباشرة على عمل كافة التطبيقات ومواقع الويب التابعة للمنصة.',
-                                        style: GoogleFonts.cairo(fontSize: 11, color: Colors.grey.shade700),
+                                        style: GoogleFonts.ibmPlexSansArabic(fontSize: 11, color: Colors.grey.shade700),
                                       ),
                                     ],
                                   ),
@@ -253,16 +253,16 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
                                   children: [
                                     Text(
                                       title,
-                                      style: GoogleFonts.cairo(
+                                      style: GoogleFonts.ibmPlexSansArabic(
                                         fontSize: 15,
                                         fontWeight: FontWeight.bold,
-                                        color: const Color(0xff192A56),
+                                        color: const Color(0xff0F5161),
                                       ),
                                     ),
                                     const SizedBox(height: 4),
                                     Text(
                                       desc,
-                                      style: GoogleFonts.cairo(fontSize: 11.5, color: Colors.grey.shade600),
+                                      style: GoogleFonts.ibmPlexSansArabic(fontSize: 11.5, color: Colors.grey.shade600),
                                     ),
                                     const SizedBox(height: 14),
                                     if (type == 'switch')
@@ -271,7 +271,7 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
                                         children: [
                                           Text(
                                             _switches[key] == true ? 'نشط ومفعل حالياً' : 'معطل ومغلق حالياً',
-                                            style: GoogleFonts.cairo(
+                                            style: GoogleFonts.ibmPlexSansArabic(
                                               fontSize: 13,
                                               fontWeight: FontWeight.bold,
                                               color: _switches[key] == true ? Colors.green : Colors.grey,
@@ -279,7 +279,7 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
                                           ),
                                           Switch.adaptive(
                                             value: _switches[key] ?? false,
-                                            activeColor: const Color(0xff192A56),
+                                            activeColor: const Color(0xff0F5161),
                                             onChanged: (val) {
                                               setState(() {
                                                 _switches[key] = val;
@@ -298,11 +298,11 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
                                           ),
                                           focusedBorder: OutlineInputBorder(
                                             borderRadius: BorderRadius.circular(14),
-                                            borderSide: const BorderSide(color: Color(0xffC5A021), width: 1.5),
+                                            borderSide: const BorderSide(color: Color(0xffB49C27), width: 1.5),
                                           ),
                                           contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                                         ),
-                                        style: GoogleFonts.cairo(),
+                                        style: GoogleFonts.ibmPlexSansArabic(),
                                       ),
                                   ],
                                 ),
@@ -320,7 +320,7 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
                         child: ElevatedButton(
                           onPressed: _isSaving ? null : _saveSettings,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: const Color(0xff192A56),
+                            backgroundColor: const Color(0xff0F5161),
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                             elevation: 2,
@@ -329,7 +329,7 @@ class _ManageSettingsScreenState extends State<ManageSettingsScreen> {
                               ? const CircularProgressIndicator(color: Colors.white)
                               : Text(
                                   'حفظ جميع التعديلات',
-                                  style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 16),
+                                  style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 16),
                                 ),
                         ),
                       ),

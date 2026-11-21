@@ -65,7 +65,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xff192A56), // Nile Blue (Official Brand Color)
+      backgroundColor: const Color(0xff0F5161), // Brand teal (official brand color)
       body: Stack(
         children: [
           // Elegant decorative subtle top/bottom glowing circles
@@ -77,7 +77,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
               height: 300,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: const Color(0xffC5A021).withOpacity(0.05), // Soft Gold Glow
+                color: const Color(0xffB49C27).withOpacity(0.05), // Soft Gold Glow
               ),
             ),
           ),
@@ -103,51 +103,18 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // Premium White Logo from Nile Blue Server
-                    Container(
-                      padding: const EdgeInsets.all(24),
-                      decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.05),
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          color: const Color(0xffC5A021).withOpacity(0.2), // Gold Highlight border
-                          width: 2,
-                        ),
-                      ),
-                      child: ClipOval(
-                        child: Image.network(
-                          'https://graya.ly/public/uploads/logo_white.png',
-                          width: 130,
-                          height: 130,
-                          fit: BoxFit.contain,
-                          loadingBuilder: (context, child, loadingProgress) {
-                            if (loadingProgress == null) return child;
-                            return Container(
-                              width: 130,
-                              height: 130,
-                              alignment: Alignment.center,
-                              child: const CircularProgressIndicator(
-                                color: Color(0xffC5A021),
-                              ),
-                            );
-                          },
-                          errorBuilder: (context, error, stackTrace) {
-                            // High-quality fallback logo icon if network fails
-                            return const Icon(
-                              Icons.school_rounded,
-                              size: 100,
-                              color: Colors.white,
-                            );
-                          },
-                        ),
-                      ),
+                    // Sela white logo (bundled asset)
+                    Image.asset(
+                      'assets/images/logo_white.png',
+                      width: 220,
+                      fit: BoxFit.contain,
                     ),
                     const SizedBox(height: 28),
 
                     // App Title
                     Text(
                       'مَـنْـصَـة صِـلَـة',
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.ibmPlexSansArabic(
                         fontSize: 28,
                         fontWeight: FontWeight.w900,
                         color: Colors.white,
@@ -159,7 +126,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                     // System subtitle
                     Text(
                       'نظام إدارة المدارس والجمعيات الذكي',
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.ibmPlexSansArabic(
                         fontSize: 14,
                         color: Colors.white70,
                         fontWeight: FontWeight.w600,
@@ -184,13 +151,13 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                   height: 24,
                   child: CircularProgressIndicator(
                     strokeWidth: 2.5,
-                    valueColor: AlwaysStoppedAnimation<Color>(Color(0xffC5A021)), // Gold accent loading
+                    valueColor: AlwaysStoppedAnimation<Color>(Color(0xffB49C27)), // Gold accent loading
                   ),
                 ),
                 const SizedBox(height: 24),
                 Text(
                   'كل الحقوق محفوظة © منصة صلة',
-                  style: GoogleFonts.cairo(
+                  style: GoogleFonts.ibmPlexSansArabic(
                     color: Colors.white30,
                     fontSize: 11,
                     fontWeight: FontWeight.bold,

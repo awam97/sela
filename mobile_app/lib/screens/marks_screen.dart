@@ -12,8 +12,8 @@ class MarksScreen extends StatefulWidget {
 }
 
 class _MarksScreenState extends State<MarksScreen> {
-  final primaryColor = const Color(0xff192a56);
-  final accentColor = const Color(0xffc5a021);
+  final primaryColor = const Color(0xff0F5161);
+  final accentColor = const Color(0xffB49C27);
 
   bool _loadingOptions = true;
   bool _loadingStudents = false;
@@ -290,7 +290,7 @@ class _MarksScreenState extends State<MarksScreen> {
         SnackBar(
           content: Text(
             AppTitles.lblSuccessSave,
-            style: GoogleFonts.cairo(color: Colors.white, fontWeight: FontWeight.bold),
+            style: GoogleFonts.ibmPlexSansArabic(color: Colors.white, fontWeight: FontWeight.bold),
             textAlign: TextAlign.right,
           ),
           backgroundColor: const Color(0xff16a34a),
@@ -308,7 +308,7 @@ class _MarksScreenState extends State<MarksScreen> {
       SnackBar(
         content: Text(
           msg,
-          style: GoogleFonts.cairo(color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(color: Colors.white),
           textAlign: TextAlign.right,
         ),
         backgroundColor: Colors.redAccent,
@@ -348,11 +348,11 @@ class _MarksScreenState extends State<MarksScreen> {
     }).toList();
 
     return Scaffold(
-      backgroundColor: const Color(0xfff8fafc),
+      backgroundColor: const Color(0xffEEF3F2),
       appBar: AppBar(
         title: Text(
           AppTitles.marks,
-          style: GoogleFonts.cairo(fontWeight: FontWeight.w900, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.w900, color: Colors.white),
         ),
         centerTitle: true,
         backgroundColor: primaryColor,
@@ -362,7 +362,7 @@ class _MarksScreenState extends State<MarksScreen> {
       body: _loadingOptions
           ? const Center(
               child: CircularProgressIndicator(
-                valueColor: AlwaysStoppedAnimation<Color>(Color(0xff192a56)),
+                valueColor: AlwaysStoppedAnimation<Color>(Color(0xff0F5161)),
               ),
             )
           : Column(
@@ -395,7 +395,7 @@ class _MarksScreenState extends State<MarksScreen> {
                                 children: [
                                   Text(
                                     'تصفية خيارات الرصد',
-                                    style: GoogleFonts.cairo(
+                                    style: GoogleFonts.ibmPlexSansArabic(
                                       fontSize: 16,
                                       fontWeight: FontWeight.w900,
                                       color: primaryColor,
@@ -501,7 +501,7 @@ class _MarksScreenState extends State<MarksScreen> {
                                     children: [
                                       Text(
                                         'خيارات الرصد المحددة',
-                                        style: GoogleFonts.cairo(
+                                        style: GoogleFonts.ibmPlexSansArabic(
                                           fontSize: 11,
                                           fontWeight: FontWeight.bold,
                                           color: const Color(0xff64748b),
@@ -509,7 +509,7 @@ class _MarksScreenState extends State<MarksScreen> {
                                       ),
                                       Text(
                                         '${_getSelectedClassName()} - ${_getSelectedSectionName()} | ${_getSelectedSubjectName()}',
-                                        style: GoogleFonts.cairo(
+                                        style: GoogleFonts.ibmPlexSansArabic(
                                           fontSize: 13,
                                           fontWeight: FontWeight.bold,
                                           color: primaryColor,
@@ -540,7 +540,7 @@ class _MarksScreenState extends State<MarksScreen> {
                       children: [
                         Text(
                           'قائمة الطلاب المستهدفين',
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.ibmPlexSansArabic(
                             fontSize: 15,
                             fontWeight: FontWeight.w900,
                             color: primaryColor,
@@ -548,7 +548,7 @@ class _MarksScreenState extends State<MarksScreen> {
                         ),
                         Text(
                           'عدد الطلاب: ${filteredStudentList.length}',
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.ibmPlexSansArabic(
                             fontSize: 13,
                             color: const Color(0xff64748b),
                             fontWeight: FontWeight.bold,
@@ -567,21 +567,21 @@ class _MarksScreenState extends State<MarksScreen> {
                           _searchQuery = val;
                         });
                       },
-                      style: GoogleFonts.cairo(fontSize: 14),
+                      style: GoogleFonts.ibmPlexSansArabic(fontSize: 14),
                       decoration: InputDecoration(
                         filled: true,
                         fillColor: Colors.white,
                         hintText: 'ابحث عن اسم الطالب...',
-                        hintStyle: GoogleFonts.cairo(color: const Color(0xff94a3b8), fontSize: 13),
+                        hintStyle: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff94a3b8), fontSize: 13),
                         contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                         prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff64748b)),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
-                          borderSide: const BorderSide(color: Color(0xffe2e8f0), width: 1.2),
+                          borderSide: const BorderSide(color: Color(0xffDCE6E4), width: 1.2),
                         ),
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
-                          borderSide: const BorderSide(color: Color(0xffe2e8f0), width: 1.2),
+                          borderSide: const BorderSide(color: Color(0xffDCE6E4), width: 1.2),
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(16),
@@ -598,7 +598,7 @@ class _MarksScreenState extends State<MarksScreen> {
                   child: _loadingStudents
                       ? const Center(
                           child: CircularProgressIndicator(
-                            valueColor: AlwaysStoppedAnimation<Color>(Color(0xff192a56)),
+                            valueColor: AlwaysStoppedAnimation<Color>(Color(0xff0F5161)),
                           ),
                         )
                       : (_selectedClassId == null ||
@@ -612,7 +612,7 @@ class _MarksScreenState extends State<MarksScreen> {
                                   const SizedBox(height: 16),
                                   Text(
                                     'يرجى تحديد الصف، الفصل، والمادة للبدء',
-                                    style: GoogleFonts.cairo(
+                                    style: GoogleFonts.ibmPlexSansArabic(
                                       fontSize: 15,
                                       color: const Color(0xff64748b),
                                       fontWeight: FontWeight.bold,
@@ -630,7 +630,7 @@ class _MarksScreenState extends State<MarksScreen> {
                                       const SizedBox(height: 16),
                                       Text(
                                         'لا يوجد طلاب مسجلين بالخيارات المحددة',
-                                        style: GoogleFonts.cairo(
+                                        style: GoogleFonts.ibmPlexSansArabic(
                                           fontSize: 15,
                                           color: const Color(0xff64748b),
                                           fontWeight: FontWeight.bold,
@@ -684,7 +684,7 @@ class _MarksScreenState extends State<MarksScreen> {
                       : const Icon(Icons.save_rounded, color: Colors.white),
                   label: Text(
                     _saving ? 'جاري الحفظ...' : AppTitles.lblSaveMarks,
-                    style: GoogleFonts.cairo(fontSize: 16, fontWeight: FontWeight.bold),
+                    style: GoogleFonts.ibmPlexSansArabic(fontSize: 16, fontWeight: FontWeight.bold),
                   ),
                   style: ElevatedButton.styleFrom(
                     backgroundColor: primaryColor,
@@ -713,7 +713,7 @@ class _MarksScreenState extends State<MarksScreen> {
       children: [
         Text(
           label,
-          style: GoogleFonts.cairo(
+          style: GoogleFonts.ibmPlexSansArabic(
             fontSize: 12,
             fontWeight: FontWeight.bold,
             color: const Color(0xff64748b),
@@ -722,7 +722,7 @@ class _MarksScreenState extends State<MarksScreen> {
         const SizedBox(height: 6),
         Container(
           decoration: BoxDecoration(
-            color: disabled ? const Color(0xfff1f5f9) : Colors.white,
+            color: disabled ? const Color(0xffE5EDEB) : Colors.white,
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: const Color(0xffcbd5e1), width: 1.1),
           ),
@@ -735,9 +735,9 @@ class _MarksScreenState extends State<MarksScreen> {
               isExpanded: true,
               hint: Text(
                 'اختر...',
-                style: GoogleFonts.cairo(fontSize: 13, color: const Color(0xff94a3b8)),
+                style: GoogleFonts.ibmPlexSansArabic(fontSize: 13, color: const Color(0xff94a3b8)),
               ),
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.ibmPlexSansArabic(
                 fontSize: 14,
                 color: primaryColor,
                 fontWeight: FontWeight.bold,
@@ -762,7 +762,7 @@ class _MarksScreenState extends State<MarksScreen> {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: const Color(0xffe2e8f0), width: 1.2),
+        border: Border.all(color: const Color(0xffDCE6E4), width: 1.2),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withOpacity(0.02),
@@ -792,7 +792,7 @@ class _MarksScreenState extends State<MarksScreen> {
                     children: [
                       Text(
                         student['student_name'] ?? '',
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.ibmPlexSansArabic(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
                           color: primaryColor,
@@ -800,7 +800,7 @@ class _MarksScreenState extends State<MarksScreen> {
                       ),
                       Text(
                         'ID: ${student['student_id'] ?? '-'}',
-                        style: GoogleFonts.cairo(
+                        style: GoogleFonts.ibmPlexSansArabic(
                           fontSize: 11,
                           color: const Color(0xff64748b),
                           fontWeight: FontWeight.bold,
@@ -824,11 +824,11 @@ class _MarksScreenState extends State<MarksScreen> {
                   children: [
                     Text(
                       'المجموع: ',
-                      style: GoogleFonts.cairo(fontSize: 12, color: const Color(0xff64748b), fontWeight: FontWeight.bold),
+                      style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, color: const Color(0xff64748b), fontWeight: FontWeight.bold),
                     ),
                     Text(
                       totalObtained.toStringAsFixed(totalObtained.truncateToDouble() == totalObtained ? 0 : 1),
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.ibmPlexSansArabic(
                         fontSize: 13,
                         color: primaryColor,
                         fontWeight: FontWeight.w900,
@@ -836,7 +836,7 @@ class _MarksScreenState extends State<MarksScreen> {
                     ),
                     Text(
                       ' / $totalPossible',
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.ibmPlexSansArabic(
                         fontSize: 12,
                         color: accentColor,
                         fontWeight: FontWeight.bold,
@@ -865,7 +865,7 @@ class _MarksScreenState extends State<MarksScreen> {
                   children: [
                     Text(
                       '$compName (الأقصى $maxMark)',
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.ibmPlexSansArabic(
                         fontSize: 11,
                         fontWeight: FontWeight.bold,
                         color: const Color(0xff64748b),
@@ -878,7 +878,7 @@ class _MarksScreenState extends State<MarksScreen> {
                     TextField(
                       controller: controller,
                       keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                      style: GoogleFonts.cairo(
+                      style: GoogleFonts.ibmPlexSansArabic(
                         fontSize: 13,
                         fontWeight: FontWeight.bold,
                         color: primaryColor,
@@ -890,10 +890,10 @@ class _MarksScreenState extends State<MarksScreen> {
                       },
                       decoration: InputDecoration(
                         filled: true,
-                        fillColor: const Color(0xfff1f5f9),
+                        fillColor: const Color(0xffE5EDEB),
                         contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
                         hintText: '-',
-                        hintStyle: GoogleFonts.cairo(color: const Color(0xff94a3b8)),
+                        hintStyle: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff94a3b8)),
                         border: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(10),
                           borderSide: BorderSide.none,
@@ -921,7 +921,7 @@ class _MarksScreenState extends State<MarksScreen> {
             children: [
               Text(
                 'ملاحظات / تعليق المعلم',
-                style: GoogleFonts.cairo(
+                style: GoogleFonts.ibmPlexSansArabic(
                   fontSize: 11,
                   fontWeight: FontWeight.bold,
                   color: const Color(0xff64748b),
@@ -931,13 +931,13 @@ class _MarksScreenState extends State<MarksScreen> {
               // Borderless comment input styled natively without wrapping bordered containers
               TextField(
                 controller: _commentControllers[sId],
-                style: GoogleFonts.cairo(fontSize: 13, color: primaryColor),
+                style: GoogleFonts.ibmPlexSansArabic(fontSize: 13, color: primaryColor),
                 decoration: InputDecoration(
                   filled: true,
-                  fillColor: const Color(0xfff1f5f9),
+                  fillColor: const Color(0xffE5EDEB),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
                   hintText: 'أضف تعليقاً على أداء الطالب هنا (اختياري)...',
-                  hintStyle: GoogleFonts.cairo(color: const Color(0xff94a3b8), fontSize: 11),
+                  hintStyle: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff94a3b8), fontSize: 11),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(10),
                     borderSide: BorderSide.none,

@@ -52,45 +52,45 @@ class SelaMobileApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
 
-      // Sela Premium Modern Design System (Official Nile Blue & Gold Accent)
+      // Sela Premium Modern Design System (Brand Teal #0F5161 & Gold #B49C27 on #EEF3F2)
       theme: ThemeData(
         useMaterial3: true,
-        primaryColor: const Color(0xff192A56),
-        scaffoldBackgroundColor: const Color(0xfff8fafc), // Premium soft white background
+        primaryColor: const Color(0xff0F5161),
+        scaffoldBackgroundColor: const Color(0xffEEF3F2), // Premium soft white background
         colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xff192A56),
-          primary: const Color(0xff192A56),
-          secondary: const Color(0xffC5A021),
+          seedColor: const Color(0xff0F5161),
+          primary: const Color(0xff0F5161),
+          secondary: const Color(0xffB49C27),
           surface: Colors.white,
-          background: const Color(0xfff8fafc),
+          background: const Color(0xffEEF3F2),
         ),
         
-        // Cairo Font is the undisputed standard for luxury Arabic interfaces
-        textTheme: GoogleFonts.cairoTextTheme(
+        // IBM Plex Sans Arabic: brand typeface for the Arabic UI
+        textTheme: GoogleFonts.ibmPlexSansArabicTextTheme(
           Theme.of(context).textTheme,
         ).apply(
           bodyColor: const Color(0xff334155), // Slate dark
-          displayColor: const Color(0xff192A56),
+          displayColor: const Color(0xff0F5161),
         ),
         
         // Modern Transparent AppBars (iOS Luxury Style)
         appBarTheme: AppBarTheme(
           backgroundColor: Colors.transparent,
-          foregroundColor: const Color(0xff192A56),
+          foregroundColor: const Color(0xff0F5161),
           elevation: 0,
           centerTitle: true,
-          iconTheme: const IconThemeData(color: Color(0xff192A56)),
-          titleTextStyle: GoogleFonts.cairo(
+          iconTheme: const IconThemeData(color: Color(0xff0F5161)),
+          titleTextStyle: GoogleFonts.ibmPlexSansArabic(
             fontSize: 20,
             fontWeight: FontWeight.w900,
-            color: const Color(0xff192A56),
+            color: const Color(0xff0F5161),
           ),
         ),
 
         // Premium Form Fields with soft filled backgrounds & glowing focus indicators
         inputDecorationTheme: InputDecorationTheme(
           filled: true,
-          fillColor: const Color(0xfff1f5f9),
+          fillColor: const Color(0xffE5EDEB),
           contentPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(20),
@@ -98,28 +98,28 @@ class SelaMobileApp extends StatelessWidget {
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(20),
-            borderSide: const BorderSide(color: Color(0xffe2e8f0), width: 1.2),
+            borderSide: const BorderSide(color: Color(0xffDCE6E4), width: 1.2),
           ),
           focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(20),
-            borderSide: const BorderSide(color: Color(0xff192A56), width: 2),
+            borderSide: const BorderSide(color: Color(0xff0F5161), width: 2),
           ),
-          labelStyle: GoogleFonts.cairo(color: const Color(0xff64748b), fontSize: 13),
-          hintStyle: GoogleFonts.cairo(color: const Color(0xff94a3b8), fontSize: 13),
+          labelStyle: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff64748b), fontSize: 13),
+          hintStyle: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff94a3b8), fontSize: 13),
         ),
         
         // Luxury Flat Buttons
         elevatedButtonTheme: ElevatedButtonThemeData(
           style: ElevatedButton.styleFrom(
-            backgroundColor: const Color(0xff192A56),
+            backgroundColor: const Color(0xff0F5161),
             foregroundColor: Colors.white,
             padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 24),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20),
             ),
             elevation: 3,
-            shadowColor: const Color(0xff192A56).withOpacity(0.3),
-            textStyle: GoogleFonts.cairo(
+            shadowColor: const Color(0xff0F5161).withOpacity(0.3),
+            textStyle: GoogleFonts.ibmPlexSansArabic(
               fontSize: 15,
               fontWeight: FontWeight.bold,
             ),

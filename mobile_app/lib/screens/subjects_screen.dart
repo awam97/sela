@@ -72,11 +72,11 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
       appBar: AppBar(
         title: Text(
           AppTitles.subjects,
-          style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
         ),
         centerTitle: true,
         elevation: 0,
-        backgroundColor: const Color(0xff192A56),
+        backgroundColor: const Color(0xff0F5161),
         foregroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Colors.white),
       ),
@@ -88,7 +88,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
             decoration: const BoxDecoration(
               color: Colors.white,
               border: Border(
-                bottom: BorderSide(color: Color(0xffe2e8f0), width: 1),
+                bottom: BorderSide(color: Color(0xffDCE6E4), width: 1),
               ),
             ),
             child: Column(
@@ -103,18 +103,18 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                   textDirection: TextDirection.rtl,
                   decoration: InputDecoration(
                     hintText: 'ابحث عن مادة أو معلم...',
-                    hintStyle: GoogleFonts.cairo(color: const Color(0xff94a3b8), fontSize: 13),
-                    prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff192A56)),
+                    hintStyle: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff94a3b8), fontSize: 13),
+                    prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff0F5161)),
                     filled: true,
-                    fillColor: const Color(0xfff8fafc),
+                    fillColor: const Color(0xffEEF3F2),
                     contentPadding: const EdgeInsets.symmetric(vertical: 12),
                     enabledBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: const BorderSide(color: Color(0xffe2e8f0), width: 1),
+                      borderSide: const BorderSide(color: Color(0xffDCE6E4), width: 1),
                     ),
                     focusedBorder: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(16),
-                      borderSide: const BorderSide(color: Color(0xffc5a021), width: 1.5),
+                      borderSide: const BorderSide(color: Color(0xffB49C27), width: 1.5),
                     ),
                   ),
                 ),
@@ -139,10 +139,10 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                           child: ChoiceChip(
                             label: Text(
                               label,
-                              style: GoogleFonts.cairo(
+                              style: GoogleFonts.ibmPlexSansArabic(
                                 fontSize: 12,
                                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                                color: isSelected ? Colors.white : const Color(0xff192A56),
+                                color: isSelected ? Colors.white : const Color(0xff0F5161),
                               ),
                             ),
                             selected: isSelected,
@@ -152,12 +152,12 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                 _applyFilters();
                               });
                             },
-                            selectedColor: const Color(0xff192A56),
+                            selectedColor: const Color(0xff0F5161),
                             backgroundColor: Colors.white,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(30),
                               side: BorderSide(
-                                color: isSelected ? const Color(0xff192A56) : const Color(0xffe2e8f0),
+                                color: isSelected ? const Color(0xff0F5161) : const Color(0xffDCE6E4),
                               ),
                             ),
                             elevation: 0,
@@ -174,18 +174,18 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
           // 2. Loading State / Subjects Roster Listing
           Expanded(
             child: _isLoading
-                ? const Center(child: CircularProgressIndicator(color: Color(0xff192a56)))
+                ? const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)))
                 : _errorMessage != null
                     ? Center(
                         child: Text(
                           _errorMessage!,
-                          style: GoogleFonts.cairo(color: Colors.redAccent),
+                          style: GoogleFonts.ibmPlexSansArabic(color: Colors.redAccent),
                           textAlign: TextAlign.center,
                         ),
                       )
                     : RefreshIndicator(
                         onRefresh: _fetchSubjectsData,
-                        color: const Color(0xffc5a021),
+                        color: const Color(0xffB49C27),
                         child: _filteredSubjects.isEmpty
                             ? Center(
                                 child: SingleChildScrollView(
@@ -201,7 +201,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                       const SizedBox(height: 16),
                                       Text(
                                         'لا يوجد مواد دراسية مطابقة لبحثك',
-                                        style: GoogleFonts.cairo(color: const Color(0xff94a3b8), fontSize: 14),
+                                        style: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff94a3b8), fontSize: 14),
                                       ),
                                     ],
                                   ),
@@ -222,7 +222,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                     color: Colors.white,
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(16),
-                                      side: const BorderSide(color: Color(0xffe2e8f0), width: 1),
+                                      side: const BorderSide(color: Color(0xffDCE6E4), width: 1),
                                     ),
                                     child: Padding(
                                       padding: const EdgeInsets.all(16),
@@ -235,23 +235,23 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                             children: [
                                               Text(
                                                 subject['name'] ?? '',
-                                                style: GoogleFonts.cairo(
+                                                style: GoogleFonts.ibmPlexSansArabic(
                                                   fontSize: 16,
                                                   fontWeight: FontWeight.w900,
-                                                  color: const Color(0xff192a56),
+                                                  color: const Color(0xff0F5161),
                                                 ),
                                               ),
                                               Container(
                                                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                                                 decoration: BoxDecoration(
-                                                  color: const Color(0xffFFF7ED),
+                                                  color: const Color(0xffF8F3E1),
                                                   borderRadius: BorderRadius.circular(30),
                                                   border: Border.all(color: const Color(0xfffed7aa), width: 1),
                                                 ),
                                                 child: Text(
                                                   subject['class_name'] ?? 'صف دراسي',
-                                                  style: GoogleFonts.cairo(
-                                                    color: const Color(0xffc5a021),
+                                                  style: GoogleFonts.ibmPlexSansArabic(
+                                                    color: const Color(0xffB49C27),
                                                     fontSize: 11,
                                                     fontWeight: FontWeight.bold,
                                                   ),
@@ -268,7 +268,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                                 padding: const EdgeInsets.all(8),
                                                 decoration: const BoxDecoration(
                                                   shape: BoxShape.circle,
-                                                  color: Color(0xfff1f5f9),
+                                                  color: Color(0xffE5EDEB),
                                                 ),
                                                 child: const Icon(
                                                   Icons.person_outline_rounded,
@@ -279,7 +279,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                               const SizedBox(width: 10),
                                               Text(
                                                 teacherName,
-                                                style: GoogleFonts.cairo(
+                                                style: GoogleFonts.ibmPlexSansArabic(
                                                   fontSize: 13,
                                                   color: const Color(0xff475569),
                                                   fontWeight: FontWeight.w600,
@@ -288,7 +288,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                             ],
                                           ),
                                           const SizedBox(height: 16),
-                                          const Divider(height: 1, thickness: 1, color: Color(0xfff1f5f9)),
+                                          const Divider(height: 1, thickness: 1, color: Color(0xffE5EDEB)),
                                           const SizedBox(height: 16),
 
                                           // Marks Grid Dashboard Widgets
@@ -299,16 +299,16 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                                 child: Container(
                                                   padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
                                                   decoration: BoxDecoration(
-                                                    color: const Color(0xfff8fafc),
+                                                    color: const Color(0xffEEF3F2),
                                                     borderRadius: BorderRadius.circular(12),
-                                                    border: Border.all(color: const Color(0xffe2e8f0)),
+                                                    border: Border.all(color: const Color(0xffDCE6E4)),
                                                   ),
                                                   child: Column(
                                                     crossAxisAlignment: CrossAxisAlignment.center,
                                                     children: [
                                                       Text(
                                                         'الدرجة الكاملة',
-                                                        style: GoogleFonts.cairo(
+                                                        style: GoogleFonts.ibmPlexSansArabic(
                                                           fontSize: 10,
                                                           color: const Color(0xff64748b),
                                                           fontWeight: FontWeight.bold,
@@ -317,10 +317,10 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                                       const SizedBox(height: 2),
                                                       Text(
                                                         '$totalMark',
-                                                        style: GoogleFonts.cairo(
+                                                        style: GoogleFonts.ibmPlexSansArabic(
                                                           fontSize: 16,
                                                           fontWeight: FontWeight.w900,
-                                                          color: const Color(0xff192a56),
+                                                          color: const Color(0xff0F5161),
                                                         ),
                                                       ),
                                                     ],
@@ -334,7 +334,7 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                                 child: Container(
                                                   padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 12),
                                                   decoration: BoxDecoration(
-                                                    color: const Color(0xffFFF7ED),
+                                                    color: const Color(0xffF8F3E1),
                                                     borderRadius: BorderRadius.circular(12),
                                                     border: Border.all(color: const Color(0xfffed7aa)),
                                                   ),
@@ -343,19 +343,19 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
                                                     children: [
                                                       Text(
                                                         'درجة النجاح',
-                                                        style: GoogleFonts.cairo(
+                                                        style: GoogleFonts.ibmPlexSansArabic(
                                                           fontSize: 10,
-                                                          color: const Color(0xffc5a021),
+                                                          color: const Color(0xffB49C27),
                                                           fontWeight: FontWeight.bold,
                                                         ),
                                                       ),
                                                       const SizedBox(height: 2),
                                                       Text(
                                                         '$passMark',
-                                                        style: GoogleFonts.cairo(
+                                                        style: GoogleFonts.ibmPlexSansArabic(
                                                           fontSize: 16,
                                                           fontWeight: FontWeight.w900,
-                                                          color: const Color(0xffc5a021),
+                                                          color: const Color(0xffB49C27),
                                                         ),
                                                       ),
                                                     ],

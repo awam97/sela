@@ -99,7 +99,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
           SnackBar(
             content: Text(
               AppTitles.lblSuccessSave,
-              style: GoogleFonts.cairo(fontWeight: FontWeight.bold),
+              style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold),
               textAlign: TextAlign.center,
             ),
             backgroundColor: Colors.green,
@@ -111,12 +111,12 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
         showDialog(
           context: context,
           builder: (context) => AlertDialog(
-            title: Text('تنبيه خطأ', style: GoogleFonts.cairo(fontWeight: FontWeight.bold, color: Colors.red)),
-            content: Text(result['message'] ?? 'فشلت عملية حفظ التحضير', style: GoogleFonts.cairo()),
+            title: Text('تنبيه خطأ', style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, color: Colors.red)),
+            content: Text(result['message'] ?? 'فشلت عملية حفظ التحضير', style: GoogleFonts.ibmPlexSansArabic()),
             actions: [
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: Text('حسناً', style: GoogleFonts.cairo()),
+                child: Text('حسناً', style: GoogleFonts.ibmPlexSansArabic()),
               ),
             ],
           ),
@@ -136,16 +136,16 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
       appBar: AppBar(
         title: Text(
           AppTitles.attendance,
-          style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
         ),
         centerTitle: true,
         elevation: 0,
-        backgroundColor: const Color(0xff192A56),
+        backgroundColor: const Color(0xff0F5161),
         foregroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: Color(0xff192a56)))
+          ? const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)))
           : Column(
               children: [
                 // 1. Selector bar (Class & Date)
@@ -161,15 +161,15 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                           children: [
                             Text(
                               AppTitles.lblSelectClass,
-                              style: GoogleFonts.cairo(fontSize: 12, color: const Color(0xff64748b), fontWeight: FontWeight.bold),
+                              style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, color: const Color(0xff64748b), fontWeight: FontWeight.bold),
                             ),
                             const SizedBox(height: 4),
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 12),
                               decoration: BoxDecoration(
-                                color: const Color(0xfff8fafc),
+                                color: const Color(0xffEEF3F2),
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: const Color(0xffe2e8f0)),
+                                border: Border.all(color: const Color(0xffDCE6E4)),
                               ),
                               child: DropdownButtonHideUnderline(
                                 child: DropdownButton<int>(
@@ -179,7 +179,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                                   items: _classes.map((c) {
                                     return DropdownMenuItem<int>(
                                       value: int.tryParse(c['class_id'].toString()),
-                                      child: Text(c['name'] ?? '', style: GoogleFonts.cairo(fontSize: 14, color: const Color(0xff192A56), fontWeight: FontWeight.bold)),
+                                      child: Text(c['name'] ?? '', style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, color: const Color(0xff0F5161), fontWeight: FontWeight.bold)),
                                     );
                                   }).toList(),
                                   onChanged: (value) {
@@ -203,7 +203,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                           children: [
                             Text(
                               'تاريخ التحضير',
-                              style: GoogleFonts.cairo(fontSize: 12, color: const Color(0xff64748b), fontWeight: FontWeight.bold),
+                              style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, color: const Color(0xff64748b), fontWeight: FontWeight.bold),
                             ),
                             const SizedBox(height: 4),
                             InkWell(
@@ -224,18 +224,18 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                               child: Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xfff8fafc),
+                                  color: const Color(0xffEEF3F2),
                                   borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(color: const Color(0xffe2e8f0)),
+                                  border: Border.all(color: const Color(0xffDCE6E4)),
                                 ),
                                 child: Row(
                                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Text(
                                       intl.DateFormat('yyyy/MM/dd').format(_selectedDate),
-                                      style: GoogleFonts.cairo(fontSize: 14, color: const Color(0xff192A56), fontWeight: FontWeight.bold),
+                                      style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, color: const Color(0xff0F5161), fontWeight: FontWeight.bold),
                                     ),
-                                    const Icon(Icons.calendar_month_rounded, color: Color(0xffc5a021), size: 20),
+                                    const Icon(Icons.calendar_month_rounded, color: Color(0xffB49C27), size: 20),
                                   ],
                                 ),
                               ),
@@ -246,17 +246,17 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                     ],
                   ),
                 ),
-                const Divider(height: 1, thickness: 1, color: Color(0xffe2e8f0)),
+                const Divider(height: 1, thickness: 1, color: Color(0xffDCE6E4)),
 
                 // 2. Roster List View
                 Expanded(
                   child: _errorMessage != null
-                      ? Center(child: Text(_errorMessage!, style: GoogleFonts.cairo()))
+                      ? Center(child: Text(_errorMessage!, style: GoogleFonts.ibmPlexSansArabic()))
                       : classStudents.isEmpty
                           ? Center(
                               child: Text(
                                 'لا يوجد طلاب مسجلين في هذا الصف الدراسي',
-                                style: GoogleFonts.cairo(fontSize: 14, color: const Color(0xff94a3b8)),
+                                style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, color: const Color(0xff94a3b8)),
                               ),
                             )
                           : ListView.builder(
@@ -273,7 +273,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                                   color: Colors.white,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(16),
-                                    side: const BorderSide(color: Color(0xffe2e8f0), width: 1),
+                                    side: const BorderSide(color: Color(0xffDCE6E4), width: 1),
                                   ),
                                   child: Padding(
                                     padding: const EdgeInsets.all(12),
@@ -285,10 +285,10 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                                             children: [
                                               Text(
                                                 student['name'] ?? '',
-                                                style: GoogleFonts.cairo(
+                                                style: GoogleFonts.ibmPlexSansArabic(
                                                   fontSize: 14,
                                                   fontWeight: FontWeight.bold,
-                                                  color: const Color(0xff192a56),
+                                                  color: const Color(0xff0F5161),
                                                 ),
                                               ),
                                             ],
@@ -321,13 +321,13 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
               decoration: const BoxDecoration(
                 color: Colors.white,
                 border: Border(
-                  top: BorderSide(color: Color(0xffe2e8f0), width: 1),
+                  top: BorderSide(color: Color(0xffDCE6E4), width: 1),
                 ),
               ),
               child: ElevatedButton(
                 onPressed: _isSaving ? null : _handleSaveAttendance,
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xff192a56),
+                  backgroundColor: const Color(0xff0F5161),
                   foregroundColor: Colors.white,
                   elevation: 0,
                   padding: const EdgeInsets.symmetric(vertical: 14),
@@ -343,7 +343,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
                       )
                     : Text(
                         AppTitles.lblSaveAttendance,
-                        style: GoogleFonts.cairo(fontWeight: FontWeight.bold),
+                        style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold),
                       ),
               ),
             ),
@@ -376,7 +376,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
           color: bgSelectionColor,
           borderRadius: BorderRadius.circular(30),
           border: Border.all(
-            color: isSelected ? color : const Color(0xffe2e8f0),
+            color: isSelected ? color : const Color(0xffDCE6E4),
             width: isSelected ? 1.5 : 1.0,
           ),
         ),
@@ -393,7 +393,7 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
             const SizedBox(width: 4),
             Text(
               label,
-              style: GoogleFonts.cairo(
+              style: GoogleFonts.ibmPlexSansArabic(
                 fontSize: 10,
                 color: isSelected ? color : const Color(0xff64748b),
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,

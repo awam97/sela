@@ -86,7 +86,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           SnackBar(
             content: Text(
               'كلمتا المرور غير متطابقتين',
-              style: GoogleFonts.cairo(color: Colors.white),
+              style: GoogleFonts.ibmPlexSansArabic(color: Colors.white),
               textAlign: TextAlign.right,
             ),
             backgroundColor: Colors.redAccent,
@@ -126,7 +126,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             SnackBar(
               content: Text(
                 _successMessage ?? 'تم تحديث الملف الشخصي بنجاح',
-                style: GoogleFonts.cairo(color: Colors.white),
+                style: GoogleFonts.ibmPlexSansArabic(color: Colors.white),
                 textAlign: TextAlign.right,
               ),
               backgroundColor: const Color(0xff16a34a),
@@ -138,7 +138,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             SnackBar(
               content: Text(
                 _errorMessage ?? 'حدث خطأ أثناء حفظ التغييرات',
-                style: GoogleFonts.cairo(color: Colors.white),
+                style: GoogleFonts.ibmPlexSansArabic(color: Colors.white),
                 textAlign: TextAlign.right,
               ),
               backgroundColor: Colors.redAccent,
@@ -151,15 +151,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = const Color(0xff192A56);
-    final goldAccentColor = const Color(0xffC5A021);
+    final primaryColor = const Color(0xff0F5161);
+    final goldAccentColor = const Color(0xffB49C27);
 
     return Scaffold(
-      backgroundColor: const Color(0xfff8fafc),
+      backgroundColor: const Color(0xffEEF3F2),
       appBar: AppBar(
         title: Text(
           AppTitles.profile,
-          style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
         ),
         centerTitle: true,
         elevation: 0,
@@ -168,7 +168,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         iconTheme: const IconThemeData(color: Colors.white),
       ),
       body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: Color(0xff192A56)))
+          ? const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)))
           : RefreshIndicator(
               onRefresh: _fetchProfileData,
               color: primaryColor,
@@ -216,7 +216,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                       return Center(
                                         child: Text(
                                           _nameController.text.isNotEmpty ? _nameController.text.substring(0, 1) : 'م',
-                                          style: GoogleFonts.cairo(
+                                          style: GoogleFonts.ibmPlexSansArabic(
                                             fontSize: 32,
                                             fontWeight: FontWeight.w900,
                                             color: primaryColor,
@@ -231,7 +231,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             const SizedBox(height: 16),
                             Text(
                               _nameController.text.isNotEmpty ? _nameController.text : 'مسؤول النظام',
-                              style: GoogleFonts.cairo(
+                              style: GoogleFonts.ibmPlexSansArabic(
                                 fontSize: 20,
                                 fontWeight: FontWeight.bold,
                                 color: primaryColor,
@@ -246,7 +246,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 const SizedBox(width: 6),
                                 Text(
                                   _schoolName.isNotEmpty ? _schoolName : 'مدرسة السيلا الذكية',
-                                  style: GoogleFonts.cairo(
+                                  style: GoogleFonts.ibmPlexSansArabic(
                                     fontSize: 12,
                                     fontWeight: FontWeight.bold,
                                     color: const Color(0xff64748b),
@@ -264,7 +264,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 4),
                         child: Text(
                           'البيانات الشخصية',
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.ibmPlexSansArabic(
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
                             color: primaryColor,
@@ -278,7 +278,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(24),
-                          border: Border.all(color: const Color(0xffe2e8f0), width: 1.2),
+                          border: Border.all(color: const Color(0xffDCE6E4), width: 1.2),
                         ),
                         padding: const EdgeInsets.all(20),
                         child: Column(
@@ -321,7 +321,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: 4),
                         child: Text(
                           AppTitles.lblChangePassword,
-                          style: GoogleFonts.cairo(
+                          style: GoogleFonts.ibmPlexSansArabic(
                             fontSize: 15,
                             fontWeight: FontWeight.bold,
                             color: primaryColor,
@@ -334,7 +334,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(24),
-                          border: Border.all(color: const Color(0xffe2e8f0), width: 1.2),
+                          border: Border.all(color: const Color(0xffDCE6E4), width: 1.2),
                         ),
                         padding: const EdgeInsets.all(20),
                         child: Column(
@@ -379,7 +379,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 )
                               : Text(
                                   'حفظ التغييرات',
-                                  style: GoogleFonts.cairo(fontSize: 16, fontWeight: FontWeight.bold),
+                                  style: GoogleFonts.ibmPlexSansArabic(fontSize: 16, fontWeight: FontWeight.bold),
                                 ),
                         ),
                       ),
@@ -408,14 +408,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
       keyboardType: keyboardType,
       validator: validator,
       textAlign: TextAlign.right,
-      style: GoogleFonts.cairo(
+      style: GoogleFonts.ibmPlexSansArabic(
         fontSize: 15,
         fontWeight: FontWeight.bold,
-        color: enabled ? const Color(0xff192A56) : const Color(0xff94a3b8),
+        color: enabled ? const Color(0xff0F5161) : const Color(0xff94a3b8),
       ),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: GoogleFonts.cairo(
+        labelStyle: GoogleFonts.ibmPlexSansArabic(
           fontSize: 13,
           fontWeight: FontWeight.bold,
           color: const Color(0xff94a3b8),
@@ -424,18 +424,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
         prefixIcon: Icon(icon, color: const Color(0xff94a3b8), size: 20),
         contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
         filled: !enabled,
-        fillColor: const Color(0xfff8fafc),
+        fillColor: const Color(0xffEEF3F2),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0xffe2e8f0), width: 1.2),
+          borderSide: const BorderSide(color: Color(0xffDCE6E4), width: 1.2),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0xffC5A021), width: 1.5),
+          borderSide: const BorderSide(color: Color(0xffB49C27), width: 1.5),
         ),
         disabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
-          borderSide: const BorderSide(color: Color(0xffe2e8f0), width: 1.2),
+          borderSide: const BorderSide(color: Color(0xffDCE6E4), width: 1.2),
         ),
         errorBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(14),
@@ -445,7 +445,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
           borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(color: Colors.redAccent, width: 1.5),
         ),
-        errorStyle: GoogleFonts.cairo(fontSize: 11, color: Colors.redAccent),
+        errorStyle: GoogleFonts.ibmPlexSansArabic(fontSize: 11, color: Colors.redAccent),
       ),
     );
   }

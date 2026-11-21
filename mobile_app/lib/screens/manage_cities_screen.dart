@@ -79,7 +79,7 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
               title: Text(
                 isEdit ? 'تعديل اسم المدينة' : 'إضافة مدينة جديدة',
-                style: GoogleFonts.cairo(fontWeight: FontWeight.bold, color: const Color(0xff192A56)),
+                style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, color: const Color(0xff0F5161)),
                 textAlign: TextAlign.center,
               ),
               content: Column(
@@ -90,20 +90,20 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                     controller: nameController,
                     decoration: InputDecoration(
                       labelText: 'اسم المدينة / المنطقة',
-                      labelStyle: GoogleFonts.cairo(fontSize: 13, color: Colors.grey.shade600),
+                      labelStyle: GoogleFonts.ibmPlexSansArabic(fontSize: 13, color: Colors.grey.shade600),
                       hintText: 'مثال: طرابلس، بنغازي',
-                      hintStyle: GoogleFonts.cairo(fontSize: 12, color: Colors.grey.shade400),
+                      hintStyle: GoogleFonts.ibmPlexSansArabic(fontSize: 12, color: Colors.grey.shade400),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
                         borderSide: BorderSide(color: Colors.grey.shade300),
                       ),
                       focusedBorder: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
-                        borderSide: const BorderSide(color: Color(0xffC5A021), width: 1.5),
+                        borderSide: const BorderSide(color: Color(0xffB49C27), width: 1.5),
                       ),
                       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                     ),
-                    style: GoogleFonts.cairo(),
+                    style: GoogleFonts.ibmPlexSansArabic(),
                   ),
                 ],
               ),
@@ -111,7 +111,7 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
               actions: [
                 TextButton(
                   onPressed: isSaving ? null : () => Navigator.pop(context),
-                  child: Text('إلغاء', style: GoogleFonts.cairo(color: Colors.grey)),
+                  child: Text('إلغاء', style: GoogleFonts.ibmPlexSansArabic(color: Colors.grey)),
                 ),
                 ElevatedButton(
                   onPressed: isSaving
@@ -121,7 +121,7 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                           if (name.isEmpty) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text('يرجى إدخال اسم المدينة / المنطقة', style: GoogleFonts.cairo()),
+                                content: Text('يرجى إدخال اسم المدينة / المنطقة', style: GoogleFonts.ibmPlexSansArabic()),
                                 backgroundColor: Colors.orange.shade800,
                               ),
                             );
@@ -130,7 +130,7 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                           if (name.length < 2) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text('اسم المدينة قصير جداً (يجب أن يكون حرفين على الأقل)', style: GoogleFonts.cairo()),
+                                content: Text('اسم المدينة قصير جداً (يجب أن يكون حرفين على الأقل)', style: GoogleFonts.ibmPlexSansArabic()),
                                 backgroundColor: Colors.orange.shade800,
                               ),
                             );
@@ -139,7 +139,7 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                           if (name.length > 50) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text('اسم المدينة طويل جداً (الحد الأقصى 50 حرفاً)', style: GoogleFonts.cairo()),
+                                content: Text('اسم المدينة طويل جداً (الحد الأقصى 50 حرفاً)', style: GoogleFonts.ibmPlexSansArabic()),
                                 backgroundColor: Colors.orange.shade800,
                               ),
                             );
@@ -159,7 +159,7 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                             if (result['status'] == 'success') {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text(result['message'] ?? 'تم حفظ التغييرات بنجاح', style: GoogleFonts.cairo()),
+                                  content: Text(result['message'] ?? 'تم حفظ التغييرات بنجاح', style: GoogleFonts.ibmPlexSansArabic()),
                                   backgroundColor: Colors.green,
                                 ),
                               );
@@ -167,7 +167,7 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                             } else {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text(result['message'] ?? 'حدث خطأ ما', style: GoogleFonts.cairo()),
+                                  content: Text(result['message'] ?? 'حدث خطأ ما', style: GoogleFonts.ibmPlexSansArabic()),
                                   backgroundColor: Colors.redAccent,
                                 ),
                               );
@@ -175,14 +175,14 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                           }
                         },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xff192A56),
+                    backgroundColor: const Color(0xff0F5161),
                     foregroundColor: Colors.white,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
                     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                   ),
                   child: isSaving
                       ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(color: Colors.white, strokeWidth: 2))
-                      : Text('حفظ', style: GoogleFonts.cairo(fontWeight: FontWeight.bold)),
+                      : Text('حفظ', style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold)),
                 ),
               ],
             );
@@ -199,15 +199,15 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
         context: context,
         builder: (context) => AlertDialog(
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: Text('تنبيه هام', style: GoogleFonts.cairo(fontWeight: FontWeight.bold, color: Colors.redAccent)),
+          title: Text('تنبيه هام', style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, color: Colors.redAccent)),
           content: Text(
             'لا يمكن حذف مدينة "${city['name']}" لوجود عدد ($schoolsCount) من المدارس المرتبطة بها حالياً. يرجى نقل أو حذف المدارس أولاً.',
-            style: GoogleFonts.cairo(),
+            style: GoogleFonts.ibmPlexSansArabic(),
           ),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context),
-              child: Text('حسناً', style: GoogleFonts.cairo(fontWeight: FontWeight.bold)),
+              child: Text('حسناً', style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold)),
             )
           ],
         ),
@@ -219,16 +219,16 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
       context: context,
       builder: (context) => AlertDialog(
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        title: Text('حذف المدينة', style: GoogleFonts.cairo(fontWeight: FontWeight.bold, color: Colors.redAccent)),
-        content: Text('هل أنت متأكد من رغبتك في حذف مدينة "${city['name']}" نهائياً من النظام؟', style: GoogleFonts.cairo()),
+        title: Text('حذف المدينة', style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, color: Colors.redAccent)),
+        content: Text('هل أنت متأكد من رغبتك في حذف مدينة "${city['name']}" نهائياً من النظام؟', style: GoogleFonts.ibmPlexSansArabic()),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: Text('إلغاء', style: GoogleFonts.cairo(color: Colors.grey)),
+            child: Text('إلغاء', style: GoogleFonts.ibmPlexSansArabic(color: Colors.grey)),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: Text('حذف', style: GoogleFonts.cairo(color: Colors.redAccent, fontWeight: FontWeight.bold)),
+            child: Text('حذف', style: GoogleFonts.ibmPlexSansArabic(color: Colors.redAccent, fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -244,11 +244,11 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
       if (mounted) {
         if (result['status'] == 'success') {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(result['message'] ?? 'تم حذف المدينة بنجاح', style: GoogleFonts.cairo()), backgroundColor: Colors.green),
+            SnackBar(content: Text(result['message'] ?? 'تم حذف المدينة بنجاح', style: GoogleFonts.ibmPlexSansArabic()), backgroundColor: Colors.green),
           );
         } else {
           ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text(result['message'] ?? 'فشل حذف المدينة', style: GoogleFonts.cairo()), backgroundColor: Colors.redAccent),
+            SnackBar(content: Text(result['message'] ?? 'فشل حذف المدينة', style: GoogleFonts.ibmPlexSansArabic()), backgroundColor: Colors.redAccent),
           );
         }
         _fetchCities();
@@ -262,22 +262,22 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
       appBar: AppBar(
         title: Text(
           'إدارة المدن والمناطق',
-          style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
         ),
         centerTitle: true,
-        backgroundColor: const Color(0xff192A56),
+        backgroundColor: const Color(0xff0F5161),
         foregroundColor: Colors.white,
         iconTheme: const IconThemeData(color: Colors.white),
         elevation: 0,
       ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showCityDialog(),
-        backgroundColor: const Color(0xffC5A021),
+        backgroundColor: const Color(0xffB49C27),
         foregroundColor: Colors.white,
         elevation: 4,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
         icon: const Icon(Icons.add_location_alt_rounded, size: 20),
-        label: Text('إضافة مدينة', style: GoogleFonts.cairo(fontWeight: FontWeight.bold, fontSize: 13)),
+        label: Text('إضافة مدينة', style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 13)),
       ),
       body: Column(
         children: [
@@ -300,8 +300,8 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                 controller: _searchController,
                 decoration: InputDecoration(
                   hintText: 'ابحث عن مدينة أو منطقة...',
-                  hintStyle: GoogleFonts.cairo(fontSize: 13, color: Colors.grey.shade400),
-                  prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff192A56)),
+                  hintStyle: GoogleFonts.ibmPlexSansArabic(fontSize: 13, color: Colors.grey.shade400),
+                  prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff0F5161)),
                   suffixIcon: _searchController.text.isNotEmpty
                       ? IconButton(
                           icon: const Icon(Icons.clear_rounded, color: Colors.grey),
@@ -318,11 +318,11 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                   ),
                   focusedBorder: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(20),
-                    borderSide: const BorderSide(color: Color(0xffC5A021), width: 1.5),
+                    borderSide: const BorderSide(color: Color(0xffB49C27), width: 1.5),
                   ),
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
                 ),
-                style: GoogleFonts.cairo(fontSize: 14),
+                style: GoogleFonts.ibmPlexSansArabic(fontSize: 14),
               ),
             ),
           ),
@@ -331,9 +331,9 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
           Expanded(
             child: RefreshIndicator(
               onRefresh: _fetchCities,
-              color: const Color(0xff192A56),
+              color: const Color(0xff0F5161),
               child: _isLoading
-                  ? const Center(child: CircularProgressIndicator(color: Color(0xff192A56)))
+                  ? const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)))
                   : _errorMessage != null
                       ? Center(
                           child: Padding(
@@ -345,16 +345,16 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                                 const SizedBox(height: 16),
                                 Text(
                                   _errorMessage!,
-                                  style: GoogleFonts.cairo(fontSize: 14, color: Colors.grey.shade700),
+                                  style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, color: Colors.grey.shade700),
                                   textAlign: TextAlign.center,
                                 ),
                                 const SizedBox(height: 20),
                                 ElevatedButton.icon(
                                   onPressed: _fetchCities,
                                   icon: const Icon(Icons.refresh_rounded),
-                                  label: Text('إعادة المحاولة', style: GoogleFonts.cairo(fontWeight: FontWeight.bold)),
+                                  label: Text('إعادة المحاولة', style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold)),
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: const Color(0xff192A56),
+                                    backgroundColor: const Color(0xff0F5161),
                                     foregroundColor: Colors.white,
                                   ),
                                 ),
@@ -379,7 +379,7 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                                     _searchController.text.isNotEmpty
                                         ? 'لم نجد أي مدينة تطابق بحثك.'
                                         : 'لا توجد مدن مسجلة بالنظام حالياً.',
-                                    style: GoogleFonts.cairo(fontSize: 15, color: Colors.grey.shade600),
+                                    style: GoogleFonts.ibmPlexSansArabic(fontSize: 15, color: Colors.grey.shade600),
                                   ),
                                 ],
                               ),
@@ -415,20 +415,20 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                                           child: Container(
                                             padding: const EdgeInsets.all(10),
                                             decoration: BoxDecoration(
-                                              color: const Color(0xffC5A021).withOpacity(0.08),
+                                              color: const Color(0xffB49C27).withOpacity(0.08),
                                               shape: BoxShape.circle,
                                             ),
-                                            child: const Icon(Icons.location_on_rounded, color: Color(0xffC5A021), size: 20),
+                                            child: const Icon(Icons.location_on_rounded, color: Color(0xffB49C27), size: 20),
                                           ),
                                         ),
                                         const Spacer(),
                                         // City Name
                                         Text(
                                           city['name'] ?? '',
-                                          style: GoogleFonts.cairo(
+                                          style: GoogleFonts.ibmPlexSansArabic(
                                             fontSize: 15,
                                             fontWeight: FontWeight.bold,
-                                            color: const Color(0xff192A56),
+                                            color: const Color(0xff0F5161),
                                           ),
                                           maxLines: 1,
                                           overflow: TextOverflow.ellipsis,
@@ -437,7 +437,7 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                                         // Subtitle info
                                         Text(
                                           'عدد المدارس: $schoolsCount',
-                                          style: GoogleFonts.cairo(fontSize: 11.5, color: Colors.grey.shade600, fontWeight: FontWeight.w600),
+                                          style: GoogleFonts.ibmPlexSansArabic(fontSize: 11.5, color: Colors.grey.shade600, fontWeight: FontWeight.w600),
                                         ),
                                         const Spacer(),
                                         // Actions Row
@@ -449,11 +449,11 @@ class _ManageCitiesScreenState extends State<ManageCitiesScreen> {
                                               child: TextButton.icon(
                                                 style: TextButton.styleFrom(
                                                   padding: EdgeInsets.zero,
-                                                  foregroundColor: Colors.blueAccent,
+                                                  foregroundColor: Color(0xff0F5161),
                                                 ),
                                                 onPressed: () => _showCityDialog(city: city),
                                                 icon: const Icon(Icons.edit_outlined, size: 16),
-                                                label: Text('تعديل', style: GoogleFonts.cairo(fontSize: 11, fontWeight: FontWeight.bold)),
+                                                label: Text('تعديل', style: GoogleFonts.ibmPlexSansArabic(fontSize: 11, fontWeight: FontWeight.bold)),
                                               ),
                                             ),
                                             const SizedBox(width: 4),
