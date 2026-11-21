@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/foundation.dart';
 
 class ApiService {
-  static const String baseUrl = 'https://graya.ly/api';
+  static const String baseUrl = 'https://sela-plus.ly/api';
 
   /**
    * Fetch Sela's hardcoded online web API URL

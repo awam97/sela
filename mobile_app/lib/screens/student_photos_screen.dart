@@ -342,7 +342,7 @@ class _StudentPhotosScreenState extends State<StudentPhotosScreen> {
 
                             // Construct photo URL
                             final v = _imageVersions[sId] ?? 'default';
-                            final photoUrl = 'https://graya.ly/upload/student_images/$sId.jpg?v=$v';
+                            final photoUrl = 'https://sela-plus.ly/upload/student_images/$sId.jpg?v=$v';
 
                             final isThisUploading = _isUploading && _uploadingStudentId == sId;
 
