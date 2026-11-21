@@ -75,6 +75,9 @@ class _StudentsScreenState extends State<StudentsScreen> {
     final TextEditingController phoneController = TextEditingController(
       text: isEdit ? (student['phone'] ?? '') : ''
     );
+    // The live site also asks for the mother's name, and a first password for a new student.
+    final TextEditingController motherController = TextEditingController();
+    final TextEditingController passwordController = TextEditingController();
     
     String selectedSex = isEdit ? (student['sex'] ?? 'male') : 'male';
     int? selectedClassId = isEdit 
@@ -183,6 +186,53 @@ class _StudentsScreenState extends State<StudentsScreen> {
                       ),
                       const SizedBox(height: 16),
 
+                      if (!isEdit) ...[
+                      Text(
+                        'اسم الأم',
+                        style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey.shade700),
+                      ),
+                      const SizedBox(height: 6),
+                      TextFormField(
+                        controller: motherController,
+                        textAlign: TextAlign.right,
+                        validator: (v) => (v == null || v.trim().isEmpty) ? 'أدخل اسم الأم' : null,
+                        decoration: InputDecoration(
+                          hintText: 'اسم الأم الثلاثي',
+                          hintStyle: GoogleFonts.ibmPlexSansArabic(color: Colors.grey.shade400, fontSize: 13),
+                          prefixIcon: const Icon(Icons.family_restroom_rounded, color: Color(0xff0F5161)),
+                          filled: true,
+                          fillColor: Colors.grey.shade50,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(color: Colors.grey.shade200),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        'كلمة مرور الطالب',
+                        style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey.shade700),
+                      ),
+                      const SizedBox(height: 6),
+                      TextFormField(
+                        controller: passwordController,
+                        textAlign: TextAlign.right,
+                        obscureText: true,
+                        validator: (v) => (v == null || v.length < 4) ? 'كلمة المرور 4 أحرف على الأقل' : null,
+                        decoration: InputDecoration(
+                          hintText: '4 أحرف على الأقل',
+                          hintStyle: GoogleFonts.ibmPlexSansArabic(color: Colors.grey.shade400, fontSize: 13),
+                          prefixIcon: const Icon(Icons.lock_outline_rounded, color: Color(0xff0F5161)),
+                          filled: true,
+                          fillColor: Colors.grey.shade50,
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                            borderSide: BorderSide(color: Colors.grey.shade200),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                      ],
                       Text(
                         'المرحلة والصف الدراسي',
                         style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, fontWeight: FontWeight.bold, color: Colors.grey.shade700),
@@ -210,7 +260,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
                             ),
                           );
                         }).toList(),
-                        onChanged: (val) {
+                        onChanged: isEdit ? null : (val) {
                           setModalState(() {
                             selectedClassId = val;
                           });
@@ -304,6 +354,8 @@ class _StudentsScreenState extends State<StudentsScreen> {
                                   phoneController.text.trim(),
                                   selectedSex,
                                   selectedClassId!,
+                                  mother: motherController.text.trim(),
+                                  password: passwordController.text,
                                 );
                               }
 

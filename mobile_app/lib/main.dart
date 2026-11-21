@@ -2,10 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'screens/login_screen.dart';
-import 'screens/dashboard_screen.dart';
 import 'screens/splash_screen.dart';
 import 'services/app_titles.dart';
+import 'services/api_v1.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,11 +12,14 @@ void main() async {
   // Initialize dynamic titles caching system
   await AppTitles.init();
   
-  // Check if API session token exists
+  // Signed in only with a session of the live site's API (v1). A session saved by an older
+  // build of the app (the old /api) is cleared, so the person signs in again.
   final prefs = await SharedPreferences.getInstance();
-  final token = prefs.getString('api_token');
-  final role = prefs.getString('role');
-  final bool isLoggedIn = token != null && token.isNotEmpty;
+  await ApiV1.init();
+  final bool isLoggedIn = await ApiV1.hasSession();
+  if (!isLoggedIn && (prefs.getString('api_token') ?? '').isNotEmpty) {
+    await prefs.clear();
+  }
 
   runApp(SelaMobileApp(isLoggedIn: isLoggedIn));
 }

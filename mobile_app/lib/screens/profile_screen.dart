@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../services/api_service.dart';
+import '../services/api_v1.dart';
 import '../services/app_titles.dart';
 
 class ProfileScreen extends StatefulWidget {
@@ -23,6 +24,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   final TextEditingController _usernameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
+  final TextEditingController _currentPasswordController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController = TextEditingController();
 
@@ -42,6 +44,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     _usernameController.dispose();
     _emailController.dispose();
     _phoneController.dispose();
+    _currentPasswordController.dispose();
     _passwordController.dispose();
     _confirmPasswordController.dispose();
     super.dispose();
@@ -81,6 +84,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     // Password verification logic
     if (_passwordController.text.isNotEmpty) {
+      final problem = _currentPasswordController.text.isEmpty
+          ? 'أدخل كلمة المرور الحالية'
+          : _passwordController.text.length < 8
+              ? 'كلمة المرور الجديدة يجب أن تكون 8 أحرف على الأقل'
+              : null;
+      if (problem != null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(problem, style: GoogleFonts.ibmPlexSansArabic(color: Colors.white), textAlign: TextAlign.right),
+            backgroundColor: Colors.redAccent,
+          ),
+        );
+        return;
+      }
       if (_passwordController.text != _confirmPasswordController.text) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
@@ -111,6 +128,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
     if (_passwordController.text.isNotEmpty) {
       updateData['password'] = _passwordController.text;
+      updateData['current_password'] = _currentPasswordController.text;
     }
 
     final result = await ApiService.updateProfile(updateData);
@@ -120,6 +138,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         _isSaving = false;
         if (result['status'] == 'success') {
           _successMessage = result['message'];
+          _currentPasswordController.clear();
           _passwordController.clear();
           _confirmPasswordController.clear();
           ScaffoldMessenger.of(context).showSnackBar(
@@ -210,7 +229,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   height: 80,
                                   color: primaryColor.withOpacity(0.05),
                                   child: Image.network(
-                                    'https://sela-plus.ly/upload/${_userRole}_image/$_userId.jpg',
+                                    ApiV1.personPhoto(_userRole == 'student' ? 'student' : 'admin', _userId),
+                                    headers: ApiV1.imageHeaders,
                                     fit: BoxFit.cover,
                                     errorBuilder: (ctx, err, st) {
                                       return Center(
@@ -294,22 +314,21 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               controller: _usernameController,
                               label: 'اسم المستخدم',
                               icon: Icons.alternate_email_rounded,
-                              enabled: _userRole != 'teacher', // Teachers use email as username, read-only
-                              validator: (val) => val == null || val.trim().isEmpty ? 'الرجاء إدخال اسم المستخدم' : null,
+                              enabled: false, // The site saves only the name and password from the app.
                             ),
                             const SizedBox(height: 16),
                             _buildInputField(
                               controller: _emailController,
                               label: 'البريد الإلكتروني',
                               icon: Icons.mail_outline_rounded,
-                              keyboardType: TextInputType.emailAddress,
+                              enabled: false,
                             ),
                             const SizedBox(height: 16),
                             _buildInputField(
                               controller: _phoneController,
                               label: 'رقم الهاتف',
                               icon: Icons.phone_android_rounded,
-                              keyboardType: TextInputType.phone,
+                              enabled: false,
                             ),
                           ],
                         ),
@@ -339,6 +358,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         padding: const EdgeInsets.all(20),
                         child: Column(
                           children: [
+                            _buildInputField(
+                              controller: _currentPasswordController,
+                              label: 'كلمة المرور الحالية',
+                              icon: Icons.key_rounded,
+                              obscureText: true,
+                            ),
+                            const SizedBox(height: 16),
                             _buildInputField(
                               controller: _passwordController,
                               label: 'كلمة المرور الجديدة',

@@ -4,7 +4,6 @@ import 'students_screen.dart';
 import 'attendance_screen.dart';
 import 'students_qr_scanner_screen.dart';
 import 'student_photos_screen.dart';
-import 'registrations_screen.dart';
 import 'marks_screen.dart';
 import '../services/app_titles.dart';
 
@@ -61,14 +60,6 @@ class StudentAffairsScreen extends StatelessWidget {
         'icon': Icons.camera_enhance_rounded,
         'color': const Color(0xff2A7F8F),
         'page': const StudentPhotosScreen(),
-      },
-      {
-        'title': AppTitles.registrations,
-        'desc': AppTitles.registrationsDesc,
-        'icon': Icons.person_add_rounded,
-        'color': Colors.orange.shade700,
-        'page': const RegistrationsScreen(),
-        'badge': pendingCount,
       },
     ];
 
@@ -141,11 +132,7 @@ class StudentAffairsScreen extends StatelessWidget {
                         Navigator.push(
                           context,
                           MaterialPageRoute(builder: (context) => item['page']),
-                        ).then((_) {
-                          if (item['page'] is RegistrationsScreen && onBack != null) {
-                            onBack!();
-                          }
-                        });
+                        );
                       },
                       borderRadius: BorderRadius.circular(16),
                       child: Container(
