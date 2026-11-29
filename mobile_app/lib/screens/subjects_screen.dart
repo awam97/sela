@@ -72,13 +72,14 @@ class _SubjectsScreenState extends State<SubjectsScreen> {
       appBar: AppBar(
         title: Text(
           AppTitles.subjects,
-          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: const Color(0xff0F5161)),
         ),
         centerTitle: true,
         elevation: 0,
-        backgroundColor: const Color(0xff0F5161),
-        foregroundColor: Colors.white,
-        iconTheme: const IconThemeData(color: Colors.white),
+        backgroundColor: const Color(0xffEEF3F2),
+        surfaceTintColor: const Color(0xffEEF3F2),
+        foregroundColor: const Color(0xff0F5161),
+        iconTheme: const IconThemeData(color: Color(0xff0F5161)),
       ),
       body: Column(
         children: [

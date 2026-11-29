@@ -154,12 +154,13 @@ class _StudentPhotosScreenState extends State<StudentPhotosScreen> {
       appBar: AppBar(
         title: Text(
           AppTitles.studentPhotos,
-          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.w900, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.w900, color: const Color(0xff0F5161)),
         ),
         centerTitle: true,
-        backgroundColor: primaryColor,
+        backgroundColor: const Color(0xffEEF3F2),
+        surfaceTintColor: const Color(0xffEEF3F2),
         elevation: 0,
-        iconTheme: const IconThemeData(color: Colors.white),
+        iconTheme: const IconThemeData(color: Color(0xff0F5161)),
       ),
       body: _isLoading
           ? const Center(

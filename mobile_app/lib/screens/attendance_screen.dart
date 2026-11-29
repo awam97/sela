@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart' as intl;
 import '../services/api_service.dart';
+import '../widgets/sela_ui.dart';
 import '../services/app_titles.dart';
 
 class AttendanceScreen extends StatefulWidget {
@@ -125,281 +126,183 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     }
   }
 
+  Future<void> _pickDate() async {
+    final picked = await showDatePicker(
+      context: context,
+      initialDate: _selectedDate,
+      firstDate: DateTime(2025),
+      lastDate: DateTime.now(),
+      locale: const Locale('ar', 'AE'),
+    );
+    if (picked != null) setState(() => _selectedDate = picked);
+  }
+
   @override
   Widget build(BuildContext context) {
-    // Filter students roster based on active selected class
-    final classStudents = _students.where((s) =>
-        _selectedClassId != null && s['class_id'] != null && int.tryParse(s['class_id'].toString()) == _selectedClassId
-    ).toList();
+    final classStudents = _students
+        .where((s) =>
+            _selectedClassId != null &&
+            s['class_id'] != null &&
+            int.tryParse(s['class_id'].toString()) == _selectedClassId)
+        .toList();
+    final className = _classes
+        .where((c) => int.tryParse(c['class_id'].toString()) == _selectedClassId)
+        .map((c) => (c['name'] ?? '').toString())
+        .firstWhere((_) => true, orElse: () => '');
+    final present = _attendanceRecords.values.where((v) => v == 1).length;
+    final dateLabel = intl.DateFormat('EEEE d MMMM', 'ar').format(_selectedDate);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          AppTitles.attendance,
-          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
-        ),
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: const Color(0xff0F5161),
-        foregroundColor: Colors.white,
-        iconTheme: const IconThemeData(color: Colors.white),
-      ),
-      body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)))
-          : Column(
-              children: [
-                // 1. Selector bar (Class & Date)
-                Container(
-                  padding: const EdgeInsets.all(16),
-                  color: Colors.white,
-                  child: Row(
-                    children: [
-                      // Class dropdown
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              AppTitles.lblSelectClass,
-                              style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, color: const Color(0xff64748b), fontWeight: FontWeight.bold),
-                            ),
-                            const SizedBox(height: 4),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 12),
-                              decoration: BoxDecoration(
-                                color: const Color(0xffEEF3F2),
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: const Color(0xffDCE6E4)),
+      backgroundColor: SelaColors.bg,
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+              child: Row(
+                children: [
+                  SelaSquareButton(
+                      icon: Icons.chevron_left_rounded, tooltip: 'رجوع', onTap: () => Navigator.maybePop(context)),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text('تسجيل الحضور', style: selaText(18, weight: FontWeight.w700)),
+                        Text([className, dateLabel].where((e) => e.isNotEmpty).join(' — '),
+                            style: selaText(12, color: SelaColors.muted)),
+                      ],
+                    ),
+                  ),
+                  SelaSquareButton(icon: Icons.calendar_month_outlined, tooltip: 'تغيير التاريخ', onTap: _pickDate),
+                ],
+              ),
+            ),
+            if (!_isLoading && _classes.length > 1) ...[
+              const SizedBox(height: 12),
+              SizedBox(
+                height: 36,
+                child: ListView.separated(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  scrollDirection: Axis.horizontal,
+                  itemCount: _classes.length,
+                  separatorBuilder: (_, __) => const SizedBox(width: 8),
+                  itemBuilder: (_, i) {
+                    final id = int.tryParse(_classes[i]['class_id'].toString());
+                    return SelaChip(
+                      (_classes[i]['name'] ?? '').toString(),
+                      selected: id == _selectedClassId,
+                      onTap: () => setState(() {
+                        _selectedClassId = id;
+                        _initializeRoster();
+                      }),
+                    );
+                  },
+                ),
+              ),
+            ],
+            if (!_isLoading && classStudents.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text.rich(TextSpan(children: [
+                        TextSpan(text: '$present', style: selaText(14, weight: FontWeight.w700)),
+                        TextSpan(
+                            text: ' من ${classStudents.length} حاضرون', style: selaText(14, color: SelaColors.muted)),
+                      ])),
+                    ),
+                    TextButton(
+                      onPressed: () => setState(_initializeRoster),
+                      child: Text('تحديد الكل حاضر',
+                          style: selaText(13, weight: FontWeight.w700, color: SelaColors.primary)),
+                    ),
+                  ],
+                ),
+              ),
+            Expanded(
+              child: _isLoading || _errorMessage != null || classStudents.isEmpty
+                  ? SelaStatus(
+                      loading: _isLoading,
+                      error: _errorMessage,
+                      onRetry: _fetchRosterData,
+                      emptyText: 'لا يوجد طلاب مسجّلون في هذا الصف.',
+                      emptyIcon: Icons.people_outline_rounded,
+                    )
+                  : ListView.separated(
+                      padding: const EdgeInsets.fromLTRB(20, 4, 20, 16),
+                      itemCount: classStudents.length,
+                      separatorBuilder: (_, __) => const SizedBox(height: 8),
+                      itemBuilder: (context, index) {
+                        final student = classStudents[index];
+                        final studentId = int.tryParse(student['student_id'].toString()) ?? 0;
+                        final status = _attendanceRecords[studentId] ?? 1;
+                        final name = (student['name'] ?? '').toString();
+                        return SelaCard(
+                          radius: 18,
+                          padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Row(
+                                children: [
+                                  SelaAvatar(name, size: 32),
+                                  const SizedBox(width: 10),
+                                  Expanded(child: Text(name, style: selaText(15, weight: FontWeight.w700))),
+                                ],
                               ),
-                              child: DropdownButtonHideUnderline(
-                                child: DropdownButton<int>(
-                                  value: _selectedClassId,
-                                  isExpanded: true,
-                                  dropdownColor: Colors.white,
-                                  items: _classes.map((c) {
-                                    return DropdownMenuItem<int>(
-                                      value: int.tryParse(c['class_id'].toString()),
-                                      child: Text(c['name'] ?? '', style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, color: const Color(0xff0F5161), fontWeight: FontWeight.bold)),
-                                    );
-                                  }).toList(),
-                                  onChanged: (value) {
-                                    setState(() {
-                                      _selectedClassId = value;
-                                      _initializeRoster();
-                                    });
-                                  },
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 16),
-                      
-                      // Date Selector
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'تاريخ التحضير',
-                              style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, color: const Color(0xff64748b), fontWeight: FontWeight.bold),
-                            ),
-                            const SizedBox(height: 4),
-                            InkWell(
-                              onTap: () async {
-                                final DateTime? picked = await showDatePicker(
-                                  context: context,
-                                  initialDate: _selectedDate,
-                                  firstDate: DateTime(2025),
-                                  lastDate: DateTime.now(),
-                                  locale: const Locale('ar', 'AE'),
-                                );
-                                if (picked != null && picked != _selectedDate) {
-                                  setState(() {
-                                    _selectedDate = picked;
-                                  });
-                                }
-                              },
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+                              const SizedBox(height: 8),
+                              Container(
+                                padding: const EdgeInsets.all(3),
                                 decoration: BoxDecoration(
-                                  color: const Color(0xffEEF3F2),
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(color: const Color(0xffDCE6E4)),
-                                ),
+                                    color: const Color(0xffE6EFED), borderRadius: BorderRadius.circular(12)),
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
-                                    Text(
-                                      intl.DateFormat('yyyy/MM/dd').format(_selectedDate),
-                                      style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, color: const Color(0xff0F5161), fontWeight: FontWeight.bold),
-                                    ),
-                                    const Icon(Icons.calendar_month_rounded, color: Color(0xffB49C27), size: 20),
+                                    _buildStateButton(studentId, 1, 'حاضر', SelaColors.primary, Colors.white, status == 1),
+                                    _buildStateButton(studentId, 2, 'غائب', SelaColors.badFg, Colors.white, status == 2),
+                                    _buildStateButton(studentId, 3, 'متأخر', SelaColors.gold, SelaColors.ink, status == 3),
                                   ],
                                 ),
                               ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const Divider(height: 1, thickness: 1, color: Color(0xffDCE6E4)),
-
-                // 2. Roster List View
-                Expanded(
-                  child: _errorMessage != null
-                      ? Center(child: Text(_errorMessage!, style: GoogleFonts.ibmPlexSansArabic()))
-                      : classStudents.isEmpty
-                          ? Center(
-                              child: Text(
-                                'لا يوجد طلاب مسجلين في هذا الصف الدراسي',
-                                style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, color: const Color(0xff94a3b8)),
-                              ),
-                            )
-                          : ListView.builder(
-                              padding: const EdgeInsets.all(16),
-                              itemCount: classStudents.length,
-                              itemBuilder: (context, index) {
-                                final student = classStudents[index];
-                                final studentId = int.tryParse(student['student_id'].toString()) ?? 0;
-                                final status = _attendanceRecords[studentId] ?? 1;
-
-                                return Card(
-                                  margin: const EdgeInsets.only(bottom: 12),
-                                  elevation: 0,
-                                  color: Colors.white,
-                                  shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(16),
-                                    side: const BorderSide(color: Color(0xffDCE6E4), width: 1),
-                                  ),
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(12),
-                                    child: Row(
-                                      children: [
-                                        Expanded(
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                student['name'] ?? '',
-                                                style: GoogleFonts.ibmPlexSansArabic(
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.bold,
-                                                  color: const Color(0xff0F5161),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                        
-                                        // Three-State Selector row
-                                        Row(
-                                          children: [
-                                            _buildStateButton(studentId, 1, AppTitles.lblPresent, const Color(0xff16a34a), status == 1),
-                                            const SizedBox(width: 6),
-                                            _buildStateButton(studentId, 2, AppTitles.lblAbsent, const Color(0xffdc2626), status == 2),
-                                            const SizedBox(width: 6),
-                                            _buildStateButton(studentId, 3, AppTitles.lblLate, const Color(0xffd97706), status == 3),
-                                          ],
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                );
-                              },
-                            ),
-                ),
-              ],
+                            ],
+                          ),
+                        );
+                      },
+                    ),
             ),
+          ],
+        ),
+      ),
       bottomNavigationBar: _selectedClassId == null || classStudents.isEmpty
           ? null
-          : Container(
-              padding: const EdgeInsets.all(16),
-              decoration: const BoxDecoration(
-                color: Colors.white,
-                border: Border(
-                  top: BorderSide(color: Color(0xffDCE6E4), width: 1),
-                ),
-              ),
-              child: ElevatedButton(
-                onPressed: _isSaving ? null : _handleSaveAttendance,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color(0xff0F5161),
-                  foregroundColor: Colors.white,
-                  elevation: 0,
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                ),
-                child: _isSaving
-                    ? const SizedBox(
-                        height: 24,
-                        width: 24,
-                        child: CircularProgressIndicator(color: Colors.white, strokeWidth: 3),
-                      )
-                    : Text(
-                        AppTitles.lblSaveAttendance,
-                        style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold),
-                      ),
-              ),
-            ),
+          : SelaBottomBar(label: 'حفظ سجل الحضور', busy: _isSaving, onPressed: _handleSaveAttendance),
     );
   }
 
-  Widget _buildStateButton(int studentId, int targetStatus, String label, Color color, bool isSelected) {
-    Color bgSelectionColor = Colors.transparent;
-    if (isSelected) {
-      if (targetStatus == 1) {
-        bgSelectionColor = const Color(0xfff0fdf4);
-      } else if (targetStatus == 2) {
-        bgSelectionColor = const Color(0xfffef2f2);
-      } else if (targetStatus == 3) {
-        bgSelectionColor = const Color(0xfffffbeb);
-      }
-    }
-
-    return InkWell(
-      onTap: () {
-        setState(() {
-          _attendanceRecords[studentId] = targetStatus;
-        });
-      },
-      borderRadius: BorderRadius.circular(30),
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 200),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-        decoration: BoxDecoration(
-          color: bgSelectionColor,
-          borderRadius: BorderRadius.circular(30),
-          border: Border.all(
-            color: isSelected ? color : const Color(0xffDCE6E4),
-            width: isSelected ? 1.5 : 1.0,
-          ),
-        ),
-        child: Row(
-          children: [
-            Container(
-              width: 8,
-              height: 8,
-              decoration: BoxDecoration(
-                color: isSelected ? color : const Color(0xffcbd5e1),
-                shape: BoxShape.circle,
-              ),
+  Widget _buildStateButton(int studentId, int targetStatus, String label, Color bg, Color fg, bool isSelected) {
+    return Expanded(
+      child: Semantics(
+        selected: isSelected,
+        button: true,
+        child: InkWell(
+          onTap: () => setState(() => _attendanceRecords[studentId] = targetStatus),
+          borderRadius: BorderRadius.circular(9),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 150),
+            height: 36,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(
+              color: isSelected ? bg : Colors.transparent,
+              borderRadius: BorderRadius.circular(9),
             ),
-            const SizedBox(width: 4),
-            Text(
+            child: Text(
               label,
-              style: GoogleFonts.ibmPlexSansArabic(
-                fontSize: 10,
-                color: isSelected ? color : const Color(0xff64748b),
-                fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-              ),
+              style: selaText(13,
+                  weight: isSelected ? FontWeight.w700 : FontWeight.w600, color: isSelected ? fg : SelaColors.muted),
             ),
-          ],
+          ),
         ),
       ),
     );

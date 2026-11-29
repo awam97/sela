@@ -2,9 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../services/api_service.dart';
 import '../services/app_titles.dart';
+import '../widgets/sela_ui.dart';
+import 'student_profile_screen.dart';
 
 class StudentsScreen extends StatefulWidget {
-  const StudentsScreen({Key? key}) : super(key: key);
+  /// True when shown as a tab of the home screen (no back button).
+  final bool embedded;
+
+  /// Opens the "new student" form as soon as the list has loaded.
+  final bool openAddForm;
+  const StudentsScreen({super.key, this.embedded = false, this.openAddForm = false});
 
   @override
   State<StudentsScreen> createState() => _StudentsScreenState();
@@ -19,6 +26,7 @@ class _StudentsScreenState extends State<StudentsScreen> {
   String _searchQuery = '';
   int? _selectedClassId; // null represents "All"
   String? _errorMessage;
+  bool _addFormShown = false;
 
   @override
   void initState() {
@@ -45,6 +53,10 @@ class _StudentsScreenState extends State<StudentsScreen> {
           _errorMessage = result['message'];
         }
       });
+      if (widget.openAddForm && !_addFormShown && _errorMessage == null) {
+        _addFormShown = true;
+        _showStudentForm(null);
+      }
     }
   }
 
@@ -496,308 +508,181 @@ class _StudentsScreenState extends State<StudentsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(
-          AppTitles.students,
-          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
-        ),
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: const Color(0xff0F5161),
-        foregroundColor: Colors.white,
-        iconTheme: const IconThemeData(color: Colors.white),
-      ),
-      body: Column(
+    final header = Padding(
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // 1. Search Box
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: TextField(
-              textDirection: TextDirection.rtl,
-              onChanged: (value) {
-                setState(() {
-                  _searchQuery = value;
-                  _applyFilters();
-                });
-              },
-              decoration: InputDecoration(
-                hintText: AppTitles.lblSearchStudent,
-                hintStyle: GoogleFonts.ibmPlexSansArabic(color: const Color(0xff94a3b8), fontSize: 13),
-                prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff0F5161)),
-                filled: true,
-                fillColor: Colors.white,
-                contentPadding: const EdgeInsets.symmetric(vertical: 12),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: const BorderSide(color: Color(0xffDCE6E4)),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: const BorderSide(color: Color(0xffDCE6E4)),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(16),
-                  borderSide: const BorderSide(color: Color(0xffB49C27), width: 1.5),
+          Row(
+            children: [
+              if (!widget.embedded) ...[
+                SelaSquareButton(
+                    icon: Icons.chevron_left_rounded, tooltip: 'رجوع', onTap: () => Navigator.maybePop(context)),
+                const SizedBox(width: 12),
+              ],
+              Expanded(
+                child: SelaPageHeader(
+                  'الطلاب',
+                  subtitle: _isLoading ? null : '${_students.length} طالباً مسجّلاً',
                 ),
               ),
+              SelaSquareButton(
+                icon: Icons.add_rounded,
+                tooltip: 'إضافة طالب',
+                filled: true,
+                onTap: () => _showStudentForm(null),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          TextField(
+            onChanged: (value) {
+              _searchQuery = value;
+              _applyFilters();
+            },
+            style: selaText(15),
+            decoration: InputDecoration(
+              hintText: 'ابحث بالاسم أو رقم الهاتف',
+              hintStyle: selaText(15, color: const Color(0xff8B999B)),
+              prefixIcon: const Icon(Icons.search_rounded, color: SelaColors.muted, size: 20),
+              filled: true,
+              fillColor: Colors.white,
+              contentPadding: const EdgeInsets.symmetric(vertical: 12),
+              border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: SelaColors.border)),
+              enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14), borderSide: const BorderSide(color: SelaColors.border)),
+              focusedBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(color: SelaColors.primary, width: 1.5)),
             ),
           ),
-
-          // 2. Horizontal Class Filter Row
           if (!_isLoading && _classes.isNotEmpty) ...[
+            const SizedBox(height: 12),
             SizedBox(
-              height: 44,
-              child: ListView.builder(
+              height: 36,
+              child: ListView.separated(
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
                 itemCount: _classes.length + 1,
+                separatorBuilder: (_, __) => const SizedBox(width: 8),
                 itemBuilder: (context, index) {
-                  final isAll = index == 0;
-                  final classItem = isAll ? null : _classes[index - 1];
-                  final classId = isAll ? null : int.tryParse(classItem['class_id'].toString());
-                  final className = isAll ? 'الكل' : classItem['name'];
-                  
-                  final isSelected = _selectedClassId == classId;
-
-                  return Padding(
-                    padding: const EdgeInsets.only(left: 8),
-                    child: ChoiceChip(
-                      label: Text(className),
-                      selected: isSelected,
-                      selectedColor: const Color(0xff0F5161),
-                      backgroundColor: Colors.white,
-                      labelStyle: GoogleFonts.ibmPlexSansArabic(
-                        color: isSelected ? Colors.white : const Color(0xff0F5161),
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12,
-                      ),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(20),
-                        side: BorderSide(
-                          color: isSelected ? const Color(0xff0F5161) : const Color(0xffDCE6E4),
-                        ),
-                      ),
-                      onSelected: (_) {
-                        setState(() {
-                          _selectedClassId = classId;
-                          _applyFilters();
-                        });
-                      },
-                    ),
+                  final classItem = index == 0 ? null : _classes[index - 1];
+                  final classId = classItem == null ? null : int.tryParse(classItem['class_id'].toString());
+                  return SelaChip(
+                    classItem == null ? 'الكل' : (classItem['name'] ?? '').toString(),
+                    selected: _selectedClassId == classId,
+                    onTap: () {
+                      _selectedClassId = classId;
+                      _applyFilters();
+                    },
                   );
                 },
               ),
             ),
-            const SizedBox(height: 12),
           ],
-
-          // 3. Students List Grid Area
-          Expanded(
-            child: RefreshIndicator(
-              onRefresh: _fetchStudentsData,
-              color: const Color(0xffB49C27),
-              child: _buildMainContent(),
-            ),
-          ),
+          const SizedBox(height: 12),
         ],
       ),
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => _showStudentForm(null),
-        backgroundColor: const Color(0xff0F5161),
-        icon: const Icon(Icons.person_add_alt_1_rounded, color: Color(0xffB49C27)),
-        label: Text(
-          'إضافة طالب جديد',
-          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 13, color: Colors.white),
+    );
+
+    return Scaffold(
+      backgroundColor: SelaColors.bg,
+      body: SafeArea(
+        bottom: !widget.embedded,
+        child: Column(
+          children: [
+            header,
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: _fetchStudentsData,
+                color: SelaColors.primary,
+                child: _buildMainContent(),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _openProfile(dynamic student) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => StudentProfileScreen(
+          student: Map<String, dynamic>.from(student as Map),
+          onEdit: () => _showStudentForm(student),
+          onDelete: () => _confirmDeleteStudent(student),
         ),
       ),
     );
   }
 
   Widget _buildMainContent() {
-    if (_isLoading) {
-      return const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)));
-    }
-
-    if (_errorMessage != null) {
-      return Center(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(Icons.cloud_off_rounded, size: 64, color: Colors.grey),
-              const SizedBox(height: 16),
-              Text(
-                _errorMessage!,
-                style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, color: Colors.grey.shade700),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 16),
-              ElevatedButton(
-                onPressed: _fetchStudentsData,
-                child: const Text('إعادة المحاولة'),
-              ),
-            ],
+    if (_isLoading || _errorMessage != null || _filteredStudents.isEmpty) {
+      return ListView(
+        physics: const AlwaysScrollableScrollPhysics(),
+        children: [
+          SizedBox(
+            height: 360,
+            child: SelaStatus(
+              loading: _isLoading,
+              error: _errorMessage,
+              onRetry: _fetchStudentsData,
+              emptyText: _students.isEmpty ? 'لا يوجد طلاب مسجّلون بعد.' : 'لا يوجد طلاب مطابقون للبحث.',
+              emptyIcon: Icons.people_outline_rounded,
+            ),
           ),
-        ),
+        ],
       );
     }
 
-    if (_filteredStudents.isEmpty) {
-      return Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
+    return ListView(
+      physics: const AlwaysScrollableScrollPhysics(),
+      padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+      children: [
+        SelaGroup(children: [
+          for (var i = 0; i < _filteredStudents.length; i++) _studentRow(_filteredStudents[i], i),
+        ]),
+      ],
+    );
+  }
+
+  Widget _studentRow(dynamic student, int index) {
+    final bool isActive = (student['activate'] ?? 1).toString() == '1';
+    final place = [student['class_name'] ?? '', student['section_name'] ?? '']
+        .map((e) => e.toString())
+        .where((e) => e.isNotEmpty)
+        .join(' · ');
+    return InkWell(
+      onTap: () => _openProfile(student),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
+        decoration: BoxDecoration(
+          border: index == 0 ? null : const Border(top: BorderSide(color: SelaColors.divider)),
+        ),
+        child: Row(
           children: [
-            const Icon(Icons.people_outline_rounded, size: 64, color: Colors.grey),
-            const SizedBox(height: 16),
-            Text(
-              'لا يوجد طلاب مطابقين لمعايير البحث حالياً',
-              style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, color: Colors.grey.shade600),
+            SelaAvatar((student['name'] ?? '').toString(), size: 40, tint: index),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text((student['name'] ?? '').toString(),
+                      maxLines: 1, overflow: TextOverflow.ellipsis, style: selaText(15, weight: FontWeight.w700)),
+                  if (place.isNotEmpty) Text(place, style: selaText(12, color: SelaColors.muted)),
+                ],
+              ),
             ),
+            if (!isActive) ...[
+              const SelaPill('موقوف', fg: SelaColors.badFg, bg: SelaColors.badBg),
+              const SizedBox(width: 6),
+            ],
+            const Icon(Icons.chevron_right_rounded, size: 20, color: Color(0xff8B999B)),
           ],
         ),
-      );
-    }
-
-    return ListView.builder(
-      padding: const EdgeInsets.all(16),
-      itemCount: _filteredStudents.length,
-      itemBuilder: (context, index) {
-        final student = _filteredStudents[index];
-        final bool isActive = (student['activate'] ?? 1).toString() == '1';
-        final String sex = student['sex'] ?? 'male';
-        final bool isMale = sex == 'male' || sex == 'ذكر';
-
-        return Card(
-          margin: const EdgeInsets.only(bottom: 12),
-          elevation: 0,
-          color: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-            side: const BorderSide(color: Color(0xffDCE6E4), width: 1),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Row(
-              children: [
-                // Avatar representation based on Gender
-                CircleAvatar(
-                  radius: 26,
-                  backgroundColor: isMale ? const Color(0xffeff6ff) : const Color(0xfffdf2f8),
-                  child: Icon(
-                    isMale ? Icons.face_rounded : Icons.face_3_rounded,
-                    color: isMale ? const Color(0xff2563eb) : const Color(0xffdb2777),
-                    size: 32,
-                  ),
-                ),
-                const SizedBox(width: 16),
-                
-                // Student Information Card Text
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        student['name'] ?? '',
-                        style: GoogleFonts.ibmPlexSansArabic(
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold,
-                          color: const Color(0xff0F5161),
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                            decoration: BoxDecoration(
-                              color: const Color(0xffE5EDEB),
-                              borderRadius: BorderRadius.circular(6),
-                            ),
-                            child: Text(
-                              student['class_name'] ?? 'غير مصنف',
-                              style: GoogleFonts.ibmPlexSansArabic(
-                                fontSize: 11,
-                                color: const Color(0xff475569),
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          if (student['phone'] != null && student['phone'].toString().isNotEmpty)
-                            Text(
-                              student['phone'].toString(),
-                              style: const TextStyle(fontSize: 12, color: Color(0xff64748b)),
-                            ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-
-                // Status chip & actions menu
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                      decoration: BoxDecoration(
-                        color: isActive ? const Color(0xfff0fdf4) : const Color(0xfffef2f2),
-                        borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Text(
-                        isActive ? 'نشط' : 'معطل',
-                        style: GoogleFonts.ibmPlexSansArabic(
-                          color: isActive ? const Color(0xff16a34a) : const Color(0xffdc2626),
-                          fontSize: 10,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 4),
-                    PopupMenuButton<String>(
-                      icon: const Icon(Icons.more_vert_rounded, color: Color(0xff0F5161), size: 20),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                      onSelected: (value) {
-                        if (value == 'edit') {
-                          _showStudentForm(student);
-                        } else if (value == 'delete') {
-                          _confirmDeleteStudent(student);
-                        }
-                      },
-                      itemBuilder: (context) => [
-                        PopupMenuItem(
-                          value: 'edit',
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Text('تعديل البيانات', style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, fontWeight: FontWeight.bold)),
-                              const SizedBox(width: 8),
-                              const Icon(Icons.edit_rounded, color: Color(0xff0F5161), size: 18),
-                            ],
-                          ),
-                        ),
-                        PopupMenuItem(
-                          value: 'delete',
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.end,
-                            children: [
-                              Text('حذف الطالب', style: GoogleFonts.ibmPlexSansArabic(fontSize: 12, color: Colors.red, fontWeight: FontWeight.bold)),
-                              const SizedBox(width: 8),
-                              const Icon(Icons.delete_forever_rounded, color: Colors.red, size: 18),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+      ),
     );
   }
 }
