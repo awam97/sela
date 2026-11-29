@@ -35,18 +35,16 @@ android {
     ndkVersion = flutter.ndkVersion
 
     signingConfigs {
-        release {
-            if (keystorePropertiesFile.exists()) {
+        // Upload key for Google Play. Locally it comes from android/key.properties;
+        // in GitHub Actions the workflow writes that file from the repository secrets.
+        // Without it, release builds fall back to the debug key (fine for testing,
+        // but Google Play rejects them).
+        if (keystorePropertiesFile.exists()) {
+            release {
                 keyAlias = keystoreProperties['keyAlias']
                 keyPassword = keystoreProperties['keyPassword']
-                storeFile = keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
+                storeFile = file(keystoreProperties['storeFile'])
                 storePassword = keystoreProperties['storePassword']
-            } else {
-                // Fallback debug parameters for remote CI
-                keyAlias = 'androiddebugkey'
-                keyPassword = 'android'
-                storeFile = file('debug.keystore')
-                storePassword = 'android'
             }
         }
     }
@@ -61,10 +59,8 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.grayaly.sela.mobile_app"
-        // You can update the following values to match your application needs.
-        // For more information, see: https://docs.flutter.dev/deployment/android#reviewing-the-gradle-build-configuration.
+        // The Google Play package name. It can never change once the app is on Play.
+        applicationId = "ly.selaplus.app"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutterVersionCode.toInteger()
