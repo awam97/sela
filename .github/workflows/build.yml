@@ -12,8 +12,11 @@ permissions:
 
 jobs:
   build-android:
-    name: Build Android Release APK
+    name: Build Android (APK + Play Store AAB)
     runs-on: ubuntu-latest
+    env:
+      # Each build gets a higher versionCode, which Google Play requires.
+      BUILD_NUMBER: ${{ github.run_number }}
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -36,12 +39,46 @@ jobs:
           cd mobile_app
           flutter pub get
 
+      - name: Set up the Play upload key
+        # Secrets: ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD,
+        # ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD. Without them the build is
+        # signed with the debug key, which Google Play does not accept.
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::No upload key in the repository secrets; this build is signed with the debug key and cannot go to Google Play."
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 -d > mobile_app/android/app/upload-keystore.jks
+          {
+            echo "storeFile=upload-keystore.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > mobile_app/android/key.properties
+
+      - name: Build Android App Bundle (Google Play)
+        run: |
+          cd mobile_app
+          flutter build appbundle --release --build-number=$BUILD_NUMBER --split-debug-info=build/symbols --android-skip-build-dependency-validation
+          mv build/app/outputs/bundle/release/app-release.aab build/app/outputs/bundle/release/sela.aab
+
+      - name: Upload Android App Bundle Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sela-android-aab
+          path: mobile_app/build/app/outputs/bundle/release/sela.aab
+
       - name: Build Android Release APK
         run: |
           cd mobile_app
           # One APK per CPU type instead of one universal APK with all three
           # (each copy of the Flutter engine + barcode scanner is ~25 MB).
-          flutter build apk --release --split-per-abi --split-debug-info=build/symbols --android-skip-build-dependency-validation
+          flutter build apk --release --build-number=$BUILD_NUMBER --split-per-abi --split-debug-info=build/symbols --android-skip-build-dependency-validation
           cd build/app/outputs/flutter-apk
           # arm64 covers practically every phone from the last ~8 years.
           mv app-arm64-v8a-release.apk sela.apk
