@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../services/api_service.dart';
+import '../services/api_v1.dart';
 import 'login_screen.dart';
 import 'students_screen.dart';
 import 'attendance_screen.dart';
-import 'registrations_screen.dart';
 import 'subjects_screen.dart';
 import 'students_qr_scanner_screen.dart';
 import 'profile_screen.dart';
@@ -17,7 +17,6 @@ import '../services/app_titles.dart';
 import 'manage_cities_screen.dart';
 import 'manage_schools_screen.dart';
 import 'manage_admins_screen.dart';
-import 'manage_settings_screen.dart';
 import 'timetable_screen.dart';
 import 'news_screen.dart';
 import 'my_invoices_screen.dart';
@@ -230,7 +229,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                             height: 64,
                             color: const Color(0xff0F5161).withOpacity(0.05),
                             child: Image.network(
-                              'https://sela-plus.ly/upload/${_userRole}_image/$_userId.jpg',
+                              ApiV1.personPhoto(_userRole == 'student' ? 'student' : 'admin', _userId),
+                              headers: ApiV1.imageHeaders,
                               fit: BoxFit.cover,
                               errorBuilder: (ctx, err, st) {
                                 return Center(
@@ -319,17 +319,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       Colors.green,
                     ),
                     _buildStatCard(
-                      'المعلمون',
-                      '${_stats['total_teachers'] ?? 0}',
+                      isSuper ? 'مسؤولو المدارس' : 'المعلمون',
+                      '${(isSuper ? _stats['total_admins'] : _stats['total_teachers']) ?? 0}',
                       Icons.co_present_rounded,
                       Colors.purple,
                     ),
                     _buildStatCard(
-                      'طلبات التحاق جديدة',
-                      '$pendingCount',
-                      Icons.notifications_active_rounded,
+                      isSuper ? 'المدن' : 'حضور اليوم',
+                      isSuper ? '${_stats['total_cities'] ?? 0}' : '${_stats['attendance_today_percent'] ?? '--'}',
+                      isSuper ? Icons.map_rounded : Icons.fact_check_rounded,
                       Colors.orange,
-                      highlight: pendingCount > 0,
                     ),
                   ],
                 ),
@@ -382,18 +381,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   () => Navigator.push(
                     context,
                     MaterialPageRoute(builder: (context) => const ManageAdminsScreen()),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                _buildActionButton(
-                  context,
-                  'إعدادات النظام العامة',
-                  'التحكم في إعدادات المنصة، تفعيل إرسال OTP عبر الواتساب والبريد ووضع الصيانة.',
-                  Icons.settings_suggest_rounded,
-                  Colors.purple,
-                  () => Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (context) => const ManageSettingsScreen()),
                   ),
                 ),
                 const SizedBox(height: 12),

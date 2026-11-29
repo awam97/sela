@@ -26,16 +26,37 @@ class ApiV1 {
   static const _refreshKey = 'v1_refresh';
   static const _offline = 'تعذر الاتصال بالخادم. تحقق من الإنترنت.';
 
-  static Future<String> _access() async => (await SharedPreferences.getInstance()).getString(_accessKey) ?? '';
+  static String _cachedAccess = '';
+
+  static Future<String> _access() async {
+    _cachedAccess = (await SharedPreferences.getInstance()).getString(_accessKey) ?? '';
+    return _cachedAccess;
+  }
+
+  /// Loads the saved token so pictures can be requested synchronously (call once at start-up).
+  static Future<void> init() async => _access();
+
+  /// Whether a v1 session is saved on this device.
+  static Future<bool> hasSession() async => (await _access()).isNotEmpty;
+
+  /// Headers for `Image.network` of a protected file, from the last known token.
+  static Map<String, String> get imageHeaders => {'Authorization': 'Bearer $_cachedAccess'};
+
+  /// The private photo of a person (`student`, `admin`, `teacher`).
+  static String personPhoto(String type, dynamic id) => url('files/person/$type/$id').toString();
 
   static Future<void> saveTokens(Map tokens) async {
     final prefs = await SharedPreferences.getInstance();
-    if (tokens['access'] != null) await prefs.setString(_accessKey, tokens['access'].toString());
+    if (tokens['access'] != null) {
+      _cachedAccess = tokens['access'].toString();
+      await prefs.setString(_accessKey, _cachedAccess);
+    }
     if (tokens['refresh'] != null) await prefs.setString(_refreshKey, tokens['refresh'].toString());
   }
 
   static Future<void> clearTokens() async {
     final prefs = await SharedPreferences.getInstance();
+    _cachedAccess = '';
     await prefs.remove(_accessKey);
     await prefs.remove(_refreshKey);
   }

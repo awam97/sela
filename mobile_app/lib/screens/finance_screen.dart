@@ -3,7 +3,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../services/api_service.dart';
 import '../services/app_titles.dart';
 import 'package:intl/intl.dart' as intl;
-import 'package:url_launcher/url_launcher.dart';
+import '../widgets/receipt_sheet.dart';
 import 'record_payment_screen.dart';
 
 class FinanceScreen extends StatefulWidget {
@@ -119,28 +119,23 @@ class _FinanceScreenState extends State<FinanceScreen> {
     }
   }
 
-  void _downloadInvoicePdf(dynamic invoiceId) {
-    final url = '${ApiService.baseUrl}/finance/invoice/print/$invoiceId';
-    final uri = Uri.parse(url);
-    try {
-      launchUrl(
-        uri,
-        mode: LaunchMode.platformDefault,
-      );
-    } catch (e) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(
-              'تعذر فتح رابط الفاتورة للطباعة',
-              style: GoogleFonts.ibmPlexSansArabic(color: Colors.white),
-              textAlign: TextAlign.right,
-            ),
-            backgroundColor: Colors.redAccent,
-          ),
-        );
-      }
+  Future<void> _openReceipt(dynamic invoiceId) async {
+    final res = await ApiService.getReceipt(invoiceId);
+    if (!mounted) return;
+    if (res['status'] == 'success' && res['receipt'] is Map) {
+      await showReceiptSheet(context, Map<String, dynamic>.from(res['receipt'] as Map));
+      return;
     }
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          res['message']?.toString() ?? 'تعذر تحميل الإيصال',
+          style: GoogleFonts.ibmPlexSansArabic(color: Colors.white),
+          textAlign: TextAlign.right,
+        ),
+        backgroundColor: Colors.redAccent,
+      ),
+    );
   }
 
   void _showInvoiceDetails(dynamic inv) {
@@ -251,12 +246,12 @@ class _FinanceScreenState extends State<FinanceScreen> {
                 height: 54,
                 child: ElevatedButton.icon(
                   onPressed: () {
-                    _downloadInvoicePdf(inv['invoice_id']);
+                    _openReceipt(inv['invoice_id']);
                     Navigator.pop(context);
                   },
-                  icon: const Icon(Icons.picture_as_pdf_rounded, color: Colors.white),
+                  icon: const Icon(Icons.receipt_long_rounded, color: Colors.white),
                   label: Text(
-                    'طباعة / تحميل الفاتورة (PDF)',
+                    'عرض الإيصال',
                     style: GoogleFonts.ibmPlexSansArabic(fontSize: 15, fontWeight: FontWeight.bold),
                   ),
                   style: ElevatedButton.styleFrom(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:image_picker/image_picker.dart';
 import '../services/api_service.dart';
+import '../services/api_v1.dart';
 import '../services/app_titles.dart';
 
 class StudentPhotosScreen extends StatefulWidget {
@@ -342,7 +343,7 @@ class _StudentPhotosScreenState extends State<StudentPhotosScreen> {
 
                             // Construct photo URL
                             final v = _imageVersions[sId] ?? 'default';
-                            final photoUrl = 'https://sela-plus.ly/upload/student_images/$sId.jpg?v=$v';
+                            final photoUrl = '${ApiV1.personPhoto('student', sId)}?v=$v';
 
                             final isThisUploading = _isUploading && _uploadingStudentId == sId;
 
@@ -378,6 +379,7 @@ class _StudentPhotosScreenState extends State<StudentPhotosScreen> {
                                           borderRadius: BorderRadius.circular(100),
                                           child: Image.network(
                                             photoUrl,
+                                            headers: ApiV1.imageHeaders,
                                             fit: BoxFit.cover,
                                             errorBuilder: (ctx, err, st) {
                                               return Container(
