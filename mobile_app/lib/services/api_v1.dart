@@ -45,13 +45,16 @@ class ApiV1 {
   /// The private photo of a person (`student`, `admin`, `teacher`).
   static String personPhoto(String type, dynamic id) => url('files/person/$type/$id').toString();
 
+  /// The site sends `{access_token, refresh_token, ...}`; `access`/`refresh` are accepted too.
   static Future<void> saveTokens(Map tokens) async {
     final prefs = await SharedPreferences.getInstance();
-    if (tokens['access'] != null) {
-      _cachedAccess = tokens['access'].toString();
+    final access = tokens['access_token'] ?? tokens['access'];
+    final refresh = tokens['refresh_token'] ?? tokens['refresh'];
+    if (access != null && access.toString().isNotEmpty) {
+      _cachedAccess = access.toString();
       await prefs.setString(_accessKey, _cachedAccess);
     }
-    if (tokens['refresh'] != null) await prefs.setString(_refreshKey, tokens['refresh'].toString());
+    if (refresh != null && refresh.toString().isNotEmpty) await prefs.setString(_refreshKey, refresh.toString());
   }
 
   static Future<void> clearTokens() async {

@@ -62,7 +62,10 @@ class ApiService {
         await ApiV1.clearTokens();
         return {'status': 'error', 'message': 'حسابات المعلمين غير مدعومة في التطبيق. استخدم موقع صلة.'};
       }
-      await ApiV1.saveTokens(res['tokens'] as Map);
+      await ApiV1.saveTokens(res['tokens'] is Map ? res['tokens'] as Map : const {});
+      if (!await ApiV1.hasSession()) {
+        return {'status': 'error', 'message': 'تعذر بدء الجلسة. حاول مرة أخرى.'};
+      }
       await _saveUser(user);
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('username', username.trim());
