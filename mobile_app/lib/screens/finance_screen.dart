@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../services/api_service.dart';
-import '../services/app_titles.dart';
 import 'package:intl/intl.dart' as intl;
 import '../widgets/receipt_sheet.dart';
+import '../widgets/sela_ui.dart';
+import '../services/api_v1.dart' show money;
 import 'record_payment_screen.dart';
 
 class FinanceScreen extends StatefulWidget {
-  const FinanceScreen({Key? key}) : super(key: key);
+  /// True when shown as a tab of the home screen (no back button).
+  final bool embedded;
+  const FinanceScreen({super.key, this.embedded = false});
 
   @override
   State<FinanceScreen> createState() => _FinanceScreenState();
@@ -24,6 +27,7 @@ class _FinanceScreenState extends State<FinanceScreen> {
   double _totalAmount = 0.0;
   double _totalPaid = 0.0;
   double _totalDue = 0.0;
+  String _status = 'all';
 
   @override
   void initState() {
@@ -332,421 +336,181 @@ class _FinanceScreenState extends State<FinanceScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final primaryColor = const Color(0xff0F5161);
-    final goldAccentColor = const Color(0xffB49C27);
-
+    final rows = _filteredInvoices.where((inv) => _status == 'all' || _statusOf(inv) == _status).toList();
+    final collected = _totalAmount > 0 ? (_totalPaid / _totalAmount).clamp(0.0, 1.0) : 0.0;
     return Scaffold(
-      backgroundColor: const Color(0xffEEF3F2),
-      appBar: AppBar(
-        title: Text(
-          AppTitles.finance,
-          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
-        ),
-        centerTitle: true,
-        elevation: 0,
-        backgroundColor: primaryColor,
-        foregroundColor: Colors.white,
-        iconTheme: const IconThemeData(color: Colors.white),
-        actions: [
-          IconButton(
-            tooltip: 'تسجيل دفعة',
-            icon: const Icon(Icons.add_rounded, color: Colors.white),
-            onPressed: () async {
-              final saved = await Navigator.push<bool>(
-                context,
-                MaterialPageRoute(builder: (context) => const RecordPaymentScreen()),
-              );
-              if (saved == true) _fetchFinanceData();
-            },
-          ),
-        ],
-      ),
-      body: _isLoading
-          ? const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)))
-          : RefreshIndicator(
-              onRefresh: _fetchFinanceData,
-              color: primaryColor,
-              child: SingleChildScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(24),
-                        border: Border.all(color: goldAccentColor.withOpacity(0.2), width: 1.5),
-                        boxShadow: [
-                          BoxShadow(
-                            color: primaryColor.withOpacity(0.04),
-                            blurRadius: 15,
-                            spreadRadius: 1,
-                          ),
-                        ],
-                      ),
-                      padding: const EdgeInsets.all(20),
-                      child: Column(
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Text(
-                                'الخلاصة المالية للمدرسة',
-                                style: GoogleFonts.ibmPlexSansArabic(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.bold,
-                                  color: primaryColor,
-                                ),
-                              ),
-                              Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                                decoration: BoxDecoration(
-                                  color: primaryColor.withOpacity(0.06),
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
-                                child: Text(
-                                  '${_invoices.length} فاتورة',
-                                  style: GoogleFonts.ibmPlexSansArabic(
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.bold,
-                                    color: primaryColor,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          const Divider(height: 24, thickness: 1.2),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: _buildSummaryItem(
-                                  'إجمالي الفواتير',
-                                  _totalAmount,
-                                  primaryColor,
-                                ),
-                              ),
-                              Container(height: 40, width: 1, color: const Color(0xffDCE6E4)),
-                              Expanded(
-                                child: _buildSummaryItem(
-                                  AppTitles.lblTotalPaid,
-                                  _totalPaid,
-                                  const Color(0xff16a34a),
-                                ),
-                              ),
-                              Container(height: 40, width: 1, color: const Color(0xffDCE6E4)),
-                              Expanded(
-                                child: _buildSummaryItem(
-                                  AppTitles.lblRemainingBalance,
-                                  _totalDue,
-                                  const Color(0xffdc2626),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 24),
-
-                    TextField(
-                      controller: _searchController,
-                      textAlign: TextAlign.right,
-                      style: GoogleFonts.ibmPlexSansArabic(fontSize: 14, fontWeight: FontWeight.bold, color: primaryColor),
-                      decoration: InputDecoration(
-                        hintText: AppTitles.lblSearchStudent,
-                        hintStyle: GoogleFonts.ibmPlexSansArabic(fontSize: 13, color: const Color(0xff94a3b8)),
-                        prefixIcon: const Icon(Icons.search_rounded, color: Color(0xff94a3b8)),
-                        suffixIcon: _searchController.text.isNotEmpty
-                            ? IconButton(
-                                icon: const Icon(Icons.clear_rounded, color: Color(0xff94a3b8)),
-                                onPressed: () {
-                                  _searchController.clear();
-                                },
-                              )
-                            : null,
-                        contentPadding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
-                        filled: true,
-                        fillColor: Colors.white,
-                        enabledBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: const BorderSide(color: Color(0xffDCE6E4), width: 1.2),
-                        ),
-                        focusedBorder: OutlineInputBorder(
-                          borderRadius: BorderRadius.circular(16),
-                          borderSide: BorderSide(color: goldAccentColor, width: 1.5),
+      backgroundColor: SelaColors.bg,
+      body: SafeArea(
+        bottom: !widget.embedded,
+        child: RefreshIndicator(
+          onRefresh: _fetchFinanceData,
+          color: SelaColors.primary,
+          child: ListView(
+            physics: const AlwaysScrollableScrollPhysics(),
+            padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+            children: [
+              Row(
+                children: [
+                  if (!widget.embedded) ...[
+                    SelaSquareButton(
+                        icon: Icons.chevron_left_rounded, tooltip: 'رجوع', onTap: () => Navigator.maybePop(context)),
+                    const SizedBox(width: 12),
+                  ],
+                  const Expanded(child: SelaPageHeader('المالية')),
+                  SelaSquareButton(
+                    icon: Icons.add_rounded,
+                    tooltip: 'تسجيل دفعة',
+                    filled: true,
+                    onTap: () async {
+                      final saved = await Navigator.push<bool>(
+                        context,
+                        MaterialPageRoute(builder: (context) => const RecordPaymentScreen()),
+                      );
+                      if (saved == true) _fetchFinanceData();
+                    },
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              if (_isLoading || _errorMessage != null)
+                SizedBox(
+                  height: 360,
+                  child: SelaStatus(loading: _isLoading, error: _errorMessage, onRetry: _fetchFinanceData),
+                )
+              else ...[
+                SelaCard(
+                  radius: 22,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text('إجمالي الفواتير', style: selaText(13, color: SelaColors.muted)),
+                      Text.rich(TextSpan(children: [
+                        TextSpan(
+                            text: money(_totalAmount),
+                            style: selaText(30, weight: FontWeight.w700, color: SelaColors.primary)),
+                        TextSpan(
+                            text: ' د.ل', style: selaText(15, weight: FontWeight.w700, color: SelaColors.primary)),
+                      ])),
+                      const SizedBox(height: 12),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(5),
+                        child: LinearProgressIndicator(
+                          value: collected.toDouble(),
+                          minHeight: 10,
+                          color: SelaColors.primary,
+                          backgroundColor: SelaColors.gold,
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 20),
-
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'سجل الفواتير والعمليات',
-                          style: GoogleFonts.ibmPlexSansArabic(
-                            fontSize: 16,
-                            fontWeight: FontWeight.bold,
-                            color: primaryColor,
-                          ),
-                        ),
-                        Text(
-                          'عرض ${_filteredInvoices.length} من ${_invoices.length}',
-                          style: GoogleFonts.ibmPlexSansArabic(
-                            fontSize: 12,
-                            color: const Color(0xff64748b),
-                            fontWeight: FontWeight.bold,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-
-                    if (_errorMessage != null) ...[
-                      Container(
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          color: Colors.amber.shade50,
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: Colors.amber.shade300),
-                        ),
-                        child: Text(
-                          _errorMessage!,
-                          style: GoogleFonts.ibmPlexSansArabic(color: Colors.amber.shade900, fontSize: 13),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                    ] else if (_filteredInvoices.isEmpty) ...[
-                      Container(
-                        padding: const EdgeInsets.symmetric(vertical: 40),
-                        child: Column(
-                          children: [
-                            Icon(Icons.receipt_long_rounded, size: 64, color: primaryColor.withOpacity(0.15)),
-                            const SizedBox(height: 12),
-                            Text(
-                              'لا توجد فواتير مطابقة لعملية البحث',
-                              style: GoogleFonts.ibmPlexSansArabic(
-                                fontSize: 14,
-                                color: const Color(0xff64748b),
-                                fontWeight: FontWeight.bold,
-                              ),
-                              textAlign: TextAlign.center,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ] else ...[
-                      ListView.separated(
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        itemCount: _filteredInvoices.length,
-                        separatorBuilder: (context, index) => const SizedBox(height: 12),
-                        itemBuilder: (context, index) {
-                          final inv = _filteredInvoices[index];
-                          return InkWell(
-                            onTap: () => _showInvoiceDetails(inv),
-                            borderRadius: BorderRadius.circular(20),
-                            child: _buildInvoiceCard(inv, primaryColor, goldAccentColor),
-                          );
-                        },
-                      ),
+                      const SizedBox(height: 12),
+                      Text('المتبقي للتحصيل ${money(_totalDue)} د.ل', style: selaText(13, color: SelaColors.muted)),
                     ],
-                    const SizedBox(height: 24),
-                  ],
-                ),
-              ),
-            ),
-    );
-  }
-
-  Widget _buildSummaryItem(String label, double val, Color color) {
-    return Column(
-      children: [
-        Text(
-          label,
-          style: GoogleFonts.ibmPlexSansArabic(
-            fontSize: 11,
-            fontWeight: FontWeight.bold,
-            color: const Color(0xff64748b),
-          ),
-        ),
-        const SizedBox(height: 4),
-        Text(
-          '${val.toStringAsFixed(1)} د.ل',
-          style: GoogleFonts.ibmPlexSansArabic(
-            fontSize: 15,
-            fontWeight: FontWeight.w900,
-            color: color,
-          ),
-          textDirection: TextDirection.ltr,
-        ),
-      ],
-    );
-  }
-
-  Widget _buildInvoiceCard(dynamic inv, Color primaryColor, Color goldAccentColor) {
-    double amount = double.tryParse(inv['amount']?.toString() ?? '0') ?? 0.0;
-    double paid = double.tryParse(inv['amount_paid']?.toString() ?? '0') ?? 0.0;
-    double due = double.tryParse(inv['due']?.toString() ?? '0') ?? (amount - paid);
-
-    String statusText = 'غير مدفوع';
-    Color statusColor = Colors.redAccent;
-    Color statusBgColor = Colors.red.shade50;
-
-    if (due <= 0) {
-      statusText = 'مدفوع كاملاً';
-      statusColor = const Color(0xff16a34a);
-      statusBgColor = const Color(0xfff0fdf4);
-    } else if (paid > 0) {
-      statusText = 'مدفوع جزئياً';
-      statusColor = const Color(0xffd97706);
-      statusBgColor = const Color(0xfffffbeb);
-    }
-
-    return Card(
-      elevation: 0,
-      color: Colors.white,
-      margin: EdgeInsets.zero,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(20),
-        side: const BorderSide(color: Color(0xffDCE6E4), width: 1.2),
-      ),
-      child: Container(
-        padding: const EdgeInsets.all(18),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Expanded(
-                  child: Text(
-                    inv['student_name'] ?? 'طالب غير محدد',
-                    style: GoogleFonts.ibmPlexSansArabic(
-                      fontSize: 15,
-                      fontWeight: FontWeight.w900,
-                      color: primaryColor,
-                    ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                  decoration: BoxDecoration(
-                    color: statusBgColor,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: statusColor.withOpacity(0.2), width: 1),
-                  ),
-                  child: Text(
-                    statusText,
-                    style: GoogleFonts.ibmPlexSansArabic(
-                      fontSize: 11,
-                      fontWeight: FontWeight.bold,
-                      color: statusColor,
-                    ),
+                const SizedBox(height: 14),
+                TextField(
+                  controller: _searchController,
+                  style: selaText(15),
+                  decoration: InputDecoration(
+                    hintText: 'ابحث باسم الطالب',
+                    hintStyle: selaText(15, color: const Color(0xff8B999B)),
+                    prefixIcon: const Icon(Icons.search_rounded, color: SelaColors.muted, size: 20),
+                    filled: true,
+                    fillColor: Colors.white,
+                    contentPadding: const EdgeInsets.symmetric(vertical: 12),
+                    enabledBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        borderSide: const BorderSide(color: SelaColors.border)),
+                    focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(14),
+                        borderSide: const BorderSide(color: SelaColors.primary, width: 1.5)),
                   ),
                 ),
+                const SizedBox(height: 12),
+                SizedBox(
+                  height: 36,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    children: [
+                      for (final f in const [
+                        ('all', 'الكل'),
+                        ('paid', 'مدفوعة'),
+                        ('part', 'جزئية'),
+                        ('unpaid', 'غير مدفوعة'),
+                      ]) ...[
+                        SelaChip(f.$2, selected: _status == f.$1, onTap: () => setState(() => _status = f.$1)),
+                        const SizedBox(width: 8),
+                      ],
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+                if (rows.isEmpty)
+                  const SizedBox(
+                    height: 200,
+                    child: SelaStatus(emptyText: 'لا توجد فواتير مطابقة.', emptyIcon: Icons.receipt_long_rounded),
+                  )
+                else
+                  SelaGroup(children: [
+                    for (var i = 0; i < rows.length; i++) _invoiceRow(rows[i], i == 0),
+                  ]),
               ],
-            ),
-            const SizedBox(height: 6),
-            
-            Text(
-              inv['title'] ?? 'تفاصيل الفاتورة',
-              style: GoogleFonts.ibmPlexSansArabic(
-                fontSize: 13,
-                fontWeight: FontWeight.bold,
-                color: const Color(0xff334155),
-              ),
-            ),
-            if (inv['description'] != null && inv['description'].toString().trim().isNotEmpty) ...[
-              const SizedBox(height: 4),
-              Text(
-                inv['description'].toString(),
-                style: GoogleFonts.ibmPlexSansArabic(
-                  fontSize: 12,
-                  color: const Color(0xff64748b),
-                ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
             ],
-            
-            const Divider(height: 20, thickness: 1),
+          ),
+        ),
+      ),
+    );
+  }
 
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      'المطالبة: ${amount.toStringAsFixed(1)} د.ل',
-                      style: GoogleFonts.ibmPlexSansArabic(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xff64748b),
-                      ),
-                      textDirection: TextDirection.ltr,
-                    ),
-                    Text(
-                      'المدفوع: ${paid.toStringAsFixed(1)} د.ل',
-                      style: GoogleFonts.ibmPlexSansArabic(
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xff16a34a),
-                      ),
-                      textDirection: TextDirection.ltr,
-                    ),
-                  ],
-                ),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.end,
-                  children: [
-                    Text(
-                      'المتبقي المستحق',
-                      style: GoogleFonts.ibmPlexSansArabic(
-                        fontSize: 11,
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xff94a3b8),
-                      ),
-                    ),
-                    Text(
-                      '${due.toStringAsFixed(1)} د.ل',
-                      style: GoogleFonts.ibmPlexSansArabic(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w900,
-                        color: due <= 0 ? const Color(0xff16a34a) : const Color(0xffdc2626),
-                      ),
-                      textDirection: TextDirection.ltr,
-                    ),
-                  ],
-                ),
-              ],
+  static double _d(dynamic v) => double.tryParse(v?.toString() ?? '') ?? 0.0;
+
+  String _statusOf(dynamic inv) {
+    final amount = _d(inv['amount']);
+    final paid = _d(inv['amount_paid']);
+    final due = inv['due'] == null ? amount - paid : _d(inv['due']);
+    if (due <= 0) return 'paid';
+    if (paid > 0) return 'part';
+    return 'unpaid';
+  }
+
+  Widget _invoiceRow(dynamic inv, bool first) {
+    const labels = {
+      'paid': ('مدفوعة', SelaColors.okFg, SelaColors.okBg),
+      'part': ('جزئية', SelaColors.warnFg, SelaColors.warnBg),
+      'unpaid': ('غير مدفوعة', SelaColors.badFg, SelaColors.badBg),
+    };
+    final st = labels[_statusOf(inv)]!;
+    return InkWell(
+      onTap: () => _showInvoiceDetails(inv),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        decoration: BoxDecoration(border: first ? null : const Border(top: BorderSide(color: SelaColors.divider))),
+        child: Row(
+          children: [
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(color: const Color(0xffE6EFED), borderRadius: BorderRadius.circular(12)),
+              child: const Icon(Icons.receipt_long_outlined, size: 20, color: SelaColors.primary),
             ),
-            const SizedBox(height: 8),
-            
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text((inv['student_name'] ?? 'طالب').toString(),
+                      maxLines: 1, overflow: TextOverflow.ellipsis, style: selaText(15, weight: FontWeight.w700)),
+                  Text((inv['title'] ?? '').toString(),
+                      maxLines: 1, overflow: TextOverflow.ellipsis, style: selaText(12, color: SelaColors.muted)),
+                ],
+              ),
+            ),
+            const SizedBox(width: 8),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
               children: [
-                Text(
-                  'التاريخ: ${_formatDate(inv['creation_timestamp'] ?? inv['payment_timestamp'])}',
-                  style: GoogleFonts.ibmPlexSansArabic(
-                    fontSize: 11,
-                    color: const Color(0xff94a3b8),
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                if (inv['payment_method'] != null && inv['payment_method'].toString().isNotEmpty)
-                  Text(
-                    'طريقة الدفع: ${inv['payment_method']}',
-                    style: GoogleFonts.ibmPlexSansArabic(
-                      fontSize: 11,
-                      color: const Color(0xff94a3b8),
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
+                Text('${money(_d(inv['amount']))} د.ل', style: selaText(14, weight: FontWeight.w700)),
+                const SizedBox(height: 3),
+                SelaPill(st.$1, fg: st.$2, bg: st.$3),
               ],
             ),
           ],

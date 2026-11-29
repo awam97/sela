@@ -178,13 +178,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
       appBar: AppBar(
         title: Text(
           AppTitles.profile,
-          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white),
+          style: GoogleFonts.ibmPlexSansArabic(fontWeight: FontWeight.bold, fontSize: 18, color: const Color(0xff0F5161)),
         ),
         centerTitle: true,
         elevation: 0,
-        backgroundColor: primaryColor,
-        foregroundColor: Colors.white,
-        iconTheme: const IconThemeData(color: Colors.white),
+        backgroundColor: const Color(0xffEEF3F2),
+        surfaceTintColor: const Color(0xffEEF3F2),
+        foregroundColor: const Color(0xff0F5161),
+        iconTheme: const IconThemeData(color: Color(0xff0F5161)),
       ),
       body: _isLoading
           ? const Center(child: CircularProgressIndicator(color: Color(0xff0F5161)))

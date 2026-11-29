@@ -185,3 +185,236 @@ void selaToast(BuildContext context, String message, {bool error = false}) {
     behavior: SnackBarBehavior.floating,
   ));
 }
+
+/// Rounded white square button with a thin border (back, edit, bell...).
+class SelaSquareButton extends StatelessWidget {
+  final IconData icon;
+  final VoidCallback? onTap;
+  final String tooltip;
+  final bool filled;
+  const SelaSquareButton({super.key, required this.icon, this.onTap, this.tooltip = '', this.filled = false});
+
+  @override
+  Widget build(BuildContext context) {
+    final child = Material(
+      color: filled ? SelaColors.primary : Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: filled ? BorderSide.none : const BorderSide(color: SelaColors.border),
+      ),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(14),
+        child: SizedBox(
+          width: 44,
+          height: 44,
+          child: Icon(icon, size: 22, color: filled ? Colors.white : SelaColors.primary),
+        ),
+      ),
+    );
+    return tooltip.isEmpty ? child : Tooltip(message: tooltip, child: child);
+  }
+}
+
+/// Big page title used at the top of a tab ("الطلاب", "المالية", "حسابي").
+class SelaPageHeader extends StatelessWidget {
+  final String title;
+  final String? subtitle;
+  final Widget? trailing;
+  const SelaPageHeader(this.title, {super.key, this.subtitle, this.trailing});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: selaText(26, weight: FontWeight.w700, height: 1.3)),
+              if (subtitle != null && subtitle!.isNotEmpty)
+                Text(subtitle!, style: selaText(13, color: SelaColors.muted)),
+            ],
+          ),
+        ),
+        if (trailing != null) trailing!,
+      ],
+    );
+  }
+}
+
+/// Circle with the first letter of a name (or the person's photo when it loads).
+class SelaAvatar extends StatelessWidget {
+  final String name;
+  final double size;
+  final String? photoUrl;
+  final Map<String, String>? headers;
+  final bool solid;
+  final int tint;
+  const SelaAvatar(this.name,
+      {super.key, this.size = 40, this.photoUrl, this.headers, this.solid = false, this.tint = 0});
+
+  @override
+  Widget build(BuildContext context) {
+    final gold = tint % 2 == 1;
+    final bg = solid ? SelaColors.primary : (gold ? SelaColors.warnBg : SelaColors.tint);
+    final fg = solid ? Colors.white : (gold ? SelaColors.warnFg : SelaColors.primary);
+    final letter = Text(name.trim().isNotEmpty ? name.trim().substring(0, 1) : '؟',
+        style: selaText(size * 0.4, weight: FontWeight.w700, color: fg));
+    return ClipOval(
+      child: Container(
+        width: size,
+        height: size,
+        color: bg,
+        alignment: Alignment.center,
+        child: photoUrl == null
+            ? letter
+            : Image.network(photoUrl!,
+                headers: headers,
+                width: size,
+                height: size,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => letter),
+      ),
+    );
+  }
+}
+
+/// One row of a grouped white list: icon tile, label, optional value and a chevron.
+class SelaListRow extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final String value;
+  final VoidCallback? onTap;
+  final bool first;
+  final Color? labelColor;
+  const SelaListRow(
+      {super.key, required this.icon, required this.label, this.value = '', this.onTap, this.first = false, this.labelColor});
+
+  @override
+  Widget build(BuildContext context) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        constraints: const BoxConstraints(minHeight: 54),
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        decoration: BoxDecoration(
+          border: first ? null : const Border(top: BorderSide(color: SelaColors.divider)),
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              decoration: BoxDecoration(color: const Color(0xffE6EFED), borderRadius: BorderRadius.circular(11)),
+              child: Icon(icon, size: 19, color: SelaColors.primary),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+                child: Text(label,
+                    style: selaText(15, weight: FontWeight.w600, color: labelColor ?? SelaColors.ink))),
+            if (value.isNotEmpty) ...[
+              Text(value, style: selaText(13, color: SelaColors.muted)),
+              const SizedBox(width: 6),
+            ],
+            const Icon(Icons.chevron_right_rounded, size: 20, color: Color(0xff8B999B)),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// A small heading above a group of rows.
+class SelaGroupTitle extends StatelessWidget {
+  final String text;
+  const SelaGroupTitle(this.text, {super.key});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.fromLTRB(4, 0, 4, 8),
+        child: Text(text, style: selaText(13, weight: FontWeight.w700, color: SelaColors.muted)),
+      );
+}
+
+/// White card holding a group of [SelaListRow]s.
+class SelaGroup extends StatelessWidget {
+  final List<Widget> children;
+  const SelaGroup({super.key, required this.children});
+
+  @override
+  Widget build(BuildContext context) => Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: SelaColors.border),
+        ),
+        child: Column(children: children),
+      );
+}
+
+/// Pill-shaped filter chip (selected: teal, otherwise white with a border).
+class SelaChip extends StatelessWidget {
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  const SelaChip(this.label, {super.key, required this.selected, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: selected ? SelaColors.primary : Colors.white,
+      shape: StadiumBorder(side: selected ? BorderSide.none : const BorderSide(color: SelaColors.border)),
+      child: InkWell(
+        onTap: onTap,
+        customBorder: const StadiumBorder(),
+        child: Container(
+          height: 36,
+          constraints: const BoxConstraints(minWidth: 44),
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          alignment: Alignment.center,
+          child: Text(label,
+              style: selaText(13, weight: FontWeight.w700, color: selected ? Colors.white : SelaColors.text2)),
+        ),
+      ),
+    );
+  }
+}
+
+/// Primary full-width button (54 px, teal).
+class SelaPrimaryButton extends StatelessWidget {
+  final String label;
+  final VoidCallback? onPressed;
+  final bool busy;
+  final IconData? icon;
+  const SelaPrimaryButton(this.label, {super.key, this.onPressed, this.busy = false, this.icon});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      width: double.infinity,
+      height: 54,
+      child: ElevatedButton(
+        onPressed: busy ? null : onPressed,
+        style: ElevatedButton.styleFrom(
+          elevation: 0,
+          backgroundColor: SelaColors.primary,
+          foregroundColor: Colors.white,
+          disabledBackgroundColor: SelaColors.disabled,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+        ),
+        child: busy
+            ? const SizedBox(
+                width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white))
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (icon != null) ...[Icon(icon, size: 20, color: Colors.white), const SizedBox(width: 10)],
+                  Text(label, style: selaText(16, weight: FontWeight.w700, color: Colors.white)),
+                ],
+              ),
+      ),
+    );
+  }
+}
